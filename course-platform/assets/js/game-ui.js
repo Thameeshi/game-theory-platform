@@ -1,31 +1,33 @@
-/* Shared helper utilities + AUTO BACK-NAV BAR for every standalone Game & Lab */
+/* Shared helper utilities + AUTO BACK-NAV BAR + v4 per-user progress sync */
 (function (global) {
+  function saveToActiveStudent(payload) {
+    try {
+      const sess = JSON.parse(localStorage.getItem('gt_session_v4') || 'null');
+      const state = JSON.parse(localStorage.getItem('gt_lms_v4') || 'null');
+      if (!sess || !state || !state.users) return;
+      const u = state.users.find(x => x.username === sess.username);
+      if (!u || u.role !== 'student') return;
+      state.progress = state.progress || {};
+      const p = state.progress[u.username] = Object.assign({ completedStages: {}, quizScores: {}, journals: {}, wiki: null, capstone: null, badges: {} }, state.progress[u.username] || {});
+      const today = new Date().toISOString().slice(0, 10);
+      if (payload.badgeId && !p.badges[payload.badgeId]) p.badges[payload.badgeId] = today;
+      if (payload.weekId && payload.completeStage) {
+        p.completedStages[payload.weekId + ':' + payload.completeStage] = true;
+        const core = ['play', 'reflect', 'learn', 'practice', 'discuss'];
+        if (core.every(k => p.completedStages[payload.weekId + ':' + k])) {
+          if (!p.badges['b_' + payload.weekId]) p.badges['b_' + payload.weekId] = today;
+        }
+      }
+      localStorage.setItem('gt_lms_v4', JSON.stringify(state));
+    } catch (e) {}
+  }
+
   function notifyParent(payload) {
     try {
       if (global.parent && global.parent !== global) {
         global.parent.postMessage(Object.assign({ type: 'gt-game-event' }, payload), '*');
-      }
-    } catch (e) {}
-    try {
-      if (payload.badgeId) {
-        const raw = localStorage.getItem('gt_course_state_v1');
-        if (raw) {
-          const s = JSON.parse(raw);
-          s.badges = s.badges || {};
-          if (!s.badges[payload.badgeId]) {
-            s.badges[payload.badgeId] = new Date().toISOString().slice(0, 10);
-            localStorage.setItem('gt_course_state_v1', JSON.stringify(s));
-          }
-        }
-      }
-    } catch (e) {}
-    try {
-      if (location.protocol.startsWith('http') && payload.weekId && payload.completeStage) {
-        fetch('/api/progress/stage', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ weekId: payload.weekId, stage: payload.completeStage })
-        }).catch(() => {});
+      } else {
+        saveToActiveStudent(payload);
       }
     } catch (e) {}
   }
@@ -43,37 +45,37 @@
     const bars = data.map((d, i) => {
       const bh = ((h - pad * 2) * d.value) / maxVal;
       const x = pad + i * bw + 3, y = h - pad - bh;
-      const fill = d.color || '#14284b';
-      return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(4, bw - 6).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + fill + '"/>'
-        + '<text x="' + (x + Math.max(4, bw - 6) / 2).toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="10" fill="#64748b">' + esc(d.label) + '</text>'
-        + (d.showVal !== false ? '<text x="' + (x + Math.max(4, bw - 6) / 2).toFixed(1) + '" y="' + Math.max(12, y - 4).toFixed(1) + '" text-anchor="middle" font-size="10" fill="#0f172a" font-weight="bold">' + d.value + '</text>' : '');
+      const fill = d.color || '#4f46e5';
+      return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(4, bw - 6).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="5" fill="' + fill + '"/>'
+        + '<text x="' + (x + Math.max(4, bw - 6) / 2).toFixed(1) + '" y="' + (h - 9) + '" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">' + esc(d.label) + '</text>'
+        + (d.showVal !== false ? '<text x="' + (x + Math.max(4, bw - 6) / 2).toFixed(1) + '" y="' + Math.max(13, y - 5).toFixed(1) + '" text-anchor="middle" font-size="11" fill="#0f172a" font-weight="800">' + d.value + '</text>' : '');
     }).join('');
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">'
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="background:#f8fafc;border:1px solid #e5e9f2;border-radius:12px;">'
       + '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#cbd5e1"/>'
       + bars + '</svg>';
   }
 
-  /* Inject clean consistent Back Navigation Bar at the top of every game/lab when viewed standalone */
+  /* Inject clean dark Back Navigation Bar at the top when viewed standalone */
   function injectTopNav() {
     if (document.querySelector('.gt-topnav')) return;
-    if (global.self !== global.top) return; // inside lesson iframe, parent already has nav!
+    if (global.self !== global.top) return;
     const isTool = location.pathname.includes('/tools/') || location.pathname.includes('/labs/');
     const label = (document.title || 'Activity').replace(/^W\d+\s*(Tool)?:\s*/i, '');
     const wkMatch = location.pathname.match(/w([1-8])/);
     const wkNum = wkMatch ? wkMatch[1] : '1';
     const isHTTP = location.protocol.startsWith('http');
-    const homeURL = isHTTP ? '/' : '../index.html';
-    const arcadeURL = isHTTP ? '/arcade' : '../index.html#/arcade';
-    const lessonURL = isHTTP ? ('/lessons/' + wkNum) : ('../index.html#/week/w' + wkNum);
+    const homeURL = isHTTP ? '/' : '../index.html#/';
+    const backURL = isTool ? (isHTTP ? '/labs' : '../index.html#/labs') : (isHTTP ? '/games' : '../index.html#/games');
+    const lessonURL = isHTTP ? ('/lessons/' + wkNum) : ('../index.html#/lessons/' + wkNum);
 
     const bar = document.createElement('nav');
     bar.className = 'gt-topnav';
     bar.innerHTML =
-      '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">'
-      + '<a class="gt-back-btn" href="' + arcadeURL + '">← Back to Arcade</a>'
+      '<div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">'
+      + '<a class="gt-back-btn" href="' + backURL + '">← Back to ' + (isTool ? 'Labs' : 'Games') + '</a>'
       + '<a class="gt-back-btn" href="' + lessonURL + '">Week ' + wkNum + ' Lesson</a>'
       + '</div>'
-      + '<div class="gt-crumb">' + (isTool ? 'Lab' : 'Game') + ' / <strong>' + esc(label) + '</strong></div>'
+      + '<div class="gt-crumb">' + (isTool ? 'Lab' : 'Game') + ' · <strong>' + esc(label) + '</strong></div>'
       + '<a class="gt-back-btn" href="' + homeURL + '">Home</a>';
     document.body.insertBefore(bar, document.body.firstChild);
   }

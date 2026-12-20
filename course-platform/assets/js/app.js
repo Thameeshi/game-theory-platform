@@ -1,154 +1,197 @@
-/* Main App Controller v3.2 — Clean Student Flow + Live RBAC */
-(function (global) {
-  const CORE = ['play', 'reflect', 'learn', 'practice', 'discuss'];
-
-  function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebarOverlay').classList.add('hidden');
+/* Stratego Lab v4 — App Shell, Auth Gate & Enforced RBAC Router */
+(function (g) {
+  function openMenu() {
+    document.getElementById('side').classList.add('open');
+    document.getElementById('scrim').classList.remove('hidden');
   }
-  function openSidebar() {
-    document.getElementById('sidebar').classList.add('open');
-    document.getElementById('sidebarOverlay').classList.remove('hidden');
+  function closeMenu() {
+    const s = document.getElementById('side');
+    const sc = document.getElementById('scrim');
+    if (s) s.classList.remove('open');
+    if (sc) sc.classList.add('hidden');
   }
 
-  function refreshChrome(activeNav, activeWeekId) {
-    const C = global.GT_COURSE;
-    const s = GTStore.load();
+  function renderAccessDenied(root, user) {
+    const U = g.GTUI;
+    root.innerHTML = `<div class="card" style="text-align:center;padding:3rem 1.5rem;max-width:560px;margin:2rem auto">
+      ${U.empty('🔒', 'Access Restricted', 'Your ' + g.GTAuth.ROLES[user.role].label + ' account cannot open this page.')}
+      <button class="btn mt" data-go="/">← Go to My Home</button>
+    </div>`;
+  }
 
-    // RBAC sidebar visibility
-    const rbac = document.getElementById('rbacSection');
-    const navAdmin = document.getElementById('navAdmin');
-    if (rbac) rbac.classList.toggle('hidden', s.role === 'student');
-    if (navAdmin) navAdmin.classList.toggle('hidden', s.role !== 'admin');
+  function mountApp() {
+    const root = document.getElementById('root');
+    const user = g.GTStore.currentUser();
 
-    const roleSel = document.getElementById('roleSwitch');
-    if (roleSel) {
-      roleSel.value = s.role;
-      roleSel.className = 'role-select role-' + s.role;
+    if (!user) {
+      g.GTViews.login(root, () => {
+        g.GTRouter.go('/');
+        mountApp();
+      });
+      return;
     }
 
-    let totalDone = 0;
-    const weeksHTML = C.weeks.map(w => {
-      if (s.publishedWeeks && s.publishedWeeks[w.id] === false && s.role === 'student') return '';
-      const wd = CORE.filter(k => s.completedStages[w.id + ':' + k]).length;
-      totalDone += wd;
-      return `<button class="sb-week-btn ${wd===5?'done':''} ${activeWeekId===w.id?'active':''}" data-go="/lessons/${w.num}">
-        <span class="sb-week-dot">${wd===5 ? '✓' : 'W' + w.num}</span>
-        <span class="sb-week-title">${GTGame.esc(w.title)}</span>
-      </button>`;
-    }).join('');
-    document.getElementById('sbWeeks').innerHTML = weeksHTML;
+    const U = g.GTUI, A = g.GTAuth, S = g.GTStore;
+    const role = A.ROLES[user.role];
+    document.body.setAttribute('data-role', user.role);
 
-    const pct = Math.round((totalDone / 40) * 100);
-    document.getElementById('sbPct').textContent = pct + '%';
-    document.getElementById('sbBar').style.width = pct + '%';
-    document.getElementById('tbBadges').textContent = `🏆 ${Object.keys(s.badges || {}).length}`;
+    const pending = A.can(user, 'teach') ? S.submissions().filter(x => x.score === null).length : 0;
+    const badges = user.role === 'student' ? Object.keys(S.progressOf(user.username).badges || {}).length : 0;
+    const navGroups = A.NAV[user.role] || A.NAV.student;
 
-    document.querySelectorAll('[data-nav]').forEach(el => {
-      el.classList.toggle('active', el.getAttribute('data-nav') === activeNav);
+    root.innerHTML = `
+      <div class="scrim hidden" id="scrim"></div>
+      <div class="shell">
+        <aside class="side" id="side" aria-label="Main navigation">
+          <div class="side-brand" data-go="/" style="cursor:pointer">
+            <div class="logo">SL</div>
+            <div>
+              <b>Stratego Lab</b>
+              <span class="role-tag">${role.label}</span>
+            </div>
+          </div>
+
+          <nav id="sideNav">
+            ${navGroups.map(grp => `
+              <div class="nav-group">${grp.group}</div>
+              ${grp.items.map(([path, ic, label]) => `
+                <button class="nav-item" data-nav="${path}" data-go="/${path}">
+                  ${U.icon(ic, 20)}
+                  <span>${label}</span>
+                  ${path === 'gradebook' && pending > 0 ? `<span class="nav-badge">${pending}</span>` : ''}
+                </button>`).join('')}
+            `).join('')}
+          </nav>
+
+          <div class="side-user">
+            ${U.avatar(user.name, role.color, 42)}
+            <div class="su-text">
+              <b>${U.esc(user.name)}</b>
+              <span>@${U.esc(user.username)}</span>
+            </div>
+            <button class="logout" id="logoutBtn" title="Sign out / Switch role">${U.icon('logout', 18)}</button>
+          </div>
+        </aside>
+
+        <div class="main">
+          <header class="topbar">
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">${U.icon('menu', 22)}</button>
+            <h2 id="pageTitle">Home</h2>
+            <div class="top-right">
+              ${user.role === 'student' ? `<button class="pill-btn" data-go="/progress" id="topBadgeBtn">🏆 ${badges}</button>` : ''}
+              <span class="role-chip"><i></i>${role.label} <span class="rc-name">· ${U.esc(user.name.split(' ')[0])}</span></span>
+            </div>
+          </header>
+          <main class="page" id="page"></main>
+        </div>
+      </div>`;
+
+    document.getElementById('menuBtn').addEventListener('click', openMenu);
+    document.getElementById('scrim').addEventListener('click', closeMenu);
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      S.logout();
+      S.toast('Signed out.');
+      mountApp();
     });
+
+    renderPage();
   }
 
-  function renderRoute() {
-    const root = document.getElementById('appRoot');
-    const r = GTRouter.parse();
+  function renderPage() {
+    const user = g.GTStore.currentUser();
+    if (!user) return mountApp();
+    const page = document.getElementById('page');
+    if (!page) return mountApp();
+
+    const A = g.GTAuth, V = g.GTViews, S = g.GTStore;
+    const r = g.GTRouter.parse();
     const top = r.parts[0] || '';
-    const titleEl = document.getElementById('tbTitle');
-    let nav = 'home', wkId = null;
+    const titleEl = document.getElementById('pageTitle');
 
-    if (top === 'curriculum' || top === 'path') {
-      nav = 'curriculum'; titleEl.textContent = 'Weeks'; GTViews.curriculum(root);
-    } else if (top === 'lessons' || top === 'week') {
-      nav = 'curriculum';
-      const num = r.parts[1] || '1';
-      const wObj = global.GT_COURSE.weeks.find(x => x.id === num || String(x.num) === num) || global.GT_COURSE.weeks[0];
-      wkId = wObj.id; titleEl.textContent = `Week ${wObj.num}`;
-      GTViews.lesson(root, wObj.num);
-    } else if (top === 'arcade') {
-      nav = 'arcade'; titleEl.textContent = 'Games'; GTViews.arcade(root, 'game');
-    } else if (top === 'labs') {
-      nav = 'labs'; titleEl.textContent = 'Labs'; GTViews.arcade(root, 'lab');
-    } else if (top === 'progress' || top === 'analytics') {
-      nav = 'progress'; titleEl.textContent = 'Progress'; GTViews.progress(root);
-    } else if (top === 'resources' || top === 'library') {
-      nav = 'resources'; titleEl.textContent = 'Notes'; GTViews.resources(root);
-    } else if (top === 'instructor') {
-      nav = 'instructor'; titleEl.textContent = 'Class & Grading'; GTViews.instructor(root);
-    } else if (top === 'admin') {
-      nav = 'admin'; titleEl.textContent = 'Admin Roles'; GTViews.admin(root);
-    } else {
-      nav = 'home'; titleEl.textContent = 'Home'; GTViews.home(root);
+    // Refresh dynamic counters (badges / pending grades)
+    const tb = document.getElementById('topBadgeBtn');
+    if (tb && user.role === 'student') {
+      tb.textContent = '🏆 ' + Object.keys(S.progressOf(user.username).badges || {}).length;
+    }
+    const gbBtn = document.querySelector('[data-nav="gradebook"]');
+    if (gbBtn) {
+      const pending = S.submissions().filter(x => x.score === null).length;
+      const old = gbBtn.querySelector('.nav-badge');
+      if (old) old.remove();
+      if (pending > 0) gbBtn.insertAdjacentHTML('beforeend', `<span class="nav-badge">${pending}</span>`);
     }
 
-    refreshChrome(nav, wkId);
-    closeSidebar();
-    global.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function buildSearchIndex() {
-    const C = global.GT_COURSE;
-    const list = [
-      { label: 'Home', tag: 'Page', route: '/' },
-      { label: '8-Week Curriculum', tag: 'Page', route: '/curriculum' },
-      { label: 'Games (10)', tag: 'Page', route: '/arcade' },
-      { label: 'Practice Labs (8)', tag: 'Page', route: '/labs' },
-      { label: 'Progress & Badges', tag: 'Page', route: '/progress' },
-      { label: 'PDF Notes', tag: 'Page', route: '/resources' }
-    ];
-    C.weeks.forEach(w => {
-      list.push({ label: `Week ${w.num}: ${w.title}`, tag: 'Week', route: `/lessons/${w.num}` });
-      const gSlug = w.game.url.split('/').pop().replace('.html', '');
-      list.push({ label: w.game.title, tag: 'Game', href: GTRouter.isHTTP ? '/games/' + gSlug : w.game.url });
-      if (w.secondaryGame) {
-        const g2 = w.secondaryGame.url.split('/').pop().replace('.html', '');
-        list.push({ label: w.secondaryGame.title, tag: 'Game', href: GTRouter.isHTTP ? '/games/' + g2 : w.secondaryGame.url });
-      }
-      const lSlug = w.tool.url.split('/').pop().replace('.html', '');
-      list.push({ label: w.tool.title, tag: 'Lab', href: GTRouter.isHTTP ? '/labs/' + lSlug : w.tool.url });
+    // Active sidebar highlight
+    const activeKey = top === 'lessons' ? 'weeks' : top;
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-nav') === activeKey);
     });
-    return list;
+
+    // Enforce RBAC route guard!
+    const routeMeta = A.ROUTES[top];
+    if (!routeMeta) {
+      g.GTRouter.go('/');
+      return;
+    }
+    if (!A.canRoute(user, top)) {
+      titleEl.textContent = 'Access Restricted';
+      renderAccessDenied(page, user);
+      closeMenu();
+      return;
+    }
+
+    // Re-trigger subtle page entrance animation
+    page.style.animation = 'none';
+    void page.offsetWidth;
+    page.style.animation = '';
+
+    if (top === '') {
+      titleEl.textContent = user.role === 'student' ? 'Home' : 'Dashboard';
+      if (user.role === 'admin') V.adminHome(page, user);
+      else if (user.role === 'instructor') V.instructorHome(page, user);
+      else V.studentHome(page, user);
+    } else if (top === 'weeks') {
+      titleEl.textContent = 'Weeks'; V.weeks(page, user);
+    } else if (top === 'lessons') {
+      const arg = r.parts[1] || '1';
+      const w = g.GT_COURSE.weeks.find(x => x.id === arg || String(x.num) === String(arg)) || g.GT_COURSE.weeks[0];
+      titleEl.textContent = 'Week ' + w.num + ': ' + w.title;
+      V.lesson(page, user, w.num);
+    } else if (top === 'games') {
+      titleEl.textContent = 'Games'; V.games(page, user);
+    } else if (top === 'labs') {
+      titleEl.textContent = 'Labs'; V.labs(page, user);
+    } else if (top === 'notes') {
+      titleEl.textContent = 'Notes (PDF)'; V.notes(page, user);
+    } else if (top === 'progress') {
+      titleEl.textContent = 'My Progress'; V.progress(page, user);
+    } else if (top === 'students') {
+      titleEl.textContent = 'Students'; V.students(page, user);
+    } else if (top === 'gradebook') {
+      titleEl.textContent = 'Gradebook'; V.gradebook(page, user);
+    } else if (top === 'announcements') {
+      titleEl.textContent = 'Announcements'; V.announcements(page, user);
+    } else if (top === 'users') {
+      titleEl.textContent = 'Users & Roles'; V.users(page, user);
+    } else if (top === 'course') {
+      titleEl.textContent = 'Course Settings'; V.course(page, user);
+    } else if (top === 'permissions') {
+      titleEl.textContent = 'Permissions'; V.permissions(page, user);
+    }
+
+    closeMenu();
+    g.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-go]');
-    if (el) { e.preventDefault(); GTRouter.go(el.getAttribute('data-go')); }
-    const drop = document.getElementById('searchDrop');
-    if (drop && !e.target.closest('.tb-search-wrap')) drop.classList.add('hidden');
+    if (el) { e.preventDefault(); g.GTRouter.go(el.getAttribute('data-go')); }
   });
 
-  document.addEventListener('DOMContentLoaded', async () => {
-    document.getElementById('menuBtn').addEventListener('click', openSidebar);
-    document.getElementById('sbClose').addEventListener('click', closeSidebar);
-    document.getElementById('sidebarOverlay').addEventListener('click', closeSidebar);
-
-    document.getElementById('roleSwitch').addEventListener('change', e => {
-      const role = e.target.value;
-      GTStore.setRole(role);
-      GTStore.toast('Switched role to ' + role.charAt(0).toUpperCase() + role.slice(1));
-      const r = GTRouter.parse();
-      if (role === 'student' && (r.parts[0] === 'instructor' || r.parts[0] === 'admin')) GTRouter.go('/');
-      else if (role === 'instructor' && r.parts[0] === 'admin') GTRouter.go('/instructor');
-      else renderRoute();
-    });
-
-    const inp = document.getElementById('globalSearch');
-    const drop = document.getElementById('searchDrop');
-    const idx = buildSearchIndex();
-    inp.addEventListener('input', () => {
-      const q = inp.value.trim().toLowerCase();
-      if (!q) { drop.classList.add('hidden'); return; }
-      const hits = idx.filter(it => it.label.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q)).slice(0, 8);
-      drop.innerHTML = hits.length ? hits.map(it =>
-        it.route
-          ? `<button class="search-item" data-go="${it.route}"><span>${GTGame.esc(it.label)}</span><span class="chip">${it.tag}</span></button>`
-          : `<a class="search-item" href="${it.href}"><span>${GTGame.esc(it.label)}</span><span class="chip chip-teal">${it.tag}</span></a>`
-      ).join('') : `<div class="small muted" style="padding:0.6rem;">No matches.</div>`;
-      drop.classList.remove('hidden');
-    });
-
-    await GTAPI.checkHealth();
-    global.onGTRoute = renderRoute;
-    global.GTAppRefresh = renderRoute;
-    renderRoute();
+  document.addEventListener('DOMContentLoaded', () => {
+    g.onGTRoute = renderPage;
+    g.onGTStateChange = renderPage;
+    g.GTAppRefresh = renderPage;
+    mountApp();
   });
 })(window);

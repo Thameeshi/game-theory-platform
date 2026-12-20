@@ -140,15 +140,18 @@ def main():
     except Exception as e:
         fail(f"PPTX validation error: {e}")
 
-    # 6. JS syntax check via Node (if installed)
+    # 6. JS syntax check via Node (recursive across assets/js/)
     js_dir = os.path.join(platform_dir, "assets/js")
-    for fn in sorted(os.listdir(js_dir)):
-        if fn.endswith(".js"):
-            r = subprocess.run(["node", "--check", os.path.join(js_dir, fn)], capture_output=True, text=True)
-            if r.returncode == 0:
-                ok(f"JS syntax OK: {fn}")
-            else:
-                fail(f"JS syntax error in {fn}: {r.stderr.strip()}")
+    for cur_root, _, files in os.walk(js_dir):
+        for fn in sorted(files):
+            if fn.endswith(".js"):
+                full = os.path.join(cur_root, fn)
+                rel = os.path.relpath(full, js_dir)
+                r = subprocess.run(["node", "--check", full], capture_output=True, text=True)
+                if r.returncode == 0:
+                    ok(f"JS syntax OK: {rel}")
+                else:
+                    fail(f"JS syntax error in {rel}: {r.stderr.strip()}")
 
     print("\n".join(checks))
     print("-" * 60)

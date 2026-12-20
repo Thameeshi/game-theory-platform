@@ -15,6 +15,8 @@
     if (isHTTP) {
       if (location.pathname !== p) history.pushState({}, '', p);
       if (typeof global.onGTRoute === 'function') global.onGTRoute();
+    } else if (location.hash === '#' + p) {
+      if (typeof global.onGTRoute === 'function') global.onGTRoute();
     } else {
       location.hash = '#' + p;
     }
