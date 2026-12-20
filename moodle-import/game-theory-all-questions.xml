@@ -1,0 +1,3013 @@
+<?xml version="1.0" encoding="utf-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/01_Diagnostic_PreTest</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In game theory, what makes a decision 'strategic'?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Strategic interaction exists whenever outcomes depend jointly on your choice and others' choices.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It uses a computer&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strategic interaction exists whenever outcomes depend jointly on your choice and others' choices.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Your best choice depends on what others choose&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Strategic interaction exists whenever outcomes depend jointly on your choice and others' choices.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It always produces a winner and a loser&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strategic interaction exists whenever outcomes depend jointly on your choice and others' choices.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It requires calculus&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strategic interaction exists whenever outcomes depend jointly on your choice and others' choices.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which four elements define a basic game?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Every game specifies players, strategies, payoffs, and information.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Rules, dice, board, timer&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Every game specifies players, strategies, payoffs, and information.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Players, strategies, payoffs, information&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Every game specifies players, strategies, payoffs, and information.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Buyers, sellers, taxes, prices&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Every game specifies players, strategies, payoffs, and information.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Nodes, loops, variables, functions&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Every game specifies players, strategies, payoffs, and information.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;If a strategy is 'strictly dominant', it:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;A strictly dominant strategy yields a higher payoff than alternatives for every possible rival action.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Always beats every alternative regardless of what others do&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! A strictly dominant strategy yields a higher payoff than alternatives for every possible rival action.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Only wins if players cooperate&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: A strictly dominant strategy yields a higher payoff than alternatives for every possible rival action.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Never appears in business&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: A strictly dominant strategy yields a higher payoff than alternatives for every possible rival action.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always produces the fairest outcome&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: A strictly dominant strategy yields a higher payoff than alternatives for every possible rival action.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A Nash equilibrium occurs when:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;At a Nash equilibrium, no player has an incentive to deviate unilaterally (Nash, 1950).&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Total society payoff is maximized&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: At a Nash equilibrium, no player has an incentive to deviate unilaterally (Nash, 1950).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;No player can improve their payoff by changing only their own choice&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! At a Nash equilibrium, no player has an incentive to deviate unilaterally (Nash, 1950).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Both players cooperate&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: At a Nash equilibrium, no player has an incentive to deviate unilaterally (Nash, 1950).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Players move in strict turn order&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: At a Nash equilibrium, no player has an incentive to deviate unilaterally (Nash, 1950).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why might a goalkeeper randomly dive left or right?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Randomising (mixed strategy) removes the opponent's advantage from spotting patterns.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;To conserve energy&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Randomising (mixed strategy) removes the opponent's advantage from spotting patterns.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;To avoid being exploited by a predictable kicker&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Randomising (mixed strategy) removes the opponent's advantage from spotting patterns.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Because rules require equal dives&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Randomising (mixed strategy) removes the opponent's advantage from spotting patterns.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;To create a dominant strategy&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Randomising (mixed strategy) removes the opponent's advantage from spotting patterns.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q06</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In a one-shot Prisoner's Dilemma, individually rational play typically leads to:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Because defection dominates cooperation, both defect and miss the better cooperative outcome.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Mutual cooperation&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Because defection dominates cooperation, both defect and miss the better cooperative outcome.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Mutual defection (worse for both)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Because defection dominates cooperation, both defect and miss the better cooperative outcome.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Guaranteed fairness&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Because defection dominates cooperation, both defect and miss the better cooperative outcome.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A tie at zero&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Because defection dominates cooperation, both defect and miss the better cooperative outcome.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q07</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Playing the same Prisoner's Dilemma repeatedly with the same partner tends to:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;The 'shadow of the future' changes incentives so long-run cooperation pays.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Make cooperation impossible&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The 'shadow of the future' changes incentives so long-run cooperation pays.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Encourage cooperation via reputation and future retaliation&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! The 'shadow of the future' changes incentives so long-run cooperation pays.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Eliminate all strategies&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The 'shadow of the future' changes incentives so long-run cooperation pays.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Make payoffs irrelevant&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The 'shadow of the future' changes incentives so long-run cooperation pays.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q08</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Backward induction solves a sequential game by:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Backward induction prunes suboptimal moves from terminal nodes back to the root.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Guessing randomly&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Backward induction prunes suboptimal moves from terminal nodes back to the root.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Starting at the end and reasoning back to the first move&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Backward induction prunes suboptimal moves from terminal nodes back to the root.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Ignoring the second mover&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Backward induction prunes suboptimal moves from terminal nodes back to the root.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Averaging all payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Backward induction prunes suboptimal moves from terminal nodes back to the root.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q09</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In a second-price sealed-bid (Vickrey) auction, the winner pays:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;The highest bidder wins and pays the second-highest bid, incentivising truthful bidding.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Their own bid&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The highest bidder wins and pays the second-highest bid, incentivising truthful bidding.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;The second-highest bid&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! The highest bidder wins and pays the second-highest bid, incentivising truthful bidding.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The average of all bids&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The highest bidder wins and pays the second-highest bid, incentivising truthful bidding.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Zero&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The highest bidder wins and pays the second-highest bid, incentivising truthful bidding.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PRETEST_Q10</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why can an inferior technology standard sometimes dominate a market?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Network effects create tipping and coordination lock-in around one standard.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Strong network effects encourage users and developers to follow each other&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Network effects create tipping and coordination lock-in around one standard.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It is always cheaper to build&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Network effects create tipping and coordination lock-in around one standard.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Governments always mandate it&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Network effects create tipping and coordination lock-in around one standard.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Consumers prefer slower products&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Network effects create tipping and coordination lock-in around one standard.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/02_Week1_Quiz1</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q1_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Two software startups simultaneously choose 'Launch Early' or 'Launch Late'. In a payoff matrix (Row, Column), whose payoff appears FIRST?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;By standard convention, each cell lists (Row player's payoff, Column player's payoff).&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The larger payoff&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: By standard convention, each cell lists (Row player's payoff, Column player's payoff).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The column player's payoff&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: By standard convention, each cell lists (Row player's payoff, Column player's payoff).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;The row player's payoff&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! By standard convention, each cell lists (Row player's payoff, Column player's payoff).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The average payoff&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: By standard convention, each cell lists (Row player's payoff, Column player's payoff).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q1_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which of the following is NOT one of the four core building blocks of a game?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;The four building blocks are players, strategies, payoffs, and information.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Players&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The four building blocks are players, strategies, payoffs, and information.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Strategies&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The four building blocks are players, strategies, payoffs, and information.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The four building blocks are players, strategies, payoffs, and information.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Advertising budget&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! The four building blocks are players, strategies, payoffs, and information.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q1_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In game theory, saying a player is 'rational' means they:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Rationality means acting consistently to achieve one's goals given expectations about others.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Only care about money&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Rationality means acting consistently to achieve one's goals given expectations about others.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always choose selfishly even if it hurts them&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Rationality means acting consistently to achieve one's goals given expectations about others.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Choose the best option given their beliefs about others&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Rationality means acting consistently to achieve one's goals given expectations about others.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Never make mistakes in real life&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Rationality means acting consistently to achieve one's goals given expectations about others.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q1_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In 'Guess 2/3 of the Average' (0–100), if everyone guesses randomly with an average of 50, what is the winning guess?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Two-thirds of 50 is approximately 33.3 — one step of strategic reasoning.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;50&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Two-thirds of 50 is approximately 33.3 — one step of strategic reasoning.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;33.3&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Two-thirds of 50 is approximately 33.3 — one step of strategic reasoning.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;25&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Two-thirds of 50 is approximately 33.3 — one step of strategic reasoning.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;0&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Two-thirds of 50 is approximately 33.3 — one step of strategic reasoning.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q1_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which assumption separates a single-person optimization problem from a game?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Interdependence between multiple players' decisions defines a strategic game.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Scarcity of time&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Interdependence between multiple players' decisions defines a strategic game.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Presence of at least one other decision-maker whose choice affects your payoff&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Interdependence between multiple players' decisions defines a strategic game.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Using a spreadsheet&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Interdependence between multiple players' decisions defines a strategic game.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Having numeric outcomes&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Interdependence between multiple players' decisions defines a strategic game.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/03_Week2_Recap</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>W2_RECAP_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A payoff matrix is also called the _____ form of a game.&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Normal (or strategic) form represents simultaneous moves as a table.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Extensive&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Normal (or strategic) form represents simultaneous moves as a table.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Normal&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Normal (or strategic) form represents simultaneous moves as a table.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Recursive&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Normal (or strategic) form represents simultaneous moves as a table.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Random&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Normal (or strategic) form represents simultaneous moves as a table.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>W2_RECAP_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What a player knows when making a choice is called the game's:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Information describes what each player observes before deciding.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Information structure&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Information describes what each player observes before deciding.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Dominant move&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Information describes what each player observes before deciding.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Payoff cap&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Information describes what each player observes before deciding.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Focal bias&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Information describes what each player observes before deciding.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>W2_RECAP_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;If everyone in 'Guess 2/3 of the Average' is infinitely rational and expects everyone else to be, the theoretical equilibrium is:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Repeatedly applying 2/3 shrinks the guess toward 0.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;67&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Repeatedly applying 2/3 shrinks the guess toward 0.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;33&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Repeatedly applying 2/3 shrinks the guess toward 0.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;10&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Repeatedly applying 2/3 shrinks the guess toward 0.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;0&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Repeatedly applying 2/3 shrinks the guess toward 0.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>W2_RECAP_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Can a payoff represent non-monetary goals like grades, reputation, or time saved?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Payoffs capture overall utility or preference, not just currency.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Yes — any measure of preference&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Payoffs capture overall utility or preference, not just currency.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;No — only cash&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Payoffs capture overall utility or preference, not just currency.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Only in business games&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Payoffs capture overall utility or preference, not just currency.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Only for row players&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Payoffs capture overall utility or preference, not just currency.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>W2_RECAP_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In (6, 2), what payoff does the Column player receive?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;The second number in the pair belongs to the Column player.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;6&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The second number in the pair belongs to the Column player.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;2&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! The second number in the pair belongs to the Column player.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;4&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The second number in the pair belongs to the Column player.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;8&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: The second number in the pair belongs to the Column player.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/04_Week2_Quiz2</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q2_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What is a strictly dominated strategy?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Strictly dominated strategies are never best responses and can be eliminated.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;A strategy that always earns strictly less than another strategy, whatever the rival does&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Strictly dominated strategies are never best responses and can be eliminated.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The strategy with the highest single cell&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strictly dominated strategies are never best responses and can be eliminated.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A choice available only to the column player&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strictly dominated strategies are never best responses and can be eliminated.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Any move that ties for best&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strictly dominated strategies are never best responses and can be eliminated.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q2_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;How many pure-strategy Nash equilibria can a 2×2 coordination game like Meeting at Canteen vs Library have?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Coordination games commonly have two pure-strategy Nash equilibria.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always exactly one&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Coordination games commonly have two pure-strategy Nash equilibria.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Multiple (e.g., two: both Canteen, or both Library)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Coordination games commonly have two pure-strategy Nash equilibria.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always zero&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Coordination games commonly have two pure-strategy Nash equilibria.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always four&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Coordination games commonly have two pure-strategy Nash equilibria.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q2_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In The Canteen Meet-up, choosing the spot everyone naturally expects without talking relies on a:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Focal (Schelling) points help players coordinate on one equilibrium without communication.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Mixed strategy&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Focal (Schelling) points help players coordinate on one equilibrium without communication.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Dominated strategy&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Focal (Schelling) points help players coordinate on one equilibrium without communication.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Focal point&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Focal (Schelling) points help players coordinate on one equilibrium without communication.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Threat&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Focal (Schelling) points help players coordinate on one equilibrium without communication.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q2_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Using the Best-Response Matrix Tool, a cell is a pure-strategy Nash equilibrium when:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Mutual best responses mean neither player wants to switch alone.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It has the highest sum of payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Mutual best responses mean neither player wants to switch alone.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;It is a best response for BOTH players simultaneously&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Mutual best responses mean neither player wants to switch alone.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Only one player likes it&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Mutual best responses mean neither player wants to switch alone.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It lies on the top row&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Mutual best responses mean neither player wants to switch alone.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q2_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which statement about Nash equilibrium is TRUE?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;If both players play dominant strategies, neither wants to deviate — so it is also a Nash equilibrium.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Every Nash equilibrium is always best for the group&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: If both players play dominant strategies, neither wants to deviate — so it is also a Nash equilibrium.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;A dominant-strategy equilibrium is always a Nash equilibrium&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! If both players play dominant strategies, neither wants to deviate — so it is also a Nash equilibrium.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Two players must cooperate to reach it&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: If both players play dominant strategies, neither wants to deviate — so it is also a Nash equilibrium.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It only works with identical payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: If both players play dominant strategies, neither wants to deviate — so it is also a Nash equilibrium.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q2_Q06</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why is it hard for a friend group to abandon a widely used messaging app even if another app is slightly nicer?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Unilateral switching loses connection with the group, keeping the existing equilibrium stable.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;It is a two-equilibrium lock-in where switching alone lowers payoff&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Unilateral switching loses connection with the group, keeping the existing equilibrium stable.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Apps prohibit deletion&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Unilateral switching loses connection with the group, keeping the existing equilibrium stable.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The new app lacks colours&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Unilateral switching loses connection with the group, keeping the existing equilibrium stable.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;No one understands technology&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Unilateral switching loses connection with the group, keeping the existing equilibrium stable.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/05_Week3_Quiz3</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q3_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In Penalty Shootout (matching game), why is there NO pure-strategy Nash equilibrium?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Every pure pair leaves one player wishing they had switched — creating a cycle.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;No matter what pure side you pick, the opponent wants to change&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Every pure pair leaves one player wishing they had switched — creating a cycle.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Goals are worth zero&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Every pure pair leaves one player wishing they had switched — creating a cycle.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;There are too many rounds&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Every pure pair leaves one player wishing they had switched — creating a cycle.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Payoffs are missing&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Every pure pair leaves one player wishing they had switched — creating a cycle.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q3_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What is the main goal of playing a mixed strategy in a symmetric game like Matching Pennies?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Mixing at the right frequency (1/2, 1/2 here) neutralises opponent prediction.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Score maximum points every single round&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Mixing at the right frequency (1/2, 1/2 here) neutralises opponent prediction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Remain unpredictable so the opponent cannot exploit patterns&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Mixing at the right frequency (1/2, 1/2 here) neutralises opponent prediction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always confuse yourself&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Mixing at the right frequency (1/2, 1/2 here) neutralises opponent prediction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Force a cooperative truce&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Mixing at the right frequency (1/2, 1/2 here) neutralises opponent prediction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q3_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;If a kicker shoots Left 80% of the time and Right 20%, a smart goalkeeper should:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Against a biased pure opponent, the best response is to exploit the higher-frequency side.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Dive Left 100% of the time&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Against a biased pure opponent, the best response is to exploit the higher-frequency side.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Dive Right 100% of the time&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Against a biased pure opponent, the best response is to exploit the higher-frequency side.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Dive 50/50&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Against a biased pure opponent, the best response is to exploit the higher-frequency side.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Alternate L-R-L-R&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Against a biased pure opponent, the best response is to exploit the higher-frequency side.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q3_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which real-world IT problem closely mirrors Penalty Shootout's logic?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Defenders randomise limited checks so attackers cannot predict unprotected times/targets.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Sorting an array&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Defenders randomise limited checks so attackers cannot predict unprotected times/targets.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Scheduling random security audits or decoy honeypots against hackers&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Defenders randomise limited checks so attackers cannot predict unprotected times/targets.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Renaming a folder&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Defenders randomise limited checks so attackers cannot predict unprotected times/targets.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Installing fonts&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Defenders randomise limited checks so attackers cannot predict unprotected times/targets.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q3_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In a mixed-strategy Nash equilibrium, players pick probabilities that make the opponent:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Indifference prevents the opponent from gaining by shifting to any single pure strategy.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Angry&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Indifference prevents the opponent from gaining by shifting to any single pure strategy.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Indifferent between their pure actions&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Indifference prevents the opponent from gaining by shifting to any single pure strategy.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Guaranteed to win&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Indifference prevents the opponent from gaining by shifting to any single pure strategy.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Play only one move&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Indifference prevents the opponent from gaining by shifting to any single pure strategy.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/06_Week4_MidCourseTest</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which tuple correctly represents the four elements of a game?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Players, strategies, payoffs, and information form the foundation.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;(Players, Strategies, Payoffs, Information)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Players, strategies, payoffs, and information form the foundation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;(Buyers, Prices, Costs, Profit)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Players, strategies, payoffs, and information form the foundation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;(Input, Process, Output, Storage)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Players, strategies, payoffs, and information form the foundation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;(State, Loop, Branch, Return)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Players, strategies, payoffs, and information form the foundation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In a normal-form matrix, cell (3, 7) gives the Row player:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Row player payoff comes first.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;7&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Row player payoff comes first.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;3&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Row player payoff comes first.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;10&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Row player payoff comes first.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;4&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Row player payoff comes first.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which game illustrates 'thinking ahead' by eliminating dominated beliefs about others?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Guess 2/3 tests iterated reasoning about rival beliefs.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Guess 2/3 of the Average&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Guess 2/3 tests iterated reasoning about rival beliefs.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Solo crossword&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Guess 2/3 tests iterated reasoning about rival beliefs.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Coin toss alone&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Guess 2/3 tests iterated reasoning about rival beliefs.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Typing speed test&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Guess 2/3 tests iterated reasoning about rival beliefs.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;If Action A always yields a strictly lower payoff than Action B regardless of rival choice, Action A is:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Strictly dominated actions should never be played by a rational agent.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Dominant&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strictly dominated actions should never be played by a rational agent.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Strictly dominated&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Strictly dominated actions should never be played by a rational agent.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Mixed&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strictly dominated actions should never be played by a rational agent.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Cooperative&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strictly dominated actions should never be played by a rational agent.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A pure-strategy Nash equilibrium guarantees:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Nash stability focuses on unilateral deviations.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Highest total welfare&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Nash stability focuses on unilateral deviations.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;No unilateral profitable deviation&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Nash stability focuses on unilateral deviations.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Equal payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Nash stability focuses on unilateral deviations.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Zero conflict&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Nash stability focuses on unilateral deviations.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q06</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;The Canteen Meet-up game mainly demonstrates:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Players align on an obvious spot without communication.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Backward induction&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Players align on an obvious spot without communication.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Coordination and focal points&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Players align on an obvious spot without communication.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Auction shading&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Players align on an obvious spot without communication.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Repeated punishment&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Players align on an obvious spot without communication.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q07</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A game with two pure Nash equilibria is challenging because players must:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Without communication, mismatching causes coordination failure.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Avoid matrices&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Without communication, mismatching causes coordination failure.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Coordinate on which equilibrium to target&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Without communication, mismatching causes coordination failure.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always defect&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Without communication, mismatching causes coordination failure.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Remove all payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Without communication, mismatching causes coordination failure.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q08</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In Matching Pennies, the equilibrium strategy is to play Heads with probability:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;50/50 leaves the opponent indifferent.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;0&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: 50/50 leaves the opponent indifferent.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;1/4&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: 50/50 leaves the opponent indifferent.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;1/2&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! 50/50 leaves the opponent indifferent.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;1&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: 50/50 leaves the opponent indifferent.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q09</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why does an adaptive goalkeeper defeat a kicker who alternates L-R-L-R?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Strict alternation is 100% predictable once spotted.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Deterministic patterns are predictable and exploitable&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Strict alternation is 100% predictable once spotted.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Alternating is illegal&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strict alternation is 100% predictable once spotted.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Goalkeepers move faster&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strict alternation is 100% predictable once spotted.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Random kicks score less&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strict alternation is 100% predictable once spotted.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q10</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In Share or Steal (5,5 / 1,1 / 8,0), the unique Nash equilibrium in a single round is:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Steal dominates Share for both players (8&gt;5 and 1&gt;0).&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;(Share, Share)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Steal dominates Share for both players (8&gt;5 and 1&gt;0).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;(Steal, Steal)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Steal dominates Share for both players (8&gt;5 and 1&gt;0).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;(Share, Steal)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Steal dominates Share for both players (8&gt;5 and 1&gt;0).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;(Steal, Share)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Steal dominates Share for both players (8&gt;5 and 1&gt;0).&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q11</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which payoff ordering defines a Prisoner's Dilemma (T=temptation, R=reward, P=punishment, S=sucker)?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;T &gt; R &gt; P &gt; S creates the tension between private gain and mutual benefit.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;R &gt; T &gt; P &gt; S&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: T &gt; R &gt; P &gt; S creates the tension between private gain and mutual benefit.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;T &gt; R &gt; P &gt; S&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! T &gt; R &gt; P &gt; S creates the tension between private gain and mutual benefit.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;P &gt; R &gt; T &gt; S&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: T &gt; R &gt; P &gt; S creates the tension between private gain and mutual benefit.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;S &gt; P &gt; R &gt; T&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: T &gt; R &gt; P &gt; S creates the tension between private gain and mutual benefit.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q12</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What makes the Prisoner's Dilemma a 'dilemma'?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Individual incentives conflict directly with collective welfare.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It has no matrix&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Individual incentives conflict directly with collective welfare.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Mutual defection is the Nash equilibrium even though mutual cooperation is better for both&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Individual incentives conflict directly with collective welfare.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Players cannot understand numbers&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Individual incentives conflict directly with collective welfare.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;There are three players&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Individual incentives conflict directly with collective welfare.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q13</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which of these is a valid 'payoff changer' for reducing free-riding in group assignments?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Accountability reduces the reward to shirking and improves cooperation.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Removing grades&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Accountability reduces the reward to shirking and improves cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Individual peer accountability &amp; milestone checks&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Accountability reduces the reward to shirking and improves cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Ignoring late submissions&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Accountability reduces the reward to shirking and improves cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Hiding who wrote each part&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Accountability reduces the reward to shirking and improves cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q14</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;McMahon (2011) warned that classroom games alone can underperform when teaching:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;That is why this course pairs every game with video explanations, notes, and quizzes.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Intuition&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: That is why this course pairs every game with video explanations, notes, and quizzes.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Factual or definitional knowledge&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! That is why this course pairs every game with video explanations, notes, and quizzes.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Engagement&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: That is why this course pairs every game with video explanations, notes, and quizzes.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Teamwork&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: That is why this course pairs every game with video explanations, notes, and quizzes.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MIDTEST_Q15</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A hostel where every student streams 4K video at peak hour causing slow speeds for all is closest to:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Overusing shared bandwidth resembles a multi-player Prisoner's Dilemma.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;A Tragedy of the Commons / Prisoner's Dilemma&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Overusing shared bandwidth resembles a multi-player Prisoner's Dilemma.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A second-price auction&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Overusing shared bandwidth resembles a multi-player Prisoner's Dilemma.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A sequential coin race&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Overusing shared bandwidth resembles a multi-player Prisoner's Dilemma.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A pure focal point&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Overusing shared bandwidth resembles a multi-player Prisoner's Dilemma.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/07_Week5_Quiz4</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q4_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In Axelrod's computer tournaments, which simple strategy became famous for winning overall?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Tit-for-Tat starts nice, mirrors the partner's last move, and forgives immediately.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always Defect&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Tit-for-Tat starts nice, mirrors the partner's last move, and forgives immediately.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Tit-for-Tat&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Tit-for-Tat starts nice, mirrors the partner's last move, and forgives immediately.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Random&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Tit-for-Tat starts nice, mirrors the partner's last move, and forgives immediately.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always Cooperate&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Tit-for-Tat starts nice, mirrors the partner's last move, and forgives immediately.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q4_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What does 'the shadow of the future' mean in repeated games?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;High likelihood of meeting again increases the long-term payoff of cooperation.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Fear of dark rooms&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: High likelihood of meeting again increases the long-term payoff of cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;The value placed on future interactions that deters cheating today&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! High likelihood of meeting again increases the long-term payoff of cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Past losses that cannot change&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: High likelihood of meeting again increases the long-term payoff of cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Random scoring noise&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: High likelihood of meeting again increases the long-term payoff of cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q4_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which is NOT one of the four qualities Axelrod linked to successful repeated-game strategies?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Successful strategies are FORGIVING, not permanently vengeful.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Nice (never defect first)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Successful strategies are FORGIVING, not permanently vengeful.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Retaliatory (punish defection)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Successful strategies are FORGIVING, not permanently vengeful.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Vengeful forever (never forgive)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Successful strategies are FORGIVING, not permanently vengeful.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Clear (easy to read)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Successful strategies are FORGIVING, not permanently vengeful.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q4_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why does 'Always Cooperate' often lose badly in mixed tournaments?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Without retaliation, exploitative strategies farm points from it.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;It gets exploited continuously by Always Defect&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Without retaliation, exploitative strategies farm points from it.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It breaks tournament rules&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Without retaliation, exploitative strategies farm points from it.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It scores 0 against itself&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Without retaliation, exploitative strategies farm points from it.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It is too complex&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Without retaliation, exploitative strategies farm points from it.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q4_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;When a software vendor expects a 5-year contract renewal rather than a 1-time sale, incentives shift toward:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Long horizons reward reputation and mutual cooperation.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Cutting quality immediately&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Long horizons reward reputation and mutual cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Delivering reliable support to build trust and reputation&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Long horizons reward reputation and mutual cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Hiding bugs permanently&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Long horizons reward reputation and mutual cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Ignoring client tickets&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Long horizons reward reputation and mutual cooperation.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q4_Q06</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why can Forgiving Tit-for-Tat outperform strict Tit-for-Tat in noisy environments?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Occasional forgiveness stops two cooperators from getting trapped alternating C-D forever.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;It breaks accidental retaliation loops caused by one mistake&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Occasional forgiveness stops two cooperators from getting trapped alternating C-D forever.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It defects every round&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Occasional forgiveness stops two cooperators from getting trapped alternating C-D forever.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It ignores cooperation completely&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Occasional forgiveness stops two cooperators from getting trapped alternating C-D forever.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It only plays once&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Occasional forgiveness stops two cooperators from getting trapped alternating C-D forever.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/08_Week6_Quiz5</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q5_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which diagram is used to represent sequential games (moves made in order)?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Game trees show decision order, branches, and terminal payoffs.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Pie chart&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Game trees show decision order, branches, and terminal payoffs.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Game tree (extensive form)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Game trees show decision order, branches, and terminal payoffs.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Scatter plot&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Game trees show decision order, branches, and terminal payoffs.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bar chart&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Game trees show decision order, branches, and terminal payoffs.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q5_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Backward induction starts analysing a game tree from the:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Solve from the end back to the start to find optimal sequential moves.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;First move at the root&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Solve from the end back to the start to find optimal sequential moves.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Final decision nodes near the end payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Solve from the end back to the start to find optimal sequential moves.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Middle branch&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Solve from the end back to the start to find optimal sequential moves.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Random node&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Solve from the end back to the start to find optimal sequential moves.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q5_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In the 9-coin Coin Race (pick 1 or 2, last coin wins), which player wins under optimal play?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Because 9 is a multiple of 3, the second mover can always mirror 3−k to leave 6, 3, then 0!&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Second mover (always leaves multiples of 3)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Because 9 is a multiple of 3, the second mover can always mirror 3−k to leave 6, 3, then 0!&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;First mover&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Because 9 is a multiple of 3, the second mover can always mirror 3−k to leave 6, 3, then 0!&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always a draw&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Because 9 is a multiple of 3, the second mover can always mirror 3−k to leave 6, 3, then 0!&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Depends on coin colour&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Because 9 is a multiple of 3, the second mover can always mirror 3−k to leave 6, 3, then 0!&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q5_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;When is an incumbent telecom's threat of a costly price war considered NON-credible?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;If carrying out the threat lowers your own payoff at that node, rational rivals ignore it.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;When fighting hurts the incumbent more than sharing the market after entry occurs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! If carrying out the threat lowers your own payoff at that node, rational rivals ignore it.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;When advertised on TV&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: If carrying out the threat lowers your own payoff at that node, rational rivals ignore it.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;When the CEO says it loudly&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: If carrying out the threat lowers your own payoff at that node, rational rivals ignore it.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Whenever rivals are smaller&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: If carrying out the threat lowers your own payoff at that node, rational rivals ignore it.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q5_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In the standard Ultimatum Game (split 10), pure money-maximising backward induction predicts:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Real humans often reject unfair offers due to fairness norms — a great model limit!&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;5 and 5&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Real humans often reject unfair offers due to fairness norms — a great model limit!&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;9 and 1 (proposer keeps almost all, responder accepts &gt; 0)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Real humans often reject unfair offers due to fairness norms — a great model limit!&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;0 and 10&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Real humans often reject unfair offers due to fairness norms — a great model limit!&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Rejection of every offer&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Real humans often reject unfair offers due to fairness norms — a great model limit!&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q5_Q06</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;How can a firm make an otherwise non-credible commitment credible?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Strategic commitment changes your own future payoffs so following through becomes optimal.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;By saying 'trust me'&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strategic commitment changes your own future payoffs so following through becomes optimal.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Through binding contracts, sunk investments, or irreversible capacity limits&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Strategic commitment changes your own future payoffs so following through becomes optimal.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;By removing payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strategic commitment changes your own future payoffs so following through becomes optimal.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;By hiding the game tree&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strategic commitment changes your own future payoffs so following through becomes optimal.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/09_Week7_Quiz6</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q6_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Two competing mobile data providers repeatedly cutting prices to steal customers closely mirrors:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Both prefer high prices together, yet each has a temptation to undercut.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;The Prisoner's Dilemma&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Both prefer high prices together, yet each has a temptation to undercut.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The Coin Race&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Both prefer high prices together, yet each has a temptation to undercut.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Pure coordination&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Both prefer high prices together, yet each has a temptation to undercut.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A lottery&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Both prefer high prices together, yet each has a temptation to undercut.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q6_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In a First-Price Sealed-Bid auction with private value LKR 10M, a rational bidder typically bids:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Bidding 10M yields zero surplus if you win; shading leaves profit margin.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;More than 10M&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Bidding 10M yields zero surplus if you win; shading leaves profit margin.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Slightly LESS than 10M (bid shading)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Bidding 10M yields zero surplus if you win; shading leaves profit margin.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Exactly 0&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Bidding 10M yields zero surplus if you win; shading leaves profit margin.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Exactly 20M&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Bidding 10M yields zero surplus if you win; shading leaves profit margin.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q6_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In a Second-Price Sealed-Bid (Vickrey) auction, what is the best bidding strategy for private value V?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Because your bid only decides IF you win (not what you pay), bidding true value V is weakly dominant.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bid V/2&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Because your bid only decides IF you win (not what you pay), bidding true value V is weakly dominant.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Bid your true value V&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Because your bid only decides IF you win (not what you pay), bidding true value V is weakly dominant.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bid 2V&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Because your bid only decides IF you win (not what you pay), bidding true value V is weakly dominant.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bid randomly&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Because your bid only decides IF you win (not what you pay), bidding true value V is weakly dominant.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q6_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In negotiation, what does BATNA stand for?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;A strong BATNA sets your walk-away point and strengthens bargaining leverage.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Best Alternative To a Negotiated Agreement&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! A strong BATNA sets your walk-away point and strengthens bargaining leverage.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bid Auction Total Net Amount&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: A strong BATNA sets your walk-away point and strengthens bargaining leverage.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Basic Agreement Template for New Agents&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: A strong BATNA sets your walk-away point and strengthens bargaining leverage.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Balanced Average Trade Net Asset&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: A strong BATNA sets your walk-away point and strengthens bargaining leverage.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q6_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why might a university IT unit prefer a sealed-bid tender over accepting the first vendor quote?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Sealed competition improves price discovery and bargaining power.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Competition forces vendors closer to true cost, reducing buyer overpayment&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Sealed competition improves price discovery and bargaining power.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It takes zero effort&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Sealed competition improves price discovery and bargaining power.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It guarantees only one vendor applies&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Sealed competition improves price discovery and bargaining power.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It eliminates software bugs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Sealed competition improves price discovery and bargaining power.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Q6_Q06</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In a role-play where buyer and vendor share private briefs, revealing your maximum budget immediately usually:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Exposing your walk-away limit lets the other side capture most of the surplus.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Reduces your bargaining surplus&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Exposing your walk-away limit lets the other side capture most of the surplus.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Doubles your BATNA&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Exposing your walk-away limit lets the other side capture most of the surplus.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Prevents any deal&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Exposing your walk-away limit lets the other side capture most of the surplus.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Creates a mixed equilibrium&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Exposing your walk-away limit lets the other side capture most of the surplus.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/GameTheory/10_Diagnostic_PostTest</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;An IT team decides whether to patch a server while hackers decide whether to exploit it. Why is this a game?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Strategic interdependence defines the interaction.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Both outcomes depend on what the other side chooses&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Strategic interdependence defines the interaction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Only one side has a computer&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strategic interdependence defines the interaction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Payoffs are always equal&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strategic interdependence defines the interaction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;There are no strategies&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Strategic interdependence defines the interaction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which representation works best for analysing a vendor responding after a buyer announces a tender?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Sequential moves are modelled clearly using a game tree.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Game tree (extensive form)&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Sequential moves are modelled clearly using a game tree.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Unlabelled matrix only&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Sequential moves are modelled clearly using a game tree.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Pie chart&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Sequential moves are modelled clearly using a game tree.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Word cloud&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Sequential moves are modelled clearly using a game tree.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Eliminating strictly dominated strategies helps analysts:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Dominated actions are never chosen by rational players.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Narrow down realistic rational outcomes&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Dominated actions are never chosen by rational players.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Add more players&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Dominated actions are never chosen by rational players.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Remove payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Dominated actions are never chosen by rational players.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Force mixed strategies&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Dominated actions are never chosen by rational players.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Two cloud teams picking incompatible API formats accidentally exemplify:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Mismatched standards lose mutual compatibility benefits.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;A coordination failure across multiple equilibria&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Mismatched standards lose mutual compatibility benefits.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A second-price auction&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Mismatched standards lose mutual compatibility benefits.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Tit-for-Tat&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Mismatched standards lose mutual compatibility benefits.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Backward induction&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Mismatched standards lose mutual compatibility benefits.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;In 'Guard the Servers', why shouldn't the patrol guard ONLY the highest-value server 100% of the time?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Predictable defence invites guaranteed attacks on softer targets.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;An adaptive attacker will reliably strike unguarded servers&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Predictable defence invites guaranteed attacks on softer targets.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;High-value servers cannot be attacked&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Predictable defence invites guaranteed attacks on softer targets.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Patrols score negative points&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Predictable defence invites guaranteed attacks on softer targets.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;All servers are identical&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Predictable defence invites guaranteed attacks on softer targets.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q06</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What changes a one-shot Prisoner's Dilemma into a cooperative equilibrium?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Repeated interaction supports conditional cooperation such as Tit-for-Tat.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Indefinite repetition and reputation ('shadow of the future')&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Repeated interaction supports conditional cooperation such as Tit-for-Tat.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Hiding all payoffs&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Repeated interaction supports conditional cooperation such as Tit-for-Tat.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Removing one player&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Repeated interaction supports conditional cooperation such as Tit-for-Tat.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Banning communication forever&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Repeated interaction supports conditional cooperation such as Tit-for-Tat.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q07</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A strategy that starts by cooperating, retaliates against defection, and forgives once the partner cooperates again is:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Tit-for-Tat embodies nice, retaliatory, forgiving, and clear play.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always Defect&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Tit-for-Tat embodies nice, retaliatory, forgiving, and clear play.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Tit-for-Tat&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Tit-for-Tat embodies nice, retaliatory, forgiving, and clear play.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Pure Random&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Tit-for-Tat embodies nice, retaliatory, forgiving, and clear play.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Dominated&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Tit-for-Tat embodies nice, retaliatory, forgiving, and clear play.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q08</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Checking whether a competitor's entry-deterring threat hurts the competitor itself tests:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Non-credible threats fail backward induction.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Credibility via backward induction&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Non-credible threats fail backward induction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Bid shading&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Non-credible threats fail backward induction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Focal points&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Non-credible threats fail backward induction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Mixed fractions&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Non-credible threats fail backward induction.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q09</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which auction format encourages bidders with private values to submit their true valuation?&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Paying the second-highest bid makes truthful bidding weakly dominant.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Second-price sealed-bid (Vickrey) auction&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Paying the second-highest bid makes truthful bidding weakly dominant.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;First-price sealed-bid auction&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Paying the second-highest bid makes truthful bidding weakly dominant.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Unannounced tender&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Paying the second-highest bid makes truthful bidding weakly dominant.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Random draw&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Paying the second-highest bid makes truthful bidding weakly dominant.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>POSTTEST_Q10</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A strong strategic recommendation using game theory should always include:&lt;/p&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>&lt;p&gt;Explicitly naming model limitations shows extended-abstract (SOLO) reasoning.&lt;/p&gt;</text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;A note on what the simplified model leaves out or assumes&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Correct! Explicitly naming model limitations shows extended-abstract (SOLO) reasoning.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Only buzzwords&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Explicitly naming model limitations shows extended-abstract (SOLO) reasoning.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;No alternative view&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Explicitly naming model limitations shows extended-abstract (SOLO) reasoning.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A claim of 100% certainty&lt;/p&gt;</text>
+      <feedback format="html">
+        <text>&lt;p&gt;Review: Explicitly naming model limitations shows extended-abstract (SOLO) reasoning.&lt;/p&gt;</text>
+      </feedback>
+    </answer>
+  </question>
+</quiz>

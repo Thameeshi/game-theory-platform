@@ -1,0 +1,33 @@
+# Optional Local Moodle + MariaDB Stack for Offline Live Demo
+# Usage: docker compose -f moodle-import/docker-compose.moodle.yml up -d
+services:
+  mariadb:
+    image: bitnami/mariadb:11.4
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+      - MARIADB_USER=bn_moodle
+      - MARIADB_DATABASE=bitnami_moodle
+    volumes:
+      - mariadb_data:/bitnami/mariadb
+
+  moodle:
+    image: bitnami/moodle:4.5
+    ports:
+      - "8080:8080"
+    environment:
+      - MOODLE_DATABASE_HOST=mariadb
+      - MOODLE_DATABASE_PORT_NUMBER=3306
+      - MOODLE_DATABASE_USER=bn_moodle
+      - MOODLE_DATABASE_NAME=bitnami_moodle
+      - ALLOW_EMPTY_PASSWORD=yes
+      - MOODLE_USERNAME=admin
+      - MOODLE_PASSWORD=ChangeMe123!
+      - MOODLE_SITE_NAME=IS 4000 Game Theory Course
+    depends_on:
+      - mariadb
+    volumes:
+      - moodle_data:/bitnami/moodle
+
+volumes:
+  mariadb_data:
+  moodle_data:

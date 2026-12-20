@@ -1,0 +1,17 @@
+{
+  "title": "Post-Course Engagement, Usability & Enjoyment Survey",
+  "scale": "1 (Strongly Disagree) to 5 (Strongly Agree)",
+  "likertItems": [
+    "Playable HTML5 games improved my intuition before formal notation.",
+    "The Play-Reflect-Learn-Practice-Discuss rhythm kept me engaged each week.",
+    "The course worked smoothly on my mobile device with limited bandwidth.",
+    "Downloadable PDFs and transcripts were helpful for offline revision.",
+    "Auto-graded quizzes and instant feedback corrected misconceptions early.",
+    "Collaborative forums, wiki, and paired tasks enriched my learning.",
+    "Polls, leaderboards, and badges made the course enjoyable."
+  ],
+  "openEnded": [
+    "Which game or week helped your understanding the most, and why?",
+    "What one change would improve this course for future Sri Lankan undergraduates?"
+  ]
+}
