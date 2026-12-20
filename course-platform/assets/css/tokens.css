@@ -1,0 +1,84 @@
+/* Playing to Learn: Game Theory — Design System Tokens
+ * Zero external font downloads for low-bandwidth accessibility.
+ */
+:root {
+  --bg: #f4f7fb;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #e9eff6;
+  --text: #142235;
+  --text-muted: #52657d;
+  --border: #d5dfec;
+  --border-strong: #b6c6db;
+
+  --primary: #1e3a5f;
+  --primary-hover: #152b47;
+  --primary-soft: #e6eef8;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-soft: #e3f6f4;
+  --gold: #d97706;
+  --gold-soft: #fef3c7;
+  --success: #059669;
+  --success-soft: #d1fae5;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 34, 53, 0.06);
+  --shadow-md: 0 6px 18px rgba(20, 34, 53, 0.08);
+  --shadow-lg: 0 12px 30px rgba(20, 34, 53, 0.12);
+
+  --max-w: 1180px;
+  --tap-min: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #0f1724;
+    --bg-elevated: #172336;
+    --bg-subtle: #1f2e47;
+    --text: #eef3fa;
+    --text-muted: #9eb0c7;
+    --border: #2a3c58;
+    --border-strong: #3c5377;
+    --primary: #4e89c8;
+    --primary-hover: #6ba1d8;
+    --primary-soft: #1b2f4d;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #12363a;
+    --gold: #f59e0b;
+    --gold-soft: #3a2b10;
+    --success: #34d399;
+    --success-soft: #0f3528;
+    --danger: #f87171;
+    --danger-soft: #3e191b;
+    --info: #60a5fa;
+    --info-soft: #162e52;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, svg { max-width: 100%; height: auto; }
+button, input, select, textarea { font-family: inherit; font-size: 1rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
