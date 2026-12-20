@@ -1,4 +1,4 @@
-/* View: Split Login Screen with 1-Click Role Selection & Real Credential Auth */
+/* View: Split Login Screen (Blue/White/Orange · Custom Duotone Emblems) */
 (function (g) {
   function renderLogin(root, onSuccess) {
     const U = g.GTUI;
@@ -14,11 +14,11 @@
           <div class="login-art-inner">
             <div class="logo-lg">SL</div>
             <h1>Learn strategy<br>by <span>playing first</span>.</h1>
-            <p>Short interactive games, clear lessons and instant feedback across 8 weekly topics.</p>
+            <p>Interactive strategy games, hands-on labs and study guides across 8 structured weeks.</p>
             <div class="feat-row">
-              <span class="feat">🎮 10 Playable Games</span>
-              <span class="feat">🧪 8 Strategy Labs</span>
-              <span class="feat">📄 10 Study PDFs</span>
+              <span class="feat">${U.icon('game', 18)} 11 Interactive Games</span>
+              <span class="feat">${U.icon('flask', 18)} 8 Guided Labs</span>
+              <span class="feat">${U.icon('file', 18)} Interactive PDFs</span>
             </div>
           </div>
         </div>
@@ -26,13 +26,13 @@
         <div class="login-panel">
           <form class="login-box" id="loginForm" novalidate>
             <h2>Welcome back</h2>
-            <p class="lead">Pick a role to preview, or sign in with any account.</p>
+            <p class="lead">Select a role to preview, or sign in with your account.</p>
 
             <div class="role-cards" id="roleCards">
               ${['student', 'instructor', 'admin'].map(k => {
                 const role = R[k];
-                return `<button type="button" class="role-card ${k === selectedRole ? 'sel' : ''}" data-r="${k}" style="--rc:${role.color};--rcs:${role.soft}">
-                  <span class="ri">${role.emoji}</span>
+                return `<button type="button" class="role-card ${k === selectedRole ? 'sel' : ''}" data-r="${k}">
+                  <span class="ri">${U.icon(role.icon, 28)}</span>
                   <b>${role.label}</b>
                   <small>${role.desc}</small>
                 </button>`;
@@ -47,11 +47,11 @@
 
             <div class="form-error hidden" id="loginErr"></div>
 
-            <button type="submit" class="btn btn-lg btn-block" id="loginBtn">
+            <button type="submit" class="btn btn-orange btn-lg btn-block" id="loginBtn">
               Sign in as Student ${U.icon('arrow', 20)}
             </button>
 
-            <p class="hint">Demo accounts: <b>student</b>, <b>kavindi</b>, <b>instructor</b>, <b>admin</b> · Password: <b>demo123</b></p>
+            <p class="hint">Accounts: <b>student</b> · <b>kavindi</b> · <b>instructor</b> · <b>admin</b> &nbsp;|&nbsp; Password: <b>demo123</b></p>
           </form>
         </div>
       </div>`;
@@ -83,7 +83,7 @@
         return;
       }
       if (g.GTSfx) g.GTSfx.ok();
-      g.GTStore.toast('Welcome, ' + res.user.name + '!');
+      g.GTStore.toast('Signed in as ' + res.user.name);
       onSuccess(res.user);
     });
   }

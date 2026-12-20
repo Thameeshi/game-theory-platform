@@ -5,67 +5,76 @@
   <title>W8: Guard the Servers</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
   <style>
-    .server-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 1rem 0; }
-    @media (max-width: 560px) { .server-grid { grid-template-columns: 1fr; } }
-    .srv-card {
-      background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 1.1rem 0.9rem;
-      border: 3px solid #334155; text-align: center; cursor: pointer;
-      transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .srv-card:hover { transform: translateY(-3px); border-color: #14b8a6; }
-    .srv-card.shield { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16,185,129,0.28); }
-    .srv-card.breach { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.3); }
-    .srv-val { display: inline-block; margin-top: 0.4rem; padding: 0.18rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: rgba(255,255,255,0.12); color: #fde68a; }
-    .srv-lights { display: flex; justify-content: center; gap: 5px; margin: 0.65rem 0 0.25rem; }
-    .srv-lights i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+    .radar-wrap { border-radius:18px; overflow:hidden; border:2px solid var(--g-border); background:#0b1c40; margin:.85rem 0; }
+    .srv-node { cursor:pointer; transition:transform .16s; transform-box:fill-box; transform-origin:center; }
+    .srv-node:hover { transform:scale(1.06); }
+    #packet { transition:all .42s cubic-bezier(.22,1,.36,1); }
   </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 8 · Cybersecurity Mixed Strategies</span>
+      <span class="game-tag">Week 8 · Live Cyber-Radar Defense</span>
       <h1>Guard the Servers</h1>
-      <p>Click a server to protect it from an adaptive hacker AI — then swap roles and attack!</p>
+      <p>Click a <strong>Server Node</strong> on the live network radar to deploy your Blue Shield against an adaptive Orange Attacker — then swap roles!</p>
     </div>
     <span class="g-pill" id="rndPill">Defender · 0 / 8</span>
   </div>
 
-  <div class="g-row" style="justify-content:center;margin-bottom:0.75rem;">
-    <button class="g-btn g-btn-sm g-btn-primary" id="defBtn">🛡️ Play as Defender</button>
-    <button class="g-btn g-btn-sm" id="atkBtn">⚡ Swap: Play as Attacker</button>
-    <button class="g-btn g-btn-sm" id="resetBtn">Reset</button>
+  <div class="g-row" style="justify-content:center;margin-bottom:.85rem">
+    <button class="g-btn g-btn-sm g-btn-primary" id="defBtn">Play as Defender</button>
+    <button class="g-btn g-btn-sm" id="atkBtn">Swap: Play as Attacker</button>
+    <button class="g-btn g-btn-sm" id="resetBtn">Reset Radar</button>
   </div>
 
   <div class="g-stats">
-    <div class="g-stat"><strong id="stPts">0</strong><span id="stPtsLbl">Damage Taken</span></div>
+    <div class="g-stat"><strong id="stPts">0</strong><span id="stPtsLbl">Total Loss</span></div>
     <div class="g-stat"><strong id="stBlk">0</strong><span>Blocked</span></div>
     <div class="g-stat"><strong id="stHit">0</strong><span>Breaches</span></div>
   </div>
 
-  <p id="promptTxt" style="text-align:center;font-weight:700;color:#14284b;margin:0.4rem 0;">Click which server to PATROL this round:</p>
-  <div class="server-grid">
-    <button class="srv-card" data-s="0" id="srv0">
-      <div style="font-size:2.3rem;">🗄️</div>
-      <div class="srv-lights"><i></i><i></i><i></i></div>
-      <div style="font-weight:800;font-size:1.05rem;">Payment DB</div>
-      <span class="srv-val">Value: 100 pts</span>
-      <div id="tag0" style="font-size:0.78rem;margin-top:0.45rem;min-height:18px;color:#94a3b8;">Ready</div>
-    </button>
-    <button class="srv-card" data-s="1" id="srv1">
-      <div style="font-size:2.3rem;">🖥️</div>
-      <div class="srv-lights"><i></i><i></i><i></i></div>
-      <div style="font-weight:800;font-size:1.05rem;">API Server</div>
-      <span class="srv-val">Value: 60 pts</span>
-      <div id="tag1" style="font-size:0.78rem;margin-top:0.45rem;min-height:18px;color:#94a3b8;">Ready</div>
-    </button>
-    <button class="srv-card" data-s="2" id="srv2">
-      <div style="font-size:2.3rem;">📄</div>
-      <div class="srv-lights"><i></i><i></i><i></i></div>
-      <div style="font-weight:800;font-size:1.05rem;">Public Docs</div>
-      <span class="srv-val">Value: 25 pts</span>
-      <div id="tag2" style="font-size:0.78rem;margin-top:0.45rem;min-height:18px;color:#94a3b8;">Ready</div>
-    </button>
+  <div class="radar-wrap">
+    <svg viewBox="0 0 680 310" width="100%" style="display:block">
+      <!-- Radar grid rings -->
+      <circle cx="340" cy="255" r="190" fill="none" stroke="rgba(147,197,253,.14)" stroke-width="1.5"/>
+      <circle cx="340" cy="255" r="125" fill="none" stroke="rgba(147,197,253,.14)" stroke-width="1.5"/>
+      <!-- Network lines from Threat Source to 3 servers -->
+      <line x1="340" y1="255" x2="145" y2="105" stroke="rgba(147,197,253,.35)" stroke-width="3" stroke-dasharray="6 5"/>
+      <line x1="340" y1="255" x2="340" y2="95"  stroke="rgba(147,197,253,.35)" stroke-width="3" stroke-dasharray="6 5"/>
+      <line x1="340" y1="255" x2="535" y2="105" stroke="rgba(147,197,253,.35)" stroke-width="3" stroke-dasharray="6 5"/>
+
+      <!-- Flying Attack Packet -->
+      <circle id="packet" cx="340" cy="255" r="10" fill="#f97316" stroke="#fff" stroke-width="2.5" opacity="0"/>
+
+      <!-- 3 Interactive Server Nodes -->
+      <g class="srv-node" data-s="0" id="node0">
+        <rect x="70" y="45" width="150" height="106" rx="16" fill="#152c5e" stroke="#60a5fa" stroke-width="3" id="box0"/>
+        <rect x="92" y="64" width="106" height="12" rx="4" fill="#2563eb"/><circle cx="185" cy="70" r="3" fill="#fdba74"/>
+        <rect x="92" y="82" width="106" height="12" rx="4" fill="#2563eb"/><circle cx="185" cy="88" r="3" fill="#4ade80"/>
+        <text x="145" y="116" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">Payment DB</text>
+        <text x="145" y="136" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="800">VALUE: 100</text>
+      </g>
+      <g class="srv-node" data-s="1" id="node1">
+        <rect x="265" y="35" width="150" height="106" rx="16" fill="#152c5e" stroke="#60a5fa" stroke-width="3" id="box1"/>
+        <rect x="287" y="54" width="106" height="12" rx="4" fill="#2563eb"/><circle cx="380" cy="60" r="3" fill="#fdba74"/>
+        <rect x="287" y="72" width="106" height="12" rx="4" fill="#2563eb"/><circle cx="380" cy="78" r="3" fill="#4ade80"/>
+        <text x="340" y="106" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">API Server</text>
+        <text x="340" y="126" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="800">VALUE: 60</text>
+      </g>
+      <g class="srv-node" data-s="2" id="node2">
+        <rect x="460" y="45" width="150" height="106" rx="16" fill="#152c5e" stroke="#60a5fa" stroke-width="3" id="box2"/>
+        <rect x="482" y="64" width="106" height="12" rx="4" fill="#2563eb"/><circle cx="575" cy="70" r="3" fill="#4ade80"/>
+        <rect x="482" y="82" width="106" height="12" rx="4" fill="#2563eb"/><circle cx="575" cy="88" r="3" fill="#4ade80"/>
+        <text x="535" y="116" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">Public Docs</text>
+        <text x="535" y="136" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="800">VALUE: 25</text>
+      </g>
+
+      <!-- Threat Origin -->
+      <circle cx="340" cy="255" r="24" fill="#f97316" stroke="#fff" stroke-width="3"/>
+      <text x="340" y="259" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">NET</text>
+      <text id="radarMsg" x="340" y="298" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="800">Click a Server Node to PATROL it this round</text>
+    </svg>
   </div>
 
   <div id="outBox" class="g-callout g-hidden"></div>
@@ -73,83 +82,92 @@
 <script src="../assets/js/game-ui.js"></script>
 <script>
 (function(){
-  const vals = [100, 60, 25], names = ['Payment DB', 'API Server', 'Public Docs'], MAX = 8;
-  let role = 'def', round = 0, pts = 0, blk = 0, hit = 0, hist = [];
+  const vals=[100,60,25], names=['Payment DB','API Server','Public Docs'], pos=[[145,105],[340,95],[535,105]], MAX=8;
+  let role='def', round=0, pts=0, blk=0, hit=0, hist=[], busy=false;
 
   function aiPick() {
-    if (hist.length < 2 || Math.random() < 0.22) {
-      const r = Math.random(); return r < 0.54 ? 0 : r < 0.84 ? 1 : 2;
-    }
-    const c = [0,0,0]; hist.forEach(x => c[x]++);
-    if (role === 'def') {
-      let best = 0, bs = -1;
-      for (let i=0;i<3;i++){ const sc = vals[i] * (1.15 - c[i]/hist.length); if (sc>bs){bs=sc;best=i;} }
+    if (hist.length < 2 || Math.random() < 0.22) { const r=Math.random(); return r<0.54?0:r<0.84?1:2; }
+    const c=[0,0,0]; hist.forEach(x=>c[x]++);
+    if (role==='def') {
+      let best=0, bs=-1;
+      for (let i=0;i<3;i++){ const sc=vals[i]*(1.15-c[i]/hist.length); if(sc>bs){bs=sc;best=i;} }
       return best;
     }
     return c.indexOf(Math.max(...c));
   }
 
-  function clearFX() {
+  function clearNodes() {
     for (let i=0;i<3;i++) {
-      const el = document.getElementById('srv'+i);
-      el.classList.remove('shield','breach');
-      document.getElementById('tag'+i).textContent = 'Ready';
+      const b = document.getElementById('box'+i);
+      b.setAttribute('stroke', '#60a5fa'); b.setAttribute('fill', '#152c5e');
     }
   }
 
-  function reset(newRole) {
-    if (newRole) role = newRole;
-    round = 0; pts = 0; blk = 0; hit = 0; hist = [];
-    clearFX();
-    document.getElementById('stPts').textContent = '0';
-    document.getElementById('stBlk').textContent = '0';
-    document.getElementById('stHit').textContent = '0';
-    document.getElementById('stPtsLbl').textContent = role==='def'?'Damage Taken':'Value Captured';
-    document.getElementById('rndPill').textContent = (role==='def'?'Defender':'Attacker') + ' · 0 / ' + MAX;
-    document.getElementById('promptTxt').textContent = role==='def'?'Click which server to PATROL this round:':'Click which server to ATTACK this round:';
+  function reset(nr) {
+    if (nr) role = nr;
+    round=0; pts=0; blk=0; hit=0; hist=[]; busy=false; clearNodes();
+    document.getElementById('stPts').textContent='0';
+    document.getElementById('stBlk').textContent='0';
+    document.getElementById('stHit').textContent='0';
+    document.getElementById('stPtsLbl').textContent=role==='def'?'Total Loss':'Value Captured';
+    document.getElementById('rndPill').textContent=(role==='def'?'Defender':'Attacker')+' · 0 / '+MAX;
+    document.getElementById('radarMsg').textContent=role==='def'?'Click a Server Node to PATROL it this round':'Click a Server Node to ATTACK it this round';
     document.getElementById('defBtn').classList.toggle('g-btn-primary', role==='def');
-    document.getElementById('atkBtn').classList.toggle('g-btn-primary', role==='atk');
+    document.getElementById('atkBtn').classList.toggle('g-btn-accent', role==='atk');
     document.getElementById('outBox').classList.add('g-hidden');
   }
 
-  document.querySelectorAll('[data-s]').forEach(btn => btn.addEventListener('click', () => {
-    if (round >= MAX) return;
-    clearFX();
-    const p = Number(btn.getAttribute('data-s'));
+  document.querySelectorAll('[data-s]').forEach(el => el.addEventListener('click', () => {
+    if (busy || round >= MAX) return;
+    busy = true; clearNodes();
+    const p = Number(el.getAttribute('data-s'));
     const ai = aiPick();
     hist.push(p); round++;
+    const atkTarget = role==='def' ? ai : p;
+    const defTarget = role==='def' ? p : ai;
     const matched = p === ai;
-    if (matched) {
-      blk++;
-      document.getElementById('srv'+p).classList.add('shield');
-      document.getElementById('tag'+p).textContent = role==='def' ? '🛡️ ATTACK BLOCKED!' : '🛡️ Caught by patrol!';
-    } else {
-      hit++; pts += vals[role==='def' ? ai : p];
-      document.getElementById('srv'+p).classList.add('shield');
-      document.getElementById('srv'+ai).classList.add(role==='def' ? 'breach' : 'shield');
-      document.getElementById('tag'+ai).textContent = role==='def' ? '🚨 BREACHED! (-'+vals[ai]+')' : 'Patrolled here';
-      if (role === 'atk') { document.getElementById('srv'+p).classList.add('breach'); document.getElementById('tag'+p).textContent = '⚡ CAPTURED! (+'+vals[p]+')'; }
-    }
-    document.getElementById('stPts').textContent = pts;
-    document.getElementById('stBlk').textContent = blk;
-    document.getElementById('stHit').textContent = hit;
-    document.getElementById('rndPill').textContent = (role==='def'?'Defender':'Attacker') + ' · ' + round + ' / ' + MAX;
-    if (round === MAX) {
-      const box = document.getElementById('outBox');
-      box.className = 'g-callout';
-      box.innerHTML = role==='def'
-        ? `<strong>Shift Over! Total Damage = ${pts} pts.</strong> Notice how guarding only Payment DB invites guaranteed attacks on API & Docs — randomising patrols lowers expected loss!`
-        : `<strong>Raid Over! Total Value Captured = ${pts} pts.</strong> Now try swapping back to Defender and mixing unpredictably!`;
-      GTGame.notifyParent({ weekId:'w8', completeStage:'play' });
-      if (location.protocol.startsWith('http')) {
-        fetch('/api/leaderboard', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ game:'servers', name:'You', score:pts, meta:role==='def'?'Damage':'Captured' }) }).catch(()=>{});
+
+    // Animate attack packet along line
+    const pkt = document.getElementById('packet');
+    pkt.setAttribute('cx', '340'); pkt.setAttribute('cy', '255'); pkt.setAttribute('opacity', '1');
+    requestAnimationFrame(() => {
+      pkt.setAttribute('cx', pos[atkTarget][0]);
+      pkt.setAttribute('cy', pos[atkTarget][1]);
+    });
+
+    setTimeout(() => {
+      document.getElementById('box'+defTarget).setAttribute('stroke', '#22c55e');
+      document.getElementById('box'+defTarget).setAttribute('fill', '#14532d');
+      if (matched) {
+        blk++;
+        document.getElementById('radarMsg').textContent = `BLOCKED at ${names[defTarget]}! Blue Shield held.`;
+      } else {
+        hit++; pts += vals[atkTarget];
+        document.getElementById('box'+atkTarget).setAttribute('stroke', '#f97316');
+        document.getElementById('box'+atkTarget).setAttribute('fill', '#7c2d12');
+        document.getElementById('radarMsg').textContent = `BREACH on ${names[atkTarget]}! (${vals[atkTarget]} pts)`;
       }
-    }
+      pkt.setAttribute('opacity', '0');
+      document.getElementById('stPts').textContent = pts;
+      document.getElementById('stBlk').textContent = blk;
+      document.getElementById('stHit').textContent = hit;
+      document.getElementById('rndPill').textContent = (role==='def'?'Defender':'Attacker')+' · '+round+' / '+MAX;
+      busy = false;
+      if (round === MAX) {
+        const box = document.getElementById('outBox');
+        box.className = 'g-callout';
+        box.innerHTML = role==='def'
+          ? `<strong>Shift Complete! Total Loss = ${pts} pts.</strong> Notice how guarding only Payment DB invites guaranteed attacks on API & Docs — weighted random patrols minimize expected damage!`
+          : `<strong>Raid Complete! Value Captured = ${pts} pts.</strong> Now swap back to Defender and outsmart the adaptive attacker!`;
+        GTGame.notifyParent({ weekId:'w8', completeStage:'play' });
+      }
+    }, 450);
   }));
 
   document.getElementById('defBtn').addEventListener('click', () => reset('def'));
   document.getElementById('atkBtn').addEventListener('click', () => reset('atk'));
   document.getElementById('resetBtn').addEventListener('click', () => reset());
+  reset('def');
 })();
 </script>
 </body>

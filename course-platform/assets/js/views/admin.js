@@ -1,6 +1,6 @@
-/* Views: Admin Screens (Dashboard, Users & Roles, Course Settings, Permissions) */
+/* Views: Admin Screens (Blue/White/Orange · Custom Duotone Emblems) */
 (function (g) {
-  function adminHome(root, user) {
+  function adminHome(root) {
     const U = g.GTUI, S = g.GTStore, R = g.GTAuth.ROLES;
     const s = S.load();
     const pubCount = g.GT_COURSE.weeks.filter(w => s.publishedWeeks[w.id] !== false).length;
@@ -8,28 +8,25 @@
 
     root.innerHTML = `
       <div class="hello">
-        <h1>Admin Console 🛡️</h1>
-        <p class="lead">Manage accounts, roles, course visibility and activity.</p>
+        <h1>Admin Console</h1>
+        <p class="lead">Manage user accounts, role permissions, materials and week visibility.</p>
       </div>
 
       <div class="stat-grid">
-        ${U.stat(s.users.length, 'Total Users', 'users', '#e11d48', '#fff1f2', '/users')}
-        ${U.stat(pubCount + ' / 8', 'Published Weeks', 'book', '#4f46e5', '#eef2ff', '/course')}
-        ${U.stat(pending, 'Pending Grades', 'check', '#f59e0b', '#fef3c7', '/gradebook')}
-        ${U.stat(s.audit.length, 'Audit Events', 'shield', '#059669', '#ecfdf5', '/permissions')}
+        ${U.stat(s.users.length, 'Total Users', 'users', '#1d4ed8', '#e8f1ff', '/users')}
+        ${U.stat(pubCount + ' / 8', 'Published Weeks', 'book', '#f97316', '#fff2e8', '/course')}
+        ${U.stat(pending, 'Pending Grades', 'check', '#2563eb', '#e8f1ff', '/gradebook')}
+        ${U.stat(S.allMaterials().length, 'Course Materials', 'upload', '#ea580c', '#fff2e8', '/materials')}
       </div>
 
       <div class="two-col">
         <div class="card">
-          <div class="card-head">
-            <h3>Users by Role</h3>
-            <button class="link-btn" data-go="/users">Manage Users →</button>
-          </div>
+          <div class="card-head"><h3>Users by Role</h3><button class="link-btn" data-go="/users">Manage Users →</button></div>
           ${['student', 'instructor', 'admin'].map(k => {
             const role = R[k];
             const cnt = s.users.filter(u => u.role === k).length;
             return `<div class="li">
-              <div class="kpi-icon" style="width:48px;height:48px;border-radius:14px;font-size:1.3rem;background:${role.soft};color:${role.color}">${role.emoji}</div>
+              <div class="kpi-icon" style="width:48px;height:48px;border-radius:14px;background:${role.soft}">${U.icon(role.icon, 24)}</div>
               <div class="li-main"><b>${role.label}s</b><span>${role.desc}</span></div>
               <span class="chip" style="background:${role.soft};color:${role.color}">${cnt}</span>
             </div>`;
@@ -37,14 +34,11 @@
         </div>
 
         <div class="card">
-          <div class="card-head">
-            <h3>Recent Audit Log</h3>
-            <button class="link-btn" data-go="/permissions">Permissions →</button>
-          </div>
+          <div class="card-head"><h3>Recent Audit Log</h3><button class="link-btn" data-go="/permissions">Permissions →</button></div>
           ${s.audit.slice(0, 6).map(ev => `
             <div class="li">
               <div class="li-main"><b>${U.esc(ev.action)}</b><span>by @${U.esc(ev.actor)}</span></div>
-              <span class="muted" style="font-size:.88rem;white-space:nowrap">${U.esc(ev.ts)}</span>
+              <span class="muted" style="font-size:.86rem;white-space:nowrap">${U.esc(ev.ts)}</span>
             </div>`).join('')}
         </div>
       </div>`;
@@ -56,11 +50,8 @@
 
     root.innerHTML = `
       <div class="page-head">
-        <div>
-          <h1>Users &amp; Roles</h1>
-          <p class="lead">Add accounts, change roles or disable access immediately.</p>
-        </div>
-        <span class="chip chip-red">${users.length} Accounts</span>
+        <div><h1>Users &amp; Roles</h1><p class="lead">Add accounts, change roles or disable access immediately.</p></div>
+        <span class="chip chip-orange">${users.length} Accounts</span>
       </div>
 
       <form class="card" id="addUserForm" novalidate>
@@ -76,16 +67,14 @@
               <option value="admin">Admin</option>
             </select>
           </div>
-          <button type="submit" class="btn">${U.icon('plus', 18)} Add</button>
+          <button type="submit" class="btn btn-orange">${U.icon('plus', 18)} Add</button>
         </div>
         <div class="form-error hidden" id="nuErr"></div>
       </form>
 
       <div class="table-card mt"><div class="tbl-scroll">
         <table class="tbl">
-          <thead>
-            <tr><th>User</th><th>Role</th><th>Status</th><th style="text-align:right">Remove</th></tr>
-          </thead>
+          <thead><tr><th>User</th><th>Role</th><th>Status</th><th style="text-align:right">Remove</th></tr></thead>
           <tbody>
             ${users.map(u => {
               const role = R[u.role] || R.student;
@@ -97,12 +86,8 @@
                     ${['student', 'instructor', 'admin'].map(k => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${R[k].label}</option>`).join('')}
                   </select>
                 </td>
-                <td>
-                  <button type="button" class="switch ${u.active ? 'on' : ''}" data-active-of="${U.esc(u.username)}" ${isMe ? 'disabled' : ''} title="${u.active ? 'Active' : 'Disabled'}"></button>
-                </td>
-                <td style="text-align:right">
-                  ${isMe ? '<span class="muted">—</span>' : `<button type="button" class="icon-btn" data-del-user="${U.esc(u.username)}" title="Delete">${U.icon('trash', 18)}</button>`}
-                </td>
+                <td><button type="button" class="switch ${u.active ? 'on' : ''}" data-active-of="${U.esc(u.username)}" ${isMe ? 'disabled' : ''}></button></td>
+                <td style="text-align:right">${isMe ? '<span class="muted">—</span>' : `<button type="button" class="icon-btn" data-del-user="${U.esc(u.username)}">${U.icon('trash', 18)}</button>`}</td>
               </tr>`;
             }).join('')}
           </tbody>
@@ -122,26 +107,23 @@
       S.toast('User added!');
       usersView(root, user);
     });
-
     root.querySelectorAll('[data-role-of]').forEach(sel => sel.addEventListener('change', () => {
       const res = S.updateUser(sel.getAttribute('data-role-of'), { role: sel.value });
-      if (!res.ok) S.toast(res.error); else S.toast('Role updated.');
+      S.toast(res.ok ? 'Role updated.' : res.error);
       usersView(root, user);
     }));
-
     root.querySelectorAll('[data-active-of]').forEach(btn => btn.addEventListener('click', () => {
       const uname = btn.getAttribute('data-active-of');
       const cur = S.load().users.find(x => x.username === uname);
       const res = S.updateUser(uname, { active: !cur.active });
-      if (!res.ok) S.toast(res.error); else S.toast(cur.active ? 'Account disabled.' : 'Account enabled.');
+      S.toast(res.ok ? (cur.active ? 'Account disabled.' : 'Account enabled.') : res.error);
       usersView(root, user);
     }));
-
     root.querySelectorAll('[data-del-user]').forEach(btn => btn.addEventListener('click', () => {
       const uname = btn.getAttribute('data-del-user');
       if (!confirm('Delete @' + uname + '?')) return;
       const res = S.deleteUser(uname);
-      if (!res.ok) S.toast(res.error); else S.toast('User deleted.');
+      S.toast(res.ok ? 'User deleted.' : res.error);
       usersView(root, user);
     }));
   }
@@ -152,10 +134,7 @@
 
     root.innerHTML = `
       <div class="page-head">
-        <div>
-          <h1>Course Settings</h1>
-          <p class="lead">Choose which weeks are visible to students.</p>
-        </div>
+        <div><h1>Course Settings</h1><p class="lead">Choose which weeks are visible to students.</p></div>
       </div>
 
       <div class="ws-grid">
@@ -165,18 +144,15 @@
             <img src="${U.prefix()}${S.topicArt(w.num)}" alt="Week ${w.num}">
             <div class="ws-main">
               <b>Week ${w.num}: ${U.esc(w.title)}</b>
-              <span class="chip ${on ? 'chip-green' : 'chip-amber'}" style="margin-top:.35rem">${on ? 'Visible to students' : 'Hidden'}</span>
+              <span class="chip ${on ? 'chip-blue' : 'chip-orange'}" style="margin-top:.35rem">${on ? 'Visible to students' : 'Hidden'}</span>
             </div>
-            <button type="button" class="switch ${on ? 'on' : ''}" data-pub="${w.id}" aria-label="Toggle Week ${w.num}"></button>
+            <button type="button" class="switch ${on ? 'on' : ''}" data-pub="${w.id}"></button>
           </div>`;
         }).join('')}
       </div>
 
       <div class="card danger mt" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
-        <div>
-          <h3 style="color:#991b1b">Reset Demo Data</h3>
-          <p class="muted" style="margin:.25rem 0 0">Restore default demo users, sample submissions and week visibility.</p>
-        </div>
+        <div><h3 style="color:#991b1b">Reset Demo Data</h3><p class="muted" style="margin:.25rem 0 0">Restore default users, materials, grades and week settings.</p></div>
         <button class="btn btn-danger" id="resetBtn">Reset Everything</button>
       </div>`;
 
@@ -187,9 +163,8 @@
       S.toast(cur ? 'Week hidden from students.' : 'Week published!');
       courseView(root, user);
     }));
-
     root.querySelector('#resetBtn').addEventListener('click', () => {
-      if (!confirm('Reset all users, grades and progress back to the demo defaults?')) return;
+      if (!confirm('Reset everything back to demo defaults?')) return;
       S.resetAll();
       S.toast('Demo data restored.');
       courseView(root, user);
@@ -202,10 +177,7 @@
 
     root.innerHTML = `
       <div class="page-head">
-        <div>
-          <h1>Role Permissions</h1>
-          <p class="lead">Every screen and action checks these rules automatically.</p>
-        </div>
+        <div><h1>Role Permissions</h1><p class="lead">Every screen and action checks these rules automatically.</p></div>
       </div>
 
       <div class="table-card"><div class="tbl-scroll">
@@ -213,7 +185,7 @@
           <thead>
             <tr>
               <th>Capability</th>
-              ${roleKeys.map(k => `<th><div class="role-head"><span>${A.ROLES[k].emoji}</span><b>${A.ROLES[k].label}</b></div></th>`).join('')}
+              ${roleKeys.map(k => `<th><div class="role-head">${U.icon(A.ROLES[k].icon, 26)}<b>${A.ROLES[k].label}</b></div></th>`).join('')}
             </tr>
           </thead>
           <tbody>

@@ -5,186 +5,154 @@
   <title>W3: Penalty Shootout</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
   <style>
-    .pitch-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #cbd5e1; background: #0f5132; }
+    .pitch-wrap { border-radius: 18px; overflow: hidden; border: 2px solid var(--g-border); background: #0b1c40; }
     .keeper, .ball { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); transform-box: fill-box; transform-origin: center; }
-    .target-zone { cursor: pointer; transition: opacity 0.15s; }
-    .target-zone:hover { opacity: 0.92; }
+    .zone { cursor: pointer; transition: opacity .15s; }
+    .zone:hover rect { fill: rgba(249,115,22,0.42); stroke: #fff; }
   </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 3 · Interactive Game</span>
+      <span class="game-tag">Week 3 · 5-Zone Mixed Strategy Arena</span>
       <h1>Penalty Shootout</h1>
-      <p>Click <strong>LEFT</strong>, <strong>CENTER</strong>, or <strong>RIGHT</strong> inside the goal! An adaptive AI goalkeeper studies your patterns.</p>
+      <p>Aim directly inside the goal (<strong>5 target zones</strong>). The adaptive Blue AI keeper studies your shot map!</p>
     </div>
     <span class="g-pill" id="rndPill">Kick 0 / 10</span>
   </div>
 
   <div class="g-stats">
-    <div class="g-stat"><strong id="stGoals">0</strong><span>Goals Scored</span></div>
+    <div class="g-stat"><strong id="stGoals">0</strong><span>Goals</span></div>
     <div class="g-stat"><strong id="stSaves">0</strong><span>AI Saves</span></div>
+    <div class="g-stat"><strong id="stStreak">0</strong><span>Streak</span></div>
     <div class="g-stat"><strong id="stPred">0%</strong><span>Predictability</span></div>
   </div>
 
   <div class="pitch-wrap">
-    <svg id="pitchSvg" viewBox="0 0 680 310" width="100%" style="display:block;">
+    <svg id="pitchSvg" viewBox="0 0 680 320" width="100%" style="display:block;">
       <defs>
-        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#7dd3fc"/>
-        </linearGradient>
-        <linearGradient id="turfG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#15803d"/><stop offset="100%" stop-color="#166534"/>
-        </linearGradient>
+        <linearGradient id="stad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b1c40"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+        <linearGradient id="turf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#15803d"/><stop offset="100%" stop-color="#166534"/></linearGradient>
       </defs>
-      <!-- Sky & stadium crowd backdrop -->
-      <rect width="680" height="105" fill="url(#skyG)"/>
-      <rect y="78" width="680" height="32" fill="#1e293b"/>
-      <g opacity="0.55">
-        <circle cx="40" cy="92" r="5" fill="#f59e0b"/><circle cx="72" cy="90" r="5" fill="#e2e8f0"/>
-        <circle cx="115" cy="94" r="5" fill="#38bdf8"/><circle cx="165" cy="91" r="5" fill="#f43f5e"/>
-        <circle cx="510" cy="91" r="5" fill="#f59e0b"/><circle cx="555" cy="93" r="5" fill="#e2e8f0"/>
-        <circle cx="600" cy="90" r="5" fill="#14b8a6"/><circle cx="640" cy="92" r="5" fill="#f87171"/>
-      </g>
-      <!-- Turf -->
-      <rect y="108" width="680" height="202" fill="url(#turfG)"/>
-      <path d="M 0 155 L 680 155" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-      <polygon points="150,108 530,108 595,215 85,215" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
-      <!-- Goal Frame & Net -->
-      <rect x="135" y="48" width="410" height="120" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="6" rx="4"/>
-      <g stroke="rgba(255,255,255,0.32)" stroke-width="1">
-        <line x1="175" y1="48" x2="175" y2="168"/><line x1="215" y1="48" x2="215" y2="168"/>
-        <line x1="255" y1="48" x2="255" y2="168"/><line x1="295" y1="48" x2="295" y2="168"/>
-        <line x1="335" y1="48" x2="335" y2="168"/><line x1="375" y1="48" x2="375" y2="168"/>
-        <line x1="415" y1="48" x2="415" y2="168"/><line x1="455" y1="48" x2="455" y2="168"/>
-        <line x1="495" y1="48" x2="495" y2="168"/>
-        <line x1="135" y1="78" x2="545" y2="78"/><line x1="135" y1="108" x2="545" y2="108"/>
-        <line x1="135" y1="138" x2="545" y2="138"/>
-      </g>
-      <!-- Clickable Target Zones -->
-      <g class="target-zone" data-shot="L">
-        <rect x="142" y="54" width="128" height="108" rx="8" fill="rgba(251,191,36,0.18)" stroke="#fde68a" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="206" y="80" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="800">← LEFT</text>
-      </g>
-      <g class="target-zone" data-shot="C">
-        <rect x="276" y="54" width="128" height="108" rx="8" fill="rgba(251,191,36,0.14)" stroke="#fde68a" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="340" y="80" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="800">CENTER</text>
-      </g>
-      <g class="target-zone" data-shot="R">
-        <rect x="410" y="54" width="128" height="108" rx="8" fill="rgba(251,191,36,0.18)" stroke="#fde68a" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="474" y="80" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="800">RIGHT →</text>
-      </g>
-
-      <!-- Goalkeeper -->
+      <rect width="680" height="115" fill="url(#stad)"/>
+      <rect y="115" width="680" height="205" fill="url(#turf)"/>
+      <polygon points="145,115 535,115 605,225 75,225" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+      <!-- Goal -->
+      <rect x="125" y="48" width="430" height="126" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="6" rx="5"/>
+      <!-- 5 Interactive Aim Zones -->
+      <g class="zone" data-z="TL"><rect x="133" y="54" width="134" height="54" rx="8" fill="rgba(249,115,22,.2)" stroke="#fdba74" stroke-width="2" stroke-dasharray="5 4"/><text x="200" y="86" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">TOP LEFT</text></g>
+      <g class="zone" data-z="BL"><rect x="133" y="114" width="134" height="54" rx="8" fill="rgba(249,115,22,.16)" stroke="#fdba74" stroke-width="2" stroke-dasharray="5 4"/><text x="200" y="146" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">LOW LEFT</text></g>
+      <g class="zone" data-z="C"><rect x="273" y="54" width="134" height="114" rx="8" fill="rgba(37,99,235,.22)" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5 4"/><text x="340" y="115" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">CENTER</text></g>
+      <g class="zone" data-z="TR"><rect x="413" y="54" width="134" height="54" rx="8" fill="rgba(249,115,22,.2)" stroke="#fdba74" stroke-width="2" stroke-dasharray="5 4"/><text x="480" y="86" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">TOP RIGHT</text></g>
+      <g class="zone" data-z="BR"><rect x="413" y="114" width="134" height="54" rx="8" fill="rgba(249,115,22,.16)" stroke="#fdba74" stroke-width="2" stroke-dasharray="5 4"/><text x="480" y="146" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">LOW RIGHT</text></g>
+      <g id="heatLayer"></g>
+      <!-- Keeper -->
       <g id="keeper" class="keeper">
-        <circle cx="340" cy="108" r="14" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
-        <rect x="322" y="122" width="36" height="34" rx="8" fill="#f97316" stroke="#1e293b" stroke-width="2"/>
-        <rect x="298" y="124" width="24" height="10" rx="5" fill="#fb923c" stroke="#1e293b" stroke-width="1.5"/>
-        <rect x="358" y="124" width="24" height="10" rx="5" fill="#fb923c" stroke="#1e293b" stroke-width="1.5"/>
-        <circle cx="296" cy="129" r="7" fill="#fef08a" stroke="#1e293b" stroke-width="1.5"/>
-        <circle cx="384" cy="129" r="7" fill="#fef08a" stroke="#1e293b" stroke-width="1.5"/>
-        <rect x="325" y="156" width="12" height="18" rx="4" fill="#1e293b"/>
-        <rect x="343" y="156" width="12" height="18" rx="4" fill="#1e293b"/>
+        <circle cx="340" cy="108" r="14" fill="#ffedd5" stroke="#0b1c40" stroke-width="2"/>
+        <rect x="322" y="122" width="36" height="36" rx="8" fill="#f97316" stroke="#0b1c40" stroke-width="2"/>
+        <rect x="296" y="124" width="26" height="10" rx="5" fill="#fb923c" stroke="#0b1c40" stroke-width="1.5"/>
+        <rect x="358" y="124" width="26" height="10" rx="5" fill="#fb923c" stroke="#0b1c40" stroke-width="1.5"/>
+        <circle cx="294" cy="129" r="7" fill="#fff" stroke="#0b1c40" stroke-width="1.5"/>
+        <circle cx="386" cy="129" r="7" fill="#fff" stroke="#0b1c40" stroke-width="1.5"/>
       </g>
-
-      <!-- Soccer Ball -->
+      <!-- Ball -->
       <g id="ball" class="ball">
-        <circle cx="340" cy="264" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
-        <polygon points="340,253 347,258 344,267 336,267 333,258" fill="#0f172a"/>
+        <circle cx="340" cy="272" r="18" fill="#ffffff" stroke="#0b1c40" stroke-width="2.5"/>
+        <polygon points="340,261 347,266 344,275 336,275 333,266" fill="#1d4ed8"/>
       </g>
-      <text id="statusBanner" x="340" y="34" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">Click LEFT, CENTER or RIGHT to shoot!</text>
+      <text id="banner" x="340" y="32" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">Click any target zone inside the goal!</text>
     </svg>
   </div>
 
-  <div class="g-row g-mt" style="justify-content:center;">
-    <button class="g-btn g-btn-gold" data-shot="L">← Shoot LEFT</button>
-    <button class="g-btn g-btn-primary" data-shot="C">↑ Shoot CENTER</button>
-    <button class="g-btn g-btn-gold" data-shot="R">Shoot RIGHT →</button>
-    <button class="g-btn" id="resetBtn">Restart</button>
+  <div class="g-row g-mt" style="justify-content:center">
+    <button class="g-btn g-btn-sm" id="resetBtn">Restart Match</button>
   </div>
-
-  <div id="histRow" class="g-panel" style="font-family:monospace;font-size:0.88rem;text-align:center;">Shot history: —</div>
-  <div id="summaryBox" class="g-callout g-hidden"></div>
+  <div id="sumBox" class="g-callout g-hidden"></div>
 </div>
 <script src="../assets/js/game-ui.js"></script>
 <script>
 (function(){
   const MAX = 10;
-  let hist = [], goals = 0, saves = 0, busy = false;
-  const keeper = document.getElementById('keeper');
-  const ball = document.getElementById('ball');
-  const banner = document.getElementById('statusBanner');
-  const mapX = { L: -135, C: 0, R: 135 };
-  const label = { L: 'LEFT', C: 'CENTER', R: 'RIGHT' };
+  const coords = { TL:[-140,-190,200,81], BL:[-140,-130,200,141], C:[0,-160,340,111], TR:[140,-190,480,81], BR:[140,-130,480,141] };
+  const sideOf = z => z.endsWith('L') ? 'L' : z.endsWith('R') ? 'R' : 'C';
+  const diveX = { L:-135, C:0, R:135 };
+  let hist = [], goals = 0, saves = 0, streak = 0, busy = false;
 
-  function aiDive() {
+  function aiSide() {
     if (hist.length < 2) return ['L','C','R'][Math.floor(Math.random()*3)];
     const cnt = { L:0, C:0, R:0 };
-    hist.forEach(x => cnt[x]++);
-    // Exploit strongest bias if player isn't mixing well
-    const maxEntry = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-    if (maxEntry[1] / hist.length >= 0.48 && Math.random() < 0.78) return maxEntry[0];
+    hist.forEach(z => cnt[sideOf(z)]++);
+    const top = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+    if (top[1] / hist.length >= 0.48 && Math.random() < 0.78) return top[0];
     return ['L','C','R'][Math.floor(Math.random()*3)];
   }
 
   function calcPred() {
     if (hist.length < 2) return 0;
     const cnt = { L:0, C:0, R:0 };
-    hist.forEach(x => cnt[x]++);
+    hist.forEach(z => cnt[sideOf(z)]++);
     const maxF = Math.max(cnt.L, cnt.C, cnt.R) / hist.length;
     return Math.round(Math.max(0, (maxF - 0.333) / 0.667) * 100);
   }
 
-  function shoot(side) {
+  function shoot(z) {
     if (busy || hist.length >= MAX) return;
     busy = true;
-    const dive = aiDive();
-    hist.push(side);
-    const scored = side !== dive;
-    if (scored) goals++; else saves++;
+    const d = aiSide();
+    const s = sideOf(z);
+    hist.push(z);
+    const scored = s !== d;
+    if (scored) { goals++; streak++; } else { saves++; streak = 0; }
+    const [bx, by, hx, hy] = coords[z];
 
-    keeper.style.transform = `translate(${mapX[dive]}px, 0px)`;
-    ball.style.transform = `translate(${mapX[side]}px, -155px) scale(0.72)`;
-    banner.textContent = scored ? `⚽ GOAL! Shot ${label[side]} · Keeper dived ${label[dive]}` : `🧤 SAVED! Keeper read your ${label[side]} shot!`;
-    banner.setAttribute('fill', scored ? '#fde68a' : '#fecaca');
+    document.getElementById('keeper').style.transform = `translate(${diveX[d]}px, 0px)`;
+    document.getElementById('ball').style.transform = `translate(${bx}px, ${by}px) scale(0.72)`;
+    const bn = document.getElementById('banner');
+    bn.textContent = scored ? `GOAL! Shot ${z} beat keeper (${d})` : `SAVED! Keeper read your ${s} bias!`;
+    bn.setAttribute('fill', scored ? '#fdba74' : '#fca5a5');
+
+    // Plot heatmap dot in net
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', hx + (Math.random()*26 - 13));
+    dot.setAttribute('cy', hy + (Math.random()*16 - 8));
+    dot.setAttribute('r', '6');
+    dot.setAttribute('fill', scored ? '#22c55e' : '#ef4444');
+    dot.setAttribute('stroke', '#fff'); dot.setAttribute('stroke-width', '1.5');
+    document.getElementById('heatLayer').appendChild(dot);
 
     document.getElementById('stGoals').textContent = goals;
     document.getElementById('stSaves').textContent = saves;
+    document.getElementById('stStreak').textContent = streak;
     document.getElementById('stPred').textContent = calcPred() + '%';
     document.getElementById('rndPill').textContent = `Kick ${hist.length} / ${MAX}`;
-    document.getElementById('histRow').textContent = 'Shot history: ' + hist.map(h => h).join(' · ');
 
     setTimeout(() => {
-      keeper.style.transform = '';
-      ball.style.transform = '';
+      document.getElementById('keeper').style.transform = '';
+      document.getElementById('ball').style.transform = '';
       busy = false;
       if (hist.length === MAX) {
         const pred = calcPred();
-        const box = document.getElementById('summaryBox');
+        const box = document.getElementById('sumBox');
         box.className = 'g-callout ' + (pred <= 30 ? 'g-callout-good' : 'g-callout-warn');
-        box.innerHTML = `<strong>Match Complete! ${goals} Goals, ${saves} Saves (${pred}% predictable).</strong><br>`
-          + (pred <= 30 ? 'Awesome mixed strategy! Spreading shots near 33% / 33% / 33% kept the keeper guessing.' : 'Notice how leaning toward one side let the adaptive keeper read you!');
-        GTGame.notifyParent({ weekId: 'w3', completeStage: 'play', statKey: 'w3_goals', statVal: goals });
-        if (location.protocol.startsWith('http')) {
-          fetch('/api/leaderboard', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ game:'penalty', name:'You', score:goals, meta:pred+'% predictable' }) }).catch(()=>{});
-        }
+        box.innerHTML = `<strong>Match Complete! ${goals} Goals · ${saves} Saves · ${pred}% Predictable.</strong><br>Look at your green/red shot heatmap inside the net — mixing Left, Center and Right randomly maximizes goals!`;
+        GTGame.notifyParent({ weekId:'w3', completeStage:'play', statKey:'w3_goals', statVal:goals });
       }
-    }, 950);
+    }, 880);
   }
 
-  document.querySelectorAll('[data-shot]').forEach(el => el.addEventListener('click', () => shoot(el.getAttribute('data-shot'))));
+  document.querySelectorAll('[data-z]').forEach(el => el.addEventListener('click', () => shoot(el.getAttribute('data-z'))));
   document.getElementById('resetBtn').addEventListener('click', () => {
-    hist = []; goals = 0; saves = 0; busy = false;
-    keeper.style.transform = ''; ball.style.transform = '';
-    banner.textContent = 'Click LEFT, CENTER or RIGHT to shoot!';
-    banner.setAttribute('fill', '#ffffff');
+    hist = []; goals = 0; saves = 0; streak = 0; busy = false;
+    document.getElementById('heatLayer').innerHTML = '';
     document.getElementById('stGoals').textContent = '0';
     document.getElementById('stSaves').textContent = '0';
+    document.getElementById('stStreak').textContent = '0';
     document.getElementById('stPred').textContent = '0%';
     document.getElementById('rndPill').textContent = 'Kick 0 / 10';
-    document.getElementById('histRow').textContent = 'Shot history: —';
-    document.getElementById('summaryBox').classList.add('g-hidden');
+    document.getElementById('banner').textContent = 'Click any target zone inside the goal!';
+    document.getElementById('banner').setAttribute('fill', '#ffffff');
+    document.getElementById('sumBox').classList.add('g-hidden');
   });
 })();
 </script>

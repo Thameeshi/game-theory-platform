@@ -13,20 +13,20 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<< /Length 6281 >>
+<< /Length 6774 >>
 stream
-0.118 0.227 0.373 rg
+0.043 0.110 0.251 rg
 0 764 595 78 re f
-0.851 0.467 0.024 rg
-0 760 595 4 re f
+0.976 0.451 0.086 rg
+0 759 595 5 re f
 1 1 1 rg
 BT /F2 15 Tf 46 806 Td (Week 6: Thinking backwards: sequential games) Tj ET
 0.92 0.95 1 rg
 BT /F1 9.5 Tf 46 786 Td (Major Topic: 4. Sequential games and backward induction | Duration: 180 min | CLOs: 2, 5) Tj ET
-0.051 0.580 0.533 rg
-46 724 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
+0.976 0.451 0.086 rg
+46 724 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 708 Td (Learners can draw a simple game tree, solve it by backward induction and say whether a threat is) Tj ET
 BT /F1 9.8 Tf 46 694.0 Td (credible.) Tj ET
@@ -84,10 +84,10 @@ BT /F1 8.4 Tf 491 568.5 Td (35 min) Tj ET
 BT /F1 8.4 Tf 51 552.0 Td (TOTAL) Tj ET
 BT /F1 8.4 Tf 146 552.0 Td (Asynchronous self-paced workload) Tj ET
 BT /F1 8.4 Tf 491 552.0 Td (180 min) Tj ET
-0.051 0.580 0.533 rg
-46 522.5 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 526.5 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
+0.976 0.451 0.086 rg
+46 522.5 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 526.5 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
 0.051 0.580 0.533 rg
 BT /F2 9.6 Tf 50 506.5 Td (-) Tj ET
 0.08 0.13 0.21 rg
@@ -103,47 +103,57 @@ BT /F2 9.6 Tf 50 443.29999999999995 Td (-) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.6 Tf 62 443.29999999999995 Td (A threat or promise is only CREDIBLE if it would actually be in the player's own best interest to) Tj ET
 BT /F1 9.6 Tf 62 429.49999999999994 Td (carry it out when the time comes.) Tj ET
-0.91 0.95 0.98 rg
+1.0 0.949 0.910 rg
 46 354.69999999999993 503 65 re f
-0.118 0.227 0.373 rg
-46 354.69999999999993 4 65 re f
-BT /F2 9.8 Tf 58 407.69999999999993 Td (Market-Entry Backward Induction Worked Example) Tj ET
+0.976 0.451 0.086 rg
+46 354.69999999999993 5 65 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 407.69999999999993 Td (Market-Entry Backward Induction Worked Example) Tj ET
 0.15 0.22 0.32 rg
-BT /F1 9.2 Tf 58 393.69999999999993 Td (An entrant chooses Stay Out \(0, 10\) or Enter. If Enter, incumbent chooses) Tj ET
-BT /F1 9.2 Tf 58 380.69999999999993 Td (Accommodate \(4, 5\) or Price War \(-2, -1\). Fold from the end: incumbent prefers) Tj ET
-BT /F1 9.2 Tf 58 367.69999999999993 Td (5 > -1, so Price War is non-credible; entrant enters!) Tj ET
-0.051 0.580 0.533 rg
-46 334.69999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 338.69999999999993 Td (Video Companion & Transcript Summary \(7:00\)) Tj ET
+BT /F1 9.2 Tf 59 393.69999999999993 Td (An entrant chooses Stay Out \(0, 10\) or Enter. If Enter, incumbent chooses) Tj ET
+BT /F1 9.2 Tf 59 380.69999999999993 Td (Accommodate \(4, 5\) or Price War \(-2, -1\). Fold from the end: incumbent prefers) Tj ET
+BT /F1 9.2 Tf 59 367.69999999999993 Td (5 > -1, so Price War is non-credible; entrant enters!) Tj ET
+0.976 0.451 0.086 rg
+46 334.69999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 338.69999999999993 Td (Video Companion & Transcript Summary \(7:00\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F2 9.8 Tf 46 318.69999999999993 Td (Title: Drawing Game Trees & Credible Threats \(7 min\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 300.69999999999993 Td (Converts the Coin Race into a decision tree, solves backwards from the end, and analyses a telecom) Tj ET
 BT /F1 9.8 Tf 46 286.69999999999993 Td (incumbent threatening a price war against a new entrant.) Tj ET
+0.976 0.451 0.086 rg
+46 258.69999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 262.69999999999993 Td (Interactive Self-Check & Discussion) Tj ET
+1.0 0.949 0.910 rg
+46 198.69999999999993 503 52 re f
+0.976 0.451 0.086 rg
+46 198.69999999999993 5 52 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 238.69999999999993 Td (Quick Self-Check \(Tick after playing\)) Tj ET
+0.15 0.22 0.32 rg
+BT /F1 9.2 Tf 59 224.69999999999993 Td ([ ] Played The Coin Race \(vs. Optimal AI\)   [ ] Completed Interactive Game) Tj ET
+BT /F1 9.2 Tf 59 211.69999999999993 Td (Tree Builder   [ ] Flipped interactive study cards inside Stratego Lab) Tj ET
 0.051 0.580 0.533 rg
-46 258.69999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 262.69999999999993 Td (Reflection Prompts & Discussion Task) Tj ET
+BT /F2 9.6 Tf 50 188.69999999999993 Td (-) Tj ET
+0.08 0.13 0.21 rg
+BT /F1 9.6 Tf 62 188.69999999999993 Td (In the Coin Race with 9 coins, did moving first or moving second give you an edge?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 242.69999999999993 Td (-) Tj ET
+BT /F2 9.6 Tf 50 170.89999999999992 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 242.69999999999993 Td (In the Coin Race with 9 coins, did moving first or moving second give you an edge?) Tj ET
+BT /F1 9.6 Tf 62 170.89999999999992 Td (Why do real humans often reject a '1 vs 9' split in the Ultimatum Game even though 1 > 0?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 224.89999999999992 Td (-) Tj ET
+BT /F2 9.6 Tf 50 153.0999999999999 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 224.89999999999992 Td (Why do real humans often reject a '1 vs 9' split in the Ultimatum Game even though 1 > 0?) Tj ET
-0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 207.0999999999999 Td (-) Tj ET
+BT /F1 9.6 Tf 62 153.0999999999999 Td (When can a company make a seemingly irrational threat credible \(e.g., signed contracts or sunk) Tj ET
+BT /F1 9.6 Tf 62 139.2999999999999 Td (investments\)?) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 207.0999999999999 Td (When can a company make a seemingly irrational threat credible \(e.g., signed contracts or sunk) Tj ET
-BT /F1 9.6 Tf 62 193.2999999999999 Td (investments\)?) Tj ET
-0.08 0.13 0.21 rg
-BT /F2 9.8 Tf 46 175.4999999999999 Td (Forum Task \(2-reply rule\): Is it generally better to move FIRST or SECOND? Support your argument) Tj ET
-BT /F2 9.8 Tf 46 161.4999999999999 Td (with one real example from business, tech, or IT. Reply to two classmates.) Tj ET
+BT /F2 9.8 Tf 46 121.4999999999999 Td (Forum Task \(2-reply rule\): Is it generally better to move FIRST or SECOND? Support your argument) Tj ET
+BT /F2 9.8 Tf 46 107.4999999999999 Td (with one real example from business, tech, or IT. Reply to two classmates.) Tj ET
 0.32 0.40 0.49 rg
-BT /F1 9.8 Tf 46 143.4999999999999 Td (Optional Live Drop-in: Optional Week 6 Live Drop-in \(60 min, recorded\): Worked backward-induction) Tj ET
-BT /F1 9.8 Tf 46 129.4999999999999 Td (game tree drawn live on screen.) Tj ET
+BT /F1 9.8 Tf 46 89.4999999999999 Td (Optional Live Drop-in: Optional Week 6 Live Drop-in \(60 min, recorded\): Worked backward-induction) Tj ET
+BT /F1 9.8 Tf 46 75.4999999999999 Td (game tree drawn live on screen.) Tj ET
 0.80 0.85 0.90 RG 0.5 w
 46 36 m 549 36 l S
 0.35 0.42 0.50 rg
@@ -162,9 +172,9 @@ xref
 0000000121 00000 n 
 0000000191 00000 n 
 0000000266 00000 n 
-0000006599 00000 n 
+0000007092 00000 n 
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-6735
+7228
 %%EOF

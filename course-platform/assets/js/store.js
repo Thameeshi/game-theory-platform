@@ -69,7 +69,10 @@
         ]
       },
       announcements: [
-        { id: 1, title: 'Welcome to Stratego Lab!', body: 'Start with Week 1 — it takes about 10 minutes.', author: 'instructor', authorName: 'Dr. Nimal Perera', ts: today() }
+        { id: 1, title: 'Welcome to Stratego Lab!', body: 'Start with Week 1 — play Guess 2/3 of the Average first.', author: 'instructor', authorName: 'Dr. Nimal Perera', ts: today() }
+      ],
+      materials: [
+        { id: 101, week: 'w1', title: 'Week 1 Lecture Slides & Matrix Cheat-Sheet', kind: 'Slide Deck', desc: 'Extra visual walkthrough showing how to convert business stories into 2x2 payoff tables.', fileName: 'W1_Extra_Matrix_Guide.pdf', fileUrl: 'resources/W1_Foundations_Summary_and_Transcript.pdf', isBuiltIn: true, author: 'instructor', authorName: 'Dr. Nimal Perera', ts: today() }
       ],
       publishedWeeks: { w1: true, w2: true, w3: true, w4: true, w5: true, w6: true, w7: true, w8: true },
       audit: [{ ts: today() + ' 09:00', actor: 'system', action: 'Demo course created' }]
@@ -82,7 +85,10 @@
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const s = JSON.parse(raw);
-        if (s && s.version === 4) return s;
+        if (s && s.version === 4) {
+          if (!Array.isArray(s.materials)) s.materials = seedState().materials;
+          return s;
+        }
       }
     } catch (e) {}
     const fresh = seedState();
@@ -265,6 +271,56 @@
     return true;
   }
 
+  function addMaterial(d) {
+    const me = currentUser();
+    if (!g.GTAuth.can(me, 'teach')) return { ok: false, error: 'Only instructors or admins can upload materials.' };
+    const title = String(d.title || '').trim();
+    if (!title) return { ok: false, error: 'Please enter a material title.' };
+    if (!d.dataUrl && !d.externalUrl && !String(d.notes || '').trim()) {
+      return { ok: false, error: 'Please upload a file, paste a link, or add study notes.' };
+    }
+    const s = load();
+    const item = {
+      id: Date.now(),
+      week: d.week || 'all',
+      title,
+      kind: d.kind || 'PDF Guide',
+      desc: String(d.desc || '').trim(),
+      notes: String(d.notes || '').trim(),
+      fileName: d.fileName || '',
+      mime: d.mime || '',
+      dataUrl: d.dataUrl || '',
+      externalUrl: String(d.externalUrl || '').trim(),
+      author: me.username,
+      authorName: me.name,
+      ts: today()
+    };
+    s.materials.unshift(item);
+    try {
+      save(s);
+    } catch (e) {
+      return { ok: false, error: 'File is too large for browser storage (keep uploads under 2 MB).' };
+    }
+    audit(me.username, 'Uploaded material "' + title + '" (' + item.week.toUpperCase() + ')');
+    return { ok: true, item };
+  }
+  function deleteMaterial(id) {
+    const me = currentUser();
+    const s = load();
+    const m = (s.materials || []).find(x => x.id === id);
+    if (!m || !(me.role === 'admin' || m.author === me.username)) return false;
+    s.materials = s.materials.filter(x => x.id !== id);
+    save(s);
+    audit(me.username, 'Removed material "' + m.title + '"');
+    return true;
+  }
+  function allMaterials() {
+    return load().materials || [];
+  }
+  function materialsForWeek(weekId) {
+    return (load().materials || []).filter(m => m.week === weekId || m.week === 'all');
+  }
+
   /* ---------- admin ---------- */
   function addUser(d) {
     const me = currentUser();
@@ -365,6 +421,7 @@
     currentUser, login, logout,
     progressOf, weekDone, completion, visibleWeeks, markStage, unlockBadge, saveQuiz, saveWork, workItem, computeGrade,
     submissions, gradeSubmission, addAnnouncement, deleteAnnouncement, addPost,
+    addMaterial, deleteMaterial, allMaterials, materialsForWeek,
     addUser, updateUser, deleteUser, setWeekPublished, resetAll,
     toast, topicArt
   };

@@ -14,8 +14,8 @@
   function renderAccessDenied(root, user) {
     const U = g.GTUI;
     root.innerHTML = `<div class="card" style="text-align:center;padding:3rem 1.5rem;max-width:560px;margin:2rem auto">
-      ${U.empty('🔒', 'Access Restricted', 'Your ' + g.GTAuth.ROLES[user.role].label + ' account cannot open this page.')}
-      <button class="btn mt" data-go="/">← Go to My Home</button>
+      ${U.empty('lock', 'Access Restricted', 'Your ' + g.GTAuth.ROLES[user.role].label + ' account cannot open this page.')}
+      <button class="btn btn-orange mt" data-go="/">← Go to My Home</button>
     </div>`;
   }
 
@@ -78,7 +78,7 @@
             <button class="menu-btn" id="menuBtn" aria-label="Open menu">${U.icon('menu', 22)}</button>
             <h2 id="pageTitle">Home</h2>
             <div class="top-right">
-              ${user.role === 'student' ? `<button class="pill-btn" data-go="/progress" id="topBadgeBtn">🏆 ${badges}</button>` : ''}
+              ${user.role === 'student' ? `<button class="pill-btn" data-go="/progress" id="topBadgeBtn">${U.icon('trophy', 18)} <span>${badges}</span></button>` : ''}
               <span class="role-chip"><i></i>${role.label} <span class="rc-name">· ${U.esc(user.name.split(' ')[0])}</span></span>
             </div>
           </header>
@@ -111,7 +111,8 @@
     // Refresh dynamic counters (badges / pending grades)
     const tb = document.getElementById('topBadgeBtn');
     if (tb && user.role === 'student') {
-      tb.textContent = '🏆 ' + Object.keys(S.progressOf(user.username).badges || {}).length;
+      const sp = tb.querySelector('span');
+      if (sp) sp.textContent = String(Object.keys(S.progressOf(user.username).badges || {}).length);
     }
     const gbBtn = document.querySelector('[data-nav="gradebook"]');
     if (gbBtn) {
@@ -162,9 +163,11 @@
     } else if (top === 'labs') {
       titleEl.textContent = 'Labs'; V.labs(page, user);
     } else if (top === 'notes') {
-      titleEl.textContent = 'Notes (PDF)'; V.notes(page, user);
+      titleEl.textContent = 'Interactive Study Guides'; V.notes(page, user);
     } else if (top === 'progress') {
       titleEl.textContent = 'My Progress'; V.progress(page, user);
+    } else if (top === 'materials') {
+      titleEl.textContent = 'Upload Materials'; V.materials(page, user);
     } else if (top === 'students') {
       titleEl.textContent = 'Students'; V.students(page, user);
     } else if (top === 'gradebook') {

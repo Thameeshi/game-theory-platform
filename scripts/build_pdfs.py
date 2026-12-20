@@ -50,12 +50,12 @@ class SimplePDF:
     def _start_page(self, first=False):
         cmds = []
         if first:
-            # Header banner
-            cmds.append("0.118 0.227 0.373 rg")
+            # Header banner (Royal Navy-Blue + Orange accent strip)
+            cmds.append("0.043 0.110 0.251 rg")
             cmds.append(f"0 {self.H - 78} {self.W} 78 re f")
-            # Gold accent strip
-            cmds.append("0.851 0.467 0.024 rg")
-            cmds.append(f"0 {self.H - 82} {self.W} 4 re f")
+            # Vibrant Orange accent strip
+            cmds.append("0.976 0.451 0.086 rg")
+            cmds.append(f"0 {self.H - 83} {self.W} 5 re f")
             # Header text
             cmds.append("1 1 1 rg")
             cmds.append(f"BT /F2 15 Tf {self.MARGIN} {self.H - 36} Td ({pdf_escape(self.title[:68])}) Tj ET")
@@ -78,10 +78,10 @@ class SimplePDF:
     def heading(self, text):
         self._ensure(28)
         self.y -= 6
-        self.cur.append("0.051 0.580 0.533 rg")
-        self.cur.append(f"{self.MARGIN} {self.y - 4} 4 15 re f")
-        self.cur.append("0.118 0.227 0.373 rg")
-        self.cur.append(f"BT /F2 12 Tf {self.MARGIN + 10} {self.y} Td ({pdf_escape(text)}) Tj ET")
+        self.cur.append("0.976 0.451 0.086 rg")
+        self.cur.append(f"{self.MARGIN} {self.y - 4} 5 15 re f")
+        self.cur.append("0.114 0.306 0.847 rg")
+        self.cur.append(f"BT /F2 12 Tf {self.MARGIN + 11} {self.y} Td ({pdf_escape(text)}) Tj ET")
         self.y -= 20
 
     def paragraph(self, text, size=9.8, indent=0, bold=False, color="0.08 0.13 0.21"):
@@ -106,16 +106,17 @@ class SimplePDF:
         lines = textwrap.wrap(body, width=max_chars)
         h = 26 + len(lines) * 13
         self._ensure(h + 10)
-        self.cur.append("0.91 0.95 0.98 rg")
+        self.cur.append("1.0 0.949 0.910 rg")
         self.cur.append(f"{self.MARGIN} {self.y - h + 8} {self.W - 2*self.MARGIN} {h} re f")
-        self.cur.append("0.118 0.227 0.373 rg")
-        self.cur.append(f"{self.MARGIN} {self.y - h + 8} 4 {h} re f")
+        self.cur.append("0.976 0.451 0.086 rg")
+        self.cur.append(f"{self.MARGIN} {self.y - h + 8} 5 {h} re f")
         self.y -= 4
-        self.cur.append(f"BT /F2 9.8 Tf {self.MARGIN + 12} {self.y} Td ({pdf_escape(title)}) Tj ET")
+        self.cur.append("0.043 0.110 0.251 rg")
+        self.cur.append(f"BT /F2 9.8 Tf {self.MARGIN + 13} {self.y} Td ({pdf_escape(title)}) Tj ET")
         self.y -= 14
         self.cur.append("0.15 0.22 0.32 rg")
         for ln in lines:
-            self.cur.append(f"BT /F1 9.2 Tf {self.MARGIN + 12} {self.y} Td ({pdf_escape(ln)}) Tj ET")
+            self.cur.append(f"BT /F1 9.2 Tf {self.MARGIN + 13} {self.y} Td ({pdf_escape(ln)}) Tj ET")
             self.y -= 13
         self.y -= 10
 
@@ -289,7 +290,8 @@ def build_all():
         p.heading(f"Video Companion & Transcript Summary ({w['video']['length']})")
         p.paragraph(f"Title: {w['video']['title']}", bold=True)
         p.paragraph(w["video"]["transcriptSummary"])
-        p.heading("Reflection Prompts & Discussion Task")
+        p.heading("Interactive Self-Check & Discussion")
+        p.callout("Quick Self-Check (Tick after playing)", f"[ ] Played {w['game']['title']}   [ ] Completed {w['tool']['title']}   [ ] Flipped interactive study cards inside Stratego Lab")
         for rp in w["reflectPrompts"]:
             p.bullet(rp)
         p.paragraph(f"Forum Task (2-reply rule): {w['forumPrompt']}", bold=True)

@@ -2,67 +2,119 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>W4 Tool: Find the Dilemma Sorter</title>
+  <title>W4 Tool: Find the Dilemma</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
+  <style>
+    .deck-card {
+      background: linear-gradient(155deg, #0b1c40, #1d4ed8);
+      color: #fff; border-radius: 20px; padding: 2rem 1.6rem;
+      text-align: center; min-height: 185px; display: flex; flex-direction: column;
+      justify-content: center; gap: .6rem; box-shadow: 0 14px 30px -12px rgba(15,37,84,.45);
+    }
+    .deck-card h2 { color: #fff; font-size: 1.32rem; margin: 0; line-height: 1.45; }
+    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.1rem; }
+    .choice-big { min-height: 60px; font-size: 1.08rem; }
+  </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 4 · Practice (H5P-Style Sorter)</span>
-      <h1>Find the Dilemma: 8 Scenarios</h1>
-      <p>Decide which scenarios are genuine <strong>Prisoner's Dilemmas</strong> (T &gt; R &gt; P &gt; S) and which are NOT.</p>
+      <span class="game-tag">Week 4 · Guided Card Classifier</span>
+      <h1>Find the Dilemma</h1>
+      <p>Read each real-life card and decide: is it a genuine <strong>Prisoner’s Dilemma</strong> or <strong>Not a PD</strong>?</p>
     </div>
-    <span class="g-pill" id="scorePill">0 / 8 Correct</span>
+    <span class="g-pill" id="cntPill">Card 1 / 8</span>
   </div>
-  <div id="box"></div>
-  <div class="g-row g-mt">
-    <button class="g-btn g-btn-primary" id="checkBtn">Check All 8 Scenarios</button>
-    <button class="g-btn" id="resetBtn">Reset</button>
+
+  <div class="g-progress"><i id="pBar" style="width:12%"></i></div>
+
+  <div id="playArea">
+    <div class="deck-card">
+      <span class="g-pill" style="align-self:center;background:rgba(255,255,255,.16);color:#fdba74" id="catPill">Scenario 1</span>
+      <h2 id="cardTxt"></h2>
+    </div>
+    <div class="choice-row">
+      <button class="g-btn g-btn-accent choice-big" id="btnYes">Prisoner’s Dilemma</button>
+      <button class="g-btn g-btn-primary choice-big" id="btnNo">Not a Dilemma</button>
+    </div>
+    <div id="fbBox" class="g-callout g-hidden"></div>
+    <div class="g-row g-mt" style="justify-content:flex-end">
+      <button class="g-btn g-btn-primary g-hidden" id="nextBtn">Next Card →</button>
+    </div>
   </div>
-  <div id="sumBox" class="g-callout g-hidden"></div>
+
+  <div id="doneArea" class="g-panel g-hidden" style="text-align:center;padding:2rem 1.25rem">
+    <h2 id="finalScore" style="color:var(--g-navy);font-size:1.9rem;margin:0 0 .5rem"></h2>
+    <p class="g-muted" id="finalNote"></p>
+    <button class="g-btn g-btn-accent g-mt" id="restartBtn">Play Deck Again</button>
+  </div>
 </div>
 <script src="../assets/js/game-ui.js"></script>
 <script>
 (function(){
-  const scenarios = [
-    { txt: '1. Two rival shops both cut prices even though keeping prices high yields higher profit for both.', pd: true, why: 'Classic PD: undercutting dominates individually, yet mutual price cuts hurt both.' },
-    { txt: '2. Two students picking whether to meet at Canteen or Library (no chat, both score only if they match).', pd: false, why: 'Coordination game, not PD — no temptation to betray a matching partner.' },
-    { txt: '3. Group assignment where each student prefers resting while hoping teammates finish the slides.', pd: true, why: 'Classic free-rider PD: shirking dominates individually if unmonitored, leaving the group worse off.' },
-    { txt: '4. Penalty kick where kicker wins when keeper guesses wrong and loses when keeper guesses right.', pd: false, why: 'Zero-sum matching game (mixed strategies), not a PD.' },
-    { txt: '5. Shared hostel Wi-Fi where every resident streams 4K at peak hour, slowing speeds for everyone.', pd: true, why: 'Multi-player PD (Tragedy of the Commons): personal gain exceeds personal share of congestion.' },
-    { txt: '6. Driving on the left side of the road in Sri Lanka.', pd: false, why: 'Pure coordination equilibrium — nobody wants to switch alone.' },
-    { txt: '7. Two rival telecoms deciding whether to spend heavily on billboard ads that mostly cancel each other out.', pd: true, why: 'Yes! Each gains market share by advertising alone, so both spend and end up worse off than agreeing not to.' },
-    { txt: '8. A student taking a solo multiple-choice exam with no interaction between scores.', pd: false, why: 'Single-person decision problem, not even a strategic game.' }
+  const cards = [
+    { cat:'Retail Pricing', txt:'Two rival shops both slash prices even though holding high prices earns higher profit for both.', pd:true, why:'Classic PD: undercutting dominates individually, yet mutual price cuts hurt both.' },
+    { cat:'Campus Meet-up', txt:'Two friends pick Canteen or Library without talking and only score if they pick the same spot.', pd:false, why:'Pure coordination game — there is no temptation to betray a matching partner.' },
+    { cat:'Group Project', txt:'Each teammate wants to relax while hoping others finish the slides, leading to a weak project.', pd:true, why:'Free-rider PD: shirking dominates individually if unmonitored, hurting the whole team.' },
+    { cat:'Sports', txt:'A penalty kicker wins whenever the goalkeeper dives the wrong way, and loses if the keeper guesses right.', pd:false, why:'Zero-sum matching game (mixed strategies), not a Prisoner’s Dilemma.' },
+    { cat:'Hostel Wi-Fi', txt:'Every student streams 4K video at 9 PM, slowing the shared connection to a crawl for everyone.', pd:true, why:'Multi-player PD (Tragedy of the Commons): personal gain outweighs your slice of congestion.' },
+    { cat:'Road Rules', txt:'Drivers in Sri Lanka all keep to the left side of the road.', pd:false, why:'Coordination equilibrium — nobody wants to switch sides alone.' },
+    { cat:'Advertising War', txt:'Two telecoms spend millions on competing billboards that mostly cancel each other out.', pd:true, why:'Yes! Advertising alone steals share, so both spend heavily and earn less than cooperating.' },
+    { cat:'Solo Study', txt:'One student completes an individual coding quiz with no interaction between scores.', pd:false, why:'Single-player optimization problem — not a strategic game.' }
   ];
-  function render() {
-    document.getElementById('box').innerHTML = scenarios.map((s,i)=>
-      '<div class="g-panel" style="margin:0.45rem 0;">'
-      + '<p style="margin:0 0 0.45rem;">' + GTGame.esc(s.txt) + '</p>'
-      + '<div class="g-row">'
-      + '<label><input type="radio" name="s'+i+'" value="true"> Prisoner’s Dilemma</label>'
-      + '<label><input type="radio" name="s'+i+'" value="false"> NOT a PD</label>'
-      + '</div><div id="why'+i+'" class="g-muted g-mt"></div></div>'
-    ).join('');
+  let idx = 0, score = 0, answered = false;
+
+  function show() {
+    answered = false;
+    const c = cards[idx];
+    document.getElementById('cntPill').textContent = `Card ${idx + 1} / ${cards.length}`;
+    document.getElementById('pBar').style.width = Math.round(((idx + 1) / cards.length) * 100) + '%';
+    document.getElementById('catPill').textContent = c.cat;
+    document.getElementById('cardTxt').textContent = c.txt;
+    document.getElementById('btnYes').disabled = false;
+    document.getElementById('btnNo').disabled = false;
+    document.getElementById('fbBox').classList.add('g-hidden');
+    document.getElementById('nextBtn').classList.add('g-hidden');
   }
-  document.getElementById('checkBtn').addEventListener('click', ()=>{
-    let ok = 0;
-    scenarios.forEach((s,i)=>{
-      const sel = document.querySelector('input[name="s'+i+'"]:checked');
-      const good = sel && (sel.value === String(s.pd));
-      if (good) ok++;
-      const el = document.getElementById('why'+i);
-      el.style.color = good ? '#065f46' : '#991b1b';
-      el.textContent = (good ? '✓ ' : '✗ ') + s.why;
-    });
-    document.getElementById('scorePill').textContent = ok + ' / 8 Correct';
-    const sum = document.getElementById('sumBox');
-    sum.className = 'g-callout ' + (ok>=6 ? 'g-callout-good' : 'g-callout-warn');
-    sum.innerHTML = '<strong>You scored ' + ok + ' / 8.</strong> Always check if a dominant choice leads both sides to a worse outcome than cooperation.';
-    if (ok >= 6) GTGame.notifyParent({ weekId: 'w4', completeStage: 'practice' });
+
+  function answer(pick) {
+    if (answered) return;
+    answered = true;
+    const c = cards[idx];
+    const ok = pick === c.pd;
+    if (ok) score++;
+    document.getElementById('btnYes').disabled = true;
+    document.getElementById('btnNo').disabled = true;
+    const fb = document.getElementById('fbBox');
+    fb.className = 'g-callout ' + (ok ? 'g-callout-good' : 'g-callout-warn');
+    fb.innerHTML = `<strong>${ok ? 'Correct!' : 'Good try!'}</strong> ${c.why}`;
+    const nxt = document.getElementById('nextBtn');
+    nxt.textContent = idx === cards.length - 1 ? 'See Final Score →' : 'Next Card →';
+    nxt.classList.remove('g-hidden');
+  }
+
+  document.getElementById('btnYes').addEventListener('click', () => answer(true));
+  document.getElementById('btnNo').addEventListener('click', () => answer(false));
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    idx++;
+    if (idx >= cards.length) {
+      document.getElementById('playArea').classList.add('g-hidden');
+      document.getElementById('doneArea').classList.remove('g-hidden');
+      document.getElementById('finalScore').textContent = `You scored ${score} / ${cards.length}!`;
+      document.getElementById('finalNote').textContent = score >= 6
+        ? 'Excellent eye for spotting Prisoner’s Dilemmas in real IT and business situations.'
+        : 'Remember the rule: a Prisoner’s Dilemma exists when selfish dominant moves leave both sides worse off.';
+      if (score >= 5) GTGame.notifyParent({ weekId:'w4', completeStage:'practice' });
+    } else show();
   });
-  document.getElementById('resetBtn').addEventListener('click', ()=>{ render(); document.getElementById('sumBox').classList.add('g-hidden'); document.getElementById('scorePill').textContent='0 / 8 Correct'; });
-  render();
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    idx = 0; score = 0;
+    document.getElementById('doneArea').classList.add('g-hidden');
+    document.getElementById('playArea').classList.remove('g-hidden');
+    show();
+  });
+  show();
 })();
 </script>
 </body>

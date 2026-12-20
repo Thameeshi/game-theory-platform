@@ -2,64 +2,105 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>W8 Tool: Name That Game (Course Recap)</title>
+  <title>W8 Tool: Name That Game</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
+  <style>
+    .scen-box { background:linear-gradient(145deg,#0b1c40,#1d4ed8); color:#fff; border-radius:20px; padding:1.8rem 1.5rem; margin-bottom:1rem; }
+    .scen-box h2 { color:#fff; font-size:1.28rem; margin:.5rem 0 0; line-height:1.45; }
+    .opt-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+    @media (max-width:560px){ .opt-grid{ grid-template-columns:1fr; } }
+    .opt-card { text-align:left; padding:1rem 1.1rem; border-radius:14px; border:2px solid var(--g-border); background:#fff; font-weight:700; cursor:pointer; font-size:.98rem; transition:all .14s; }
+    .opt-card:hover:not(:disabled) { border-color:var(--g-orange); background:var(--g-orange-soft); transform:translateY(-2px); }
+    .opt-card.ok { border-color:var(--g-green); background:var(--g-green-soft); color:#14532d; }
+    .opt-card.bad { border-color:var(--g-red); background:var(--g-red-soft); color:#7f1d1d; }
+  </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 8 · Practice (Full Course Recap)</span>
-      <h1>Name That Game!</h1>
-      <p>Classify 5 real IT/business scenarios by game type, then solve 1 sequential backward-induction mini-game.</p>
+      <span class="game-tag">Week 8 · Final Recap Challenge</span>
+      <h1>Name That Game</h1>
+      <p>Classify 5 real IT &amp; business cases, then solve 1 sequential backward-induction tree.</p>
     </div>
-    <span class="g-pill" id="scorePill">0 / 6 Correct</span>
+    <span class="g-pill" id="stepPill">1 / 6</span>
   </div>
-  <div id="quizBox"></div>
-  <div class="g-row g-mt">
-    <button class="g-btn g-btn-primary" id="checkBtn">Check All Answers</button>
-    <button class="g-btn" id="resetBtn">Reset</button>
+  <div class="g-progress"><i id="pBar" style="width:16%"></i></div>
+
+  <div id="playArea">
+    <div class="scen-box">
+      <span class="g-pill" style="background:rgba(255,255,255,.16);color:#fdba74" id="sTag">Case 1</span>
+      <h2 id="sTxt"></h2>
+    </div>
+    <div class="opt-grid" id="optGrid"></div>
+    <div id="fbBox" class="g-callout g-hidden"></div>
+    <div class="g-row g-mt" style="justify-content:flex-end">
+      <button class="g-btn g-btn-accent g-hidden" id="nxtBtn">Next Case →</button>
+    </div>
   </div>
-  <div id="sumBox" class="g-callout g-hidden"></div>
+
+  <div id="doneArea" class="g-panel g-hidden" style="text-align:center;padding:2rem">
+    <h2 id="finTitle" style="color:var(--g-navy);margin:0 0 .5rem"></h2>
+    <p class="g-muted">You are ready for the Week 8 Capstone Case Study.</p>
+    <button class="g-btn g-btn-primary g-mt" id="reBtn">Replay Challenge</button>
+  </div>
 </div>
 <script src="../assets/js/game-ui.js"></script>
 <script>
 (function(){
   const qs = [
-    { txt: '1. Two e-commerce sites slashing delivery fees until both earn razor-thin margins.', opts: ['Prisoner’s Dilemma', 'Mixed Strategy', 'Second-Price Auction', 'Coordination'], ans: 0, exp: 'Mutual undercutting is a classic PD.' },
-    { txt: '2. Developers choosing USB-C vs. proprietary ports so everyone stays compatible.', opts: ['Repeated PD', 'Coordination / Standards Game', 'Zero-Sum Game', 'Ultimatum Game'], ans: 1, exp: 'Strong network effects create coordination equilibria.' },
-    { txt: '3. Security team randomising which of three servers receives an extra nightly audit.', opts: ['Mixed Strategy (Attacker–Defender)', 'Pure Coordination', 'Sealed-Bid Auction', 'Focal Point'], ans: 0, exp: 'Unpredictability stops adaptive attackers from exploiting fixed habits.' },
-    { txt: '4. Cloud contractor expecting annual renewals delivers fast bug fixes to protect future business.', opts: ['One-shot PD', 'Repeated Game (Shadow of the Future)', 'Coin Race', 'Market Entry'], ans: 1, exp: 'Repeated interaction sustains trust and reputation.' },
-    { txt: '5. Buyer asks 4 vendors to submit confidential bids; lowest wins and gets paid the 2nd-lowest price.', opts: ['First-Price Auction', 'Second-Price (Vickrey) Reverse Auction', 'Matching Pennies', 'Ultimatum'], ans: 1, exp: 'Paying the 2nd-best bid encourages vendors to quote true costs.' },
-    { txt: '6. Sequential Solve: Startup decides Build / Wait. If Build, BigTech gets +3 (Coexist) or -2 (Clone War). What is the subgame-perfect outcome?', opts: ['(Build, Clone War)', '(Wait)', '(Build, Coexist)', 'No equilibrium'], ans: 2, exp: 'Backward induction prunes Clone War (-2 < +3), so BigTech Coexists and Startup Builds!' }
+    { tag:'E-Commerce Pricing', txt:'Two online stores keep slashing delivery fees until both earn razor-thin margins.', opts:['Prisoner’s Dilemma','Mixed Strategy','Second-Price Auction','Coordination'], ans:0, exp:'Mutual undercutting is a classic Prisoner’s Dilemma.' },
+    { tag:'Tech Standards', txt:'Hardware makers converge on USB-C so accessories and users stay compatible.', opts:['Repeated PD','Coordination / Standards','Zero-Sum Game','Ultimatum'], ans:1, exp:'Positive network effects create strong coordination equilibria.' },
+    { tag:'Cybersecurity', txt:'Security engineers randomise which of 3 servers gets an unannounced nightly audit.', opts:['Mixed Strategy','Pure Coordination','Sealed-Bid Auction','Focal Point'], ans:0, exp:'Unpredictability prevents adaptive attackers from exploiting fixed habits.' },
+    { tag:'Software Contracting', txt:'A cloud vendor expecting annual renewals fixes bugs quickly to preserve future business.', opts:['One-shot PD','Repeated Game (Reputation)','Coin Race','Market Entry'], ans:1, exp:'The shadow of the future makes cooperation and reputation profitable.' },
+    { tag:'Procurement', txt:'A buyer takes sealed bids; the best bidder wins at the second-best price.', opts:['First-Price Auction','Second-Price (Vickrey) Auction','Matching Pennies','Ultimatum'], ans:1, exp:'Vickrey rules encourage bidders to submit their honest valuation.' },
+    { tag:'Sequential Solve', txt:'Startup chooses Build/Wait. If Build, BigTech gets +3 (Coexist) or -2 (Clone War). What happens?', opts:['(Build, Clone War)','Wait','(Build, Coexist)','No equilibrium'], ans:2, exp:'Backward induction prunes Clone War (-2 < +3), so BigTech Coexists and Startup Builds!' }
   ];
-  function render() {
-    document.getElementById('quizBox').innerHTML = qs.map((q,i)=>
-      '<div class="g-panel" style="margin:0.5rem 0;"><p style="margin:0 0 0.45rem;font-weight:600;">'+GTGame.esc(q.txt)+'</p>'
-      + '<select data-q="'+i+'" class="g-input" style="width:100%;min-height:40px;"><option value="">— Select answer —</option>'
-      + q.opts.map((o,j)=>'<option value="'+j+'">'+GTGame.esc(o)+'</option>').join('')
-      + '</select><div id="fb'+i+'" class="g-muted g-mt"></div></div>'
-    ).join('');
+  let idx = 0, score = 0;
+
+  function draw() {
+    const q = qs[idx];
+    document.getElementById('stepPill').textContent = `${idx + 1} / ${qs.length}`;
+    document.getElementById('pBar').style.width = Math.round(((idx + 1) / qs.length) * 100) + '%';
+    document.getElementById('sTag').textContent = q.tag;
+    document.getElementById('sTxt').textContent = q.txt;
+    document.getElementById('fbBox').classList.add('g-hidden');
+    document.getElementById('nxtBtn').classList.add('g-hidden');
+    document.getElementById('optGrid').innerHTML = q.opts.map((o, i) => `<button class="opt-card" data-o="${i}">${o}</button>`).join('');
+    document.querySelectorAll('[data-o]').forEach(btn => btn.addEventListener('click', () => {
+      const pick = Number(btn.getAttribute('data-o'));
+      const ok = pick === q.ans;
+      if (ok) score++;
+      document.querySelectorAll('[data-o]').forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add('ok');
+        else if (i === pick) b.classList.add('bad');
+      });
+      const fb = document.getElementById('fbBox');
+      fb.className = 'g-callout ' + (ok ? 'g-callout-good' : 'g-callout-warn');
+      fb.innerHTML = `<strong>${ok ? 'Correct!' : 'Review:'}</strong> ${q.exp}`;
+      const nxt = document.getElementById('nxtBtn');
+      nxt.textContent = idx === qs.length - 1 ? 'Finish Recap →' : 'Next Case →';
+      nxt.classList.remove('g-hidden');
+    }));
   }
-  document.getElementById('checkBtn').addEventListener('click', ()=>{
-    let ok = 0;
-    qs.forEach((q,i)=>{
-      const sel = document.querySelector('[data-q="'+i+'"]');
-      const good = sel.value !== '' && Number(sel.value) === q.ans;
-      if (good) ok++;
-      sel.style.borderColor = good ? '#059669' : '#dc2626';
-      const fb = document.getElementById('fb'+i);
-      fb.style.color = good ? '#065f46' : '#991b1b';
-      fb.textContent = (good ? '✓ ' : '✗ ') + q.exp;
-    });
-    document.getElementById('scorePill').textContent = ok + ' / 6 Correct';
-    const sum = document.getElementById('sumBox');
-    sum.className = 'g-callout ' + (ok>=5?'g-callout-good':'g-callout-warn');
-    sum.innerHTML = '<strong>Recap Complete: ' + ok + ' / 6.</strong> Ready for your Week 8 Capstone Case Study!';
-    if (ok >= 4) GTGame.notifyParent({ weekId: 'w8', completeStage: 'practice' });
+
+  document.getElementById('nxtBtn').addEventListener('click', () => {
+    idx++;
+    if (idx >= qs.length) {
+      document.getElementById('playArea').classList.add('g-hidden');
+      document.getElementById('doneArea').classList.remove('g-hidden');
+      document.getElementById('finTitle').textContent = `Recap Complete: ${score} / ${qs.length}`;
+      if (score >= 4) GTGame.notifyParent({ weekId:'w8', completeStage:'practice' });
+    } else draw();
   });
-  document.getElementById('resetBtn').addEventListener('click', ()=>{ render(); document.getElementById('sumBox').classList.add('g-hidden'); document.getElementById('scorePill').textContent='0 / 6 Correct'; });
-  render();
+  document.getElementById('reBtn').addEventListener('click', () => {
+    idx = 0; score = 0;
+    document.getElementById('doneArea').classList.add('g-hidden');
+    document.getElementById('playArea').classList.remove('g-hidden');
+    draw();
+  });
+  draw();
 })();
 </script>
 </body>

@@ -84,15 +84,15 @@
         const rOn = pickedR.has(key), cOn = pickedC.has(key);
         h += '<td class="' + (both ? 'cell-eq' : '') + '">'
           + '<div class="g-row" style="justify-content:center;gap:0.4rem;">'
-          + '<button class="g-btn g-btn-sm ' + (rOn?'g-btn-accent':'') + '" data-r="'+key+'" title="Click if best response for Row player">R: ' + p.pay[r][c][0] + '</button>'
-          + '<button class="g-btn g-btn-sm ' + (cOn?'g-btn-gold':'') + '" data-c="'+key+'" title="Click if best response for Column player">C: ' + p.pay[r][c][1] + '</button>'
+          + '<button class="g-btn g-btn-sm ' + (rOn?'g-btn-primary':'') + '" data-r="'+key+'" title="Click if best response for Row player">R: ' + p.pay[r][c][0] + '</button>'
+          + '<button class="g-btn g-btn-sm ' + (cOn?'g-btn-accent':'') + '" data-c="'+key+'" title="Click if best response for Column player">C: ' + p.pay[r][c][1] + '</button>'
           + '</div>'
-          + (both ? '<div style="font-size:0.75rem;color:#1d4ed8;font-weight:700;margin-top:0.25rem;">★ Both Best Response!</div>' : '')
+          + (both ? '<div style="font-size:0.78rem;color:#ea580c;font-weight:800;margin-top:0.25rem;">Nash Equilibrium</div>' : '')
           + '</td>';
       }
       h += '</tr>';
     }
-    h += '</tbody></table><p class="g-muted">Tip: Teal = Row player best response in that column · Gold = Column player best response in that row · Blue cell = Nash Equilibrium!</p>';
+    h += '</tbody></table><p class="g-muted">Tip: Blue = Row best response down each column · Orange = Column best response across each row · Highlighted box = Nash Equilibrium!</p>';
     document.getElementById('matWrap').innerHTML = h;
     document.querySelectorAll('[data-r]').forEach(btn=>btn.addEventListener('click', ()=>{
       const k = btn.getAttribute('data-r');

@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -13,20 +13,20 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<< /Length 6474 >>
+<< /Length 6780 >>
 stream
-0.118 0.227 0.373 rg
+0.043 0.110 0.251 rg
 0 764 595 78 re f
-0.851 0.467 0.024 rg
-0 760 595 4 re f
+0.976 0.451 0.086 rg
+0 759 595 5 re f
 1 1 1 rg
 BT /F2 15 Tf 46 806 Td (Week 2: Reading the matrix: dominance and equilibrium) Tj ET
 0.92 0.95 1 rg
 BT /F1 9.5 Tf 46 786 Td (Major Topic: 2. Dominant strategies and Nash equilibrium | Duration: 180 min | CLOs: 2, 3) Tj ET
-0.051 0.580 0.533 rg
-46 724 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
+0.976 0.451 0.086 rg
+46 724 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 708 Td (Learners can read a payoff matrix, find dominant strategies and spot a pure-strategy Nash) Tj ET
 BT /F1 9.8 Tf 46 694.0 Td (equilibrium.) Tj ET
@@ -84,10 +84,10 @@ BT /F1 8.4 Tf 491 568.5 Td (45 min) Tj ET
 BT /F1 8.4 Tf 51 552.0 Td (TOTAL) Tj ET
 BT /F1 8.4 Tf 146 552.0 Td (Asynchronous self-paced workload) Tj ET
 BT /F1 8.4 Tf 491 552.0 Td (180 min) Tj ET
-0.051 0.580 0.533 rg
-46 522.5 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 526.5 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
+0.976 0.451 0.086 rg
+46 522.5 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 526.5 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
 0.051 0.580 0.533 rg
 BT /F2 9.6 Tf 50 506.5 Td (-) Tj ET
 0.08 0.13 0.21 rg
@@ -103,69 +103,99 @@ BT /F2 9.6 Tf 50 443.29999999999995 Td (-) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.6 Tf 62 443.29999999999995 Td (Games can have zero, one, or multiple Nash equilibria. In coordination games, focal points) Tj ET
 BT /F1 9.6 Tf 62 429.49999999999994 Td (\(Schelling points like the campus Canteen at noon\) help players align without talking.) Tj ET
-0.91 0.95 0.98 rg
+1.0 0.949 0.910 rg
 46 354.69999999999993 503 65 re f
-0.118 0.227 0.373 rg
-46 354.69999999999993 4 65 re f
-BT /F2 9.8 Tf 58 407.69999999999993 Td (Plain-Language Nash \(1950\) & Focal Points) Tj ET
+0.976 0.451 0.086 rg
+46 354.69999999999993 5 65 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 407.69999999999993 Td (Plain-Language Nash \(1950\) & Focal Points) Tj ET
 0.15 0.22 0.32 rg
-BT /F1 9.2 Tf 58 393.69999999999993 Td (John Nash showed that strategic games settle at combinations where no player) Tj ET
-BT /F1 9.2 Tf 58 380.69999999999993 Td (wants to switch alone. In coordination games like the Canteen Meet-up, shared) Tj ET
-BT /F1 9.2 Tf 58 367.69999999999993 Td (habits create focal points \(Schelling points\).) Tj ET
-0.051 0.580 0.533 rg
-46 334.69999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 338.69999999999993 Td (Video Companion & Transcript Summary \(6:00\)) Tj ET
+BT /F1 9.2 Tf 59 393.69999999999993 Td (John Nash showed that strategic games settle at combinations where no player) Tj ET
+BT /F1 9.2 Tf 59 380.69999999999993 Td (wants to switch alone. In coordination games like the Canteen Meet-up, shared) Tj ET
+BT /F1 9.2 Tf 59 367.69999999999993 Td (habits create focal points \(Schelling points\).) Tj ET
+0.976 0.451 0.086 rg
+46 334.69999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 338.69999999999993 Td (Video Companion & Transcript Summary \(6:00\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F2 9.8 Tf 46 318.69999999999993 Td (Title: From Meet-ups to Nash Equilibrium \(6 min\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 300.69999999999993 Td (Turns the Canteen Meet-up into a 4x4 coordination matrix, introduces dominant and dominated) Tj ET
 BT /F1 9.8 Tf 46 286.69999999999993 Td (strategies, demonstrates two worked examples \(one dominant-strategy game, one two-equilibria game\),) Tj ET
 BT /F1 9.8 Tf 46 272.69999999999993 Td (and explains Nash \(1950\) in plain language.) Tj ET
+0.976 0.451 0.086 rg
+46 244.69999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 248.69999999999993 Td (Interactive Self-Check & Discussion) Tj ET
+1.0 0.949 0.910 rg
+46 171.69999999999993 503 65 re f
+0.976 0.451 0.086 rg
+46 171.69999999999993 5 65 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 224.69999999999993 Td (Quick Self-Check \(Tick after playing\)) Tj ET
+0.15 0.22 0.32 rg
+BT /F1 9.2 Tf 59 210.69999999999993 Td ([ ] Played The Canteen Meet-up   [ ] Completed Interactive Best-Response) Tj ET
+BT /F1 9.2 Tf 59 197.69999999999993 Td (Matrix Tool \(3 Puzzles\)   [ ] Flipped interactive study cards inside Stratego) Tj ET
+BT /F1 9.2 Tf 59 184.69999999999993 Td (Lab) Tj ET
 0.051 0.580 0.533 rg
-46 244.69999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 248.69999999999993 Td (Reflection Prompts & Discussion Task) Tj ET
+BT /F2 9.6 Tf 50 161.69999999999993 Td (-) Tj ET
+0.08 0.13 0.21 rg
+BT /F1 9.6 Tf 62 161.69999999999993 Td (How did you pick a campus location without being allowed to talk?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 228.69999999999993 Td (-) Tj ET
+BT /F2 9.6 Tf 50 143.89999999999992 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 228.69999999999993 Td (How did you pick a campus location without being allowed to talk?) Tj ET
+BT /F1 9.6 Tf 62 143.89999999999992 Td (Was one location more 'obvious' \(a focal point\) to your pair? Why?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 210.89999999999992 Td (-) Tj ET
+BT /F2 9.6 Tf 50 126.09999999999991 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 210.89999999999992 Td (Was one location more 'obvious' \(a focal point\) to your pair? Why?) Tj ET
-0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 193.0999999999999 Td (-) Tj ET
+BT /F1 9.6 Tf 62 126.09999999999991 Td (If everyone already agreed on Library, would you gain by going to Canteen alone?) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 193.0999999999999 Td (If everyone already agreed on Library, would you gain by going to Canteen alone?) Tj ET
-0.08 0.13 0.21 rg
-BT /F2 9.8 Tf 46 175.2999999999999 Td (Forum Task \(2-reply rule\): Pick a real situation with two equilibria \(for example, which messaging) Tj ET
-BT /F2 9.8 Tf 46 161.2999999999999 Td (app a friend group uses, or QR vs. cash\). Why is it so hard to switch once everyone settles? Reply) Tj ET
-BT /F2 9.8 Tf 46 147.2999999999999 Td (to two classmates.) Tj ET
-0.32 0.40 0.49 rg
-BT /F1 9.8 Tf 46 129.2999999999999 Td (Optional Live Drop-in: Optional Week 2 Live Drop-in \(60 min, recorded\): Open Q&A on reading payoff) Tj ET
-BT /F1 9.8 Tf 46 115.2999999999999 Td (matrices and finding best responses.) Tj ET
+BT /F2 9.8 Tf 46 108.29999999999991 Td (Forum Task \(2-reply rule\): Pick a real situation with two equilibria \(for example, which messaging) Tj ET
+BT /F2 9.8 Tf 46 94.29999999999991 Td (app a friend group uses, or QR vs. cash\). Why is it so hard to switch once everyone settles? Reply) Tj ET
+BT /F2 9.8 Tf 46 80.29999999999991 Td (to two classmates.) Tj ET
 0.80 0.85 0.90 RG 0.5 w
 46 36 m 549 36 l S
 0.35 0.42 0.50 rg
 BT /F1 8 Tf 46 23 Td (IS 4000 Educational Technology | Group 01 | Low-Bandwidth Course Resource) Tj ET
-BT /F1 8 Tf 495 23 Td (Page 1 of 1) Tj ET
+BT /F1 8 Tf 495 23 Td (Page 1 of 2) Tj ET
 endstream
 endobj
 6 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
 endobj
+7 0 obj
+<< /Length 561 >>
+stream
+0.118 0.227 0.373 rg
+0 810 595 32 re f
+1 1 1 rg
+BT /F2 9.5 Tf 46 822 Td (Week 2: Reading the matrix: dominance and equilibrium) Tj ET
+0.32 0.40 0.49 rg
+BT /F1 9.8 Tf 46 786 Td (Optional Live Drop-in: Optional Week 2 Live Drop-in \(60 min, recorded\): Open Q&A on reading payoff) Tj ET
+BT /F1 9.8 Tf 46 772.0 Td (matrices and finding best responses.) Tj ET
+0.80 0.85 0.90 RG 0.5 w
+46 36 m 549 36 l S
+0.35 0.42 0.50 rg
+BT /F1 8 Tf 46 23 Td (IS 4000 Educational Technology | Group 01 | Low-Bandwidth Course Resource) Tj ET
+BT /F1 8 Tf 495 23 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
 xref
-0 7
+0 9
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
-0000000121 00000 n 
-0000000191 00000 n 
-0000000266 00000 n 
-0000006792 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000007104 00000 n 
+0000007240 00000 n 
+0000007852 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<< /Size 9 /Root 1 0 R >>
 startxref
-6928
+7988
 %%EOF

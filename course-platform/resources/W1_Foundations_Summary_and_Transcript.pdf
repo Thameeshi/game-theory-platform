@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -13,20 +13,20 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<< /Length 6762 >>
+<< /Length 6663 >>
 stream
-0.118 0.227 0.373 rg
+0.043 0.110 0.251 rg
 0 764 595 78 re f
-0.851 0.467 0.024 rg
-0 760 595 4 re f
+0.976 0.451 0.086 rg
+0 759 595 5 re f
 1 1 1 rg
 BT /F2 15 Tf 46 806 Td (Week 1: What makes it a game?) Tj ET
 0.92 0.95 1 rg
 BT /F1 9.5 Tf 46 786 Td (Major Topic: 1. Foundations of strategic interaction | Duration: 180 min | CLOs: 1, 2) Tj ET
-0.051 0.580 0.533 rg
-46 724 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
+0.976 0.451 0.086 rg
+46 724 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 708 Td (Learners see that everyday decisions can be described as games, and can name the four building) Tj ET
 BT /F1 9.8 Tf 46 694.0 Td (blocks.) Tj ET
@@ -93,10 +93,10 @@ BT /F1 8.4 Tf 491 540.5 Td (45 min) Tj ET
 BT /F1 8.4 Tf 51 524.0 Td (TOTAL) Tj ET
 BT /F1 8.4 Tf 146 524.0 Td (Asynchronous self-paced workload) Tj ET
 BT /F1 8.4 Tf 491 524.0 Td (180 min) Tj ET
-0.051 0.580 0.533 rg
-46 494.5 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 498.5 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
+0.976 0.451 0.086 rg
+46 494.5 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 498.5 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
 0.051 0.580 0.533 rg
 BT /F2 9.6 Tf 50 478.5 Td (-) Tj ET
 0.08 0.13 0.21 rg
@@ -112,69 +112,98 @@ BT /F2 9.6 Tf 50 415.29999999999995 Td (-) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.6 Tf 62 415.29999999999995 Td (Normal \(matrix\) form works best for simultaneous decisions: row player's payoff is always listed) Tj ET
 BT /F1 9.6 Tf 62 401.49999999999994 Td (first, column player's second: \(Row, Column\).) Tj ET
-0.91 0.95 0.98 rg
+1.0 0.949 0.910 rg
 46 326.69999999999993 503 65 re f
-0.118 0.227 0.373 rg
-46 326.69999999999993 4 65 re f
-BT /F2 9.8 Tf 58 379.69999999999993 Td (Video Transcript Summary & Worked 2x2 Example) Tj ET
+0.976 0.451 0.086 rg
+46 326.69999999999993 5 65 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 379.69999999999993 Td (Video Transcript Summary & Worked 2x2 Example) Tj ET
 0.15 0.22 0.32 rg
-BT /F1 9.2 Tf 58 365.69999999999993 Td (Example: Two rival Colombo laptop shops set prices \(High or Cut\). Both High =) Tj ET
-BT /F1 9.2 Tf 58 352.69999999999993 Td (\(60, 60\). Both Cut = \(20, 20\). One cuts while other holds High = \(80, 10\).) Tj ET
-BT /F1 9.2 Tf 58 339.69999999999993 Td (Notice Row payoff always appears first.) Tj ET
-0.051 0.580 0.533 rg
-46 306.69999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 310.69999999999993 Td (Video Companion & Transcript Summary \(5:00\)) Tj ET
+BT /F1 9.2 Tf 59 365.69999999999993 Td (Example: Two rival Colombo laptop shops set prices \(High or Cut\). Both High =) Tj ET
+BT /F1 9.2 Tf 59 352.69999999999993 Td (\(60, 60\). Both Cut = \(20, 20\). One cuts while other holds High = \(80, 10\).) Tj ET
+BT /F1 9.2 Tf 59 339.69999999999993 Td (Notice Row payoff always appears first.) Tj ET
+0.976 0.451 0.086 rg
+46 306.69999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 310.69999999999993 Td (Video Companion & Transcript Summary \(5:00\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F2 9.8 Tf 46 290.69999999999993 Td (Title: Four Things Every Game Has \(5 min\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 272.69999999999993 Td (Opens with two rival Colombo laptop shops setting prices simultaneously, then introduces players,) Tj ET
 BT /F1 9.8 Tf 46 258.69999999999993 Td (strategies, payoffs, information, rationality vs. selfishness, and converting a story into a normal-) Tj ET
 BT /F1 9.8 Tf 46 244.69999999999993 Td (form payoff matrix.) Tj ET
+0.976 0.451 0.086 rg
+46 216.69999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 220.69999999999993 Td (Interactive Self-Check & Discussion) Tj ET
+1.0 0.949 0.910 rg
+46 156.69999999999993 503 52 re f
+0.976 0.451 0.086 rg
+46 156.69999999999993 5 52 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 196.69999999999993 Td (Quick Self-Check \(Tick after playing\)) Tj ET
+0.15 0.22 0.32 rg
+BT /F1 9.2 Tf 59 182.69999999999993 Td ([ ] Played Guess 2/3 of the Average   [ ] Completed Building Blocks Matcher &) Tj ET
+BT /F1 9.2 Tf 59 169.69999999999993 Td (2x2 Matrix Builder   [ ] Flipped interactive study cards inside Stratego Lab) Tj ET
 0.051 0.580 0.533 rg
-46 216.69999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 220.69999999999993 Td (Reflection Prompts & Discussion Task) Tj ET
+BT /F2 9.6 Tf 50 146.69999999999993 Td (-) Tj ET
+0.08 0.13 0.21 rg
+BT /F1 9.6 Tf 62 146.69999999999993 Td (What number did you expect most classmates to pick?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 200.69999999999993 Td (-) Tj ET
+BT /F2 9.6 Tf 50 128.89999999999992 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 200.69999999999993 Td (What number did you expect most classmates to pick?) Tj ET
+BT /F1 9.6 Tf 62 128.89999999999992 Td (Did you think one step ahead \(67 -> 44\), two steps \(30\), or keep going toward 0?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 182.89999999999992 Td (-) Tj ET
+BT /F2 9.6 Tf 50 111.09999999999992 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 182.89999999999992 Td (Did you think one step ahead \(67 -> 44\), two steps \(30\), or keep going toward 0?) Tj ET
-0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 165.0999999999999 Td (-) Tj ET
-0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 165.0999999999999 Td (Why might picking 0 actually lose if real classmates only think one step ahead?) Tj ET
-0.08 0.13 0.21 rg
-BT /F2 9.8 Tf 46 147.2999999999999 Td (Forum Task \(2-reply rule\): Describe one situation from your own life \(university, work, or sports\)) Tj ET
-BT /F2 9.8 Tf 46 133.2999999999999 Td (that is a game. Who are the players, what are their strategies, and what do they want? Reply to two) Tj ET
-BT /F2 9.8 Tf 46 119.2999999999999 Td (classmates.) Tj ET
-0.32 0.40 0.49 rg
-BT /F1 9.8 Tf 46 101.2999999999999 Td (Optional Live Drop-in: Optional Week 1 Live Drop-in \(60 min, recorded\): Course orientation, low-data) Tj ET
-BT /F1 9.8 Tf 46 87.2999999999999 Td (tips, and live Q&A.) Tj ET
+BT /F1 9.6 Tf 62 111.09999999999992 Td (Why might picking 0 actually lose if real classmates only think one step ahead?) Tj ET
 0.80 0.85 0.90 RG 0.5 w
 46 36 m 549 36 l S
 0.35 0.42 0.50 rg
 BT /F1 8 Tf 46 23 Td (IS 4000 Educational Technology | Group 01 | Low-Bandwidth Course Resource) Tj ET
-BT /F1 8 Tf 495 23 Td (Page 1 of 1) Tj ET
+BT /F1 8 Tf 495 23 Td (Page 1 of 2) Tj ET
 endstream
 endobj
 6 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
 endobj
+7 0 obj
+<< /Length 857 >>
+stream
+0.118 0.227 0.373 rg
+0 810 595 32 re f
+1 1 1 rg
+BT /F2 9.5 Tf 46 822 Td (Week 1: What makes it a game?) Tj ET
+0.08 0.13 0.21 rg
+BT /F2 9.8 Tf 46 786 Td (Forum Task \(2-reply rule\): Describe one situation from your own life \(university, work, or sports\)) Tj ET
+BT /F2 9.8 Tf 46 772.0 Td (that is a game. Who are the players, what are their strategies, and what do they want? Reply to two) Tj ET
+BT /F2 9.8 Tf 46 758.0 Td (classmates.) Tj ET
+0.32 0.40 0.49 rg
+BT /F1 9.8 Tf 46 740.0 Td (Optional Live Drop-in: Optional Week 1 Live Drop-in \(60 min, recorded\): Course orientation, low-data) Tj ET
+BT /F1 9.8 Tf 46 726.0 Td (tips, and live Q&A.) Tj ET
+0.80 0.85 0.90 RG 0.5 w
+46 36 m 549 36 l S
+0.35 0.42 0.50 rg
+BT /F1 8 Tf 46 23 Td (IS 4000 Educational Technology | Group 01 | Low-Bandwidth Course Resource) Tj ET
+BT /F1 8 Tf 495 23 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
 xref
-0 7
+0 9
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
-0000000121 00000 n 
-0000000191 00000 n 
-0000000266 00000 n 
-0000007080 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000006987 00000 n 
+0000007123 00000 n 
+0000008031 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<< /Size 9 /Root 1 0 R >>
 startxref
-7216
+8167
 %%EOF

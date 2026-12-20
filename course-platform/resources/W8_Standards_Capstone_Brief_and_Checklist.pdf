@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -13,20 +13,20 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<< /Length 6888 >>
+<< /Length 7200 >>
 stream
-0.118 0.227 0.373 rg
+0.043 0.110 0.251 rg
 0 764 595 78 re f
-0.851 0.467 0.024 rg
-0 760 595 4 re f
+0.976 0.451 0.086 rg
+0 759 595 5 re f
 1 1 1 rg
 BT /F2 15 Tf 46 806 Td (Week 8: Security, standards and the big picture) Tj ET
 0.92 0.95 1 rg
 BT /F1 9.5 Tf 46 786 Td (Major Topic: 5. Game theory in business and IT decisions | Duration: 210 min | CLOs: 1, 3, 5, 6) Tj ET
-0.051 0.580 0.533 rg
-46 724 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
+0.976 0.451 0.086 rg
+46 724 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 708 Td (Learners use game theory to reason about cybersecurity and technology standards, then pull the whole) Tj ET
 BT /F1 9.8 Tf 46 694.0 Td (course together in a final case.) Tj ET
@@ -92,10 +92,10 @@ BT /F1 8.4 Tf 491 552.0 Td (20 min) Tj ET
 BT /F1 8.4 Tf 51 535.5 Td (TOTAL) Tj ET
 BT /F1 8.4 Tf 146 535.5 Td (Asynchronous self-paced workload) Tj ET
 BT /F1 8.4 Tf 491 535.5 Td (210 min) Tj ET
-0.051 0.580 0.533 rg
-46 506.0 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 510.0 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
+0.976 0.451 0.086 rg
+46 506.0 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 510.0 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
 0.051 0.580 0.533 rg
 BT /F2 9.6 Tf 50 490.0 Td (-) Tj ET
 0.08 0.13 0.21 rg
@@ -111,68 +111,98 @@ BT /F2 9.6 Tf 50 426.79999999999995 Td (-) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.6 Tf 62 426.79999999999995 Td (Every game theory model simplifies reality - strong strategic recommendations always state at least) Tj ET
 BT /F1 9.6 Tf 62 412.99999999999994 Td (one limitation or assumption the model leaves out.) Tj ET
-0.91 0.95 0.98 rg
+1.0 0.949 0.910 rg
 46 338.19999999999993 503 65 re f
-0.118 0.227 0.373 rg
-46 338.19999999999993 4 65 re f
-BT /F2 9.8 Tf 58 391.19999999999993 Td (Final Capstone Case Study Brief \(30%, 700-800 words\)) Tj ET
+0.976 0.451 0.086 rg
+46 338.19999999999993 5 65 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 391.19999999999993 Td (Final Capstone Case Study Brief \(30%, 700-800 words\)) Tj ET
 0.15 0.22 0.32 rg
-BT /F1 9.2 Tf 58 377.19999999999993 Td (Pick ONE: \(A\) Pricing duel between two online shops; \(B\) Network security) Tj ET
-BT /F1 9.2 Tf 58 364.19999999999993 Td (patching decision; \(C\) Developer platform competing against a rival. Apply >=3) Tj ET
-BT /F1 9.2 Tf 58 351.19999999999993 Td (course concepts, justify a strategy, and note 1 model limitation.) Tj ET
-0.051 0.580 0.533 rg
-46 318.19999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 322.19999999999993 Td (Video Companion & Transcript Summary \(8:00\)) Tj ET
+BT /F1 9.2 Tf 59 377.19999999999993 Td (Pick ONE: \(A\) Pricing duel between two online shops; \(B\) Network security) Tj ET
+BT /F1 9.2 Tf 59 364.19999999999993 Td (patching decision; \(C\) Developer platform competing against a rival. Apply >=3) Tj ET
+BT /F1 9.2 Tf 59 351.19999999999993 Td (course concepts, justify a strategy, and note 1 model limitation.) Tj ET
+0.976 0.451 0.086 rg
+46 318.19999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 322.19999999999993 Td (Video Companion & Transcript Summary \(8:00\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F2 9.8 Tf 46 302.19999999999993 Td (Title: Attacker-Defender Games & Technology Standards \(8 min\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 284.19999999999993 Td (Connects cybersecurity resource allocation to Week 3 mixed strategies, explains network effects &) Tj ET
 BT /F1 9.8 Tf 46 270.19999999999993 Td (tipping in technology standards \(VHS/Betamax, USB-C, cloud platforms\), and wraps with a short) Tj ET
 BT /F1 9.8 Tf 46 256.19999999999993 Td (farewell message from Group 01.) Tj ET
+0.976 0.451 0.086 rg
+46 228.19999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 232.19999999999993 Td (Interactive Self-Check & Discussion) Tj ET
+1.0 0.949 0.910 rg
+46 155.19999999999993 503 65 re f
+0.976 0.451 0.086 rg
+46 155.19999999999993 5 65 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 208.19999999999993 Td (Quick Self-Check \(Tick after playing\)) Tj ET
+0.15 0.22 0.32 rg
+BT /F1 9.2 Tf 59 194.19999999999993 Td ([ ] Played Guard the Servers \(Role-Swapping Security Game\)   [ ] Completed) Tj ET
+BT /F1 9.2 Tf 59 181.19999999999993 Td (Name That Game - Course Recap   [ ] Flipped interactive study cards inside) Tj ET
+BT /F1 9.2 Tf 59 168.19999999999993 Td (Stratego Lab) Tj ET
 0.051 0.580 0.533 rg
-46 228.19999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 232.19999999999993 Td (Reflection Prompts & Discussion Task) Tj ET
+BT /F2 9.6 Tf 50 145.19999999999993 Td (-) Tj ET
+0.08 0.13 0.21 rg
+BT /F1 9.6 Tf 62 145.19999999999993 Td (When you guarded the highest-value server every round, what happened once the attacker learned?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 212.19999999999993 Td (-) Tj ET
+BT /F2 9.6 Tf 50 127.39999999999992 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 212.19999999999993 Td (When you guarded the highest-value server every round, what happened once the attacker learned?) Tj ET
+BT /F1 9.6 Tf 62 127.39999999999992 Td (How is Guard the Servers structurally similar to Week 3's Penalty Shootout?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 194.39999999999992 Td (-) Tj ET
+BT /F2 9.6 Tf 50 109.59999999999992 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 194.39999999999992 Td (How is Guard the Servers structurally similar to Week 3's Penalty Shootout?) Tj ET
-0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 176.5999999999999 Td (-) Tj ET
+BT /F1 9.6 Tf 62 109.59999999999992 Td (Which single concept from Weeks 1-8 will you remember most during your future IT/management career?) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 176.5999999999999 Td (Which single concept from Weeks 1-8 will you remember most during your future IT/management career?) Tj ET
-0.08 0.13 0.21 rg
-BT /F2 9.8 Tf 46 158.7999999999999 Td (Forum Task \(2-reply rule\): Closing Thread - 'What did we learn?': Share your key takeaway from the) Tj ET
-BT /F2 9.8 Tf 46 144.7999999999999 Td (course AND post structured peer feedback on one classmate's capstone draft using the checklist.) Tj ET
-0.32 0.40 0.49 rg
-BT /F1 9.8 Tf 46 126.7999999999999 Td (Optional Live Drop-in: Optional Week 8 Live Drop-in \(60 min, recorded\): Closing showcase where) Tj ET
-BT /F1 9.8 Tf 46 112.7999999999999 Td (learners share favourite games & lessons.) Tj ET
+BT /F2 9.8 Tf 46 91.79999999999993 Td (Forum Task \(2-reply rule\): Closing Thread - 'What did we learn?': Share your key takeaway from the) Tj ET
+BT /F2 9.8 Tf 46 77.79999999999993 Td (course AND post structured peer feedback on one classmate's capstone draft using the checklist.) Tj ET
 0.80 0.85 0.90 RG 0.5 w
 46 36 m 549 36 l S
 0.35 0.42 0.50 rg
 BT /F1 8 Tf 46 23 Td (IS 4000 Educational Technology | Group 01 | Low-Bandwidth Course Resource) Tj ET
-BT /F1 8 Tf 495 23 Td (Page 1 of 1) Tj ET
+BT /F1 8 Tf 495 23 Td (Page 1 of 2) Tj ET
 endstream
 endobj
 6 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
 endobj
+7 0 obj
+<< /Length 556 >>
+stream
+0.118 0.227 0.373 rg
+0 810 595 32 re f
+1 1 1 rg
+BT /F2 9.5 Tf 46 822 Td (Week 8: Security, standards and the big picture) Tj ET
+0.32 0.40 0.49 rg
+BT /F1 9.8 Tf 46 786 Td (Optional Live Drop-in: Optional Week 8 Live Drop-in \(60 min, recorded\): Closing showcase where) Tj ET
+BT /F1 9.8 Tf 46 772.0 Td (learners share favourite games & lessons.) Tj ET
+0.80 0.85 0.90 RG 0.5 w
+46 36 m 549 36 l S
+0.35 0.42 0.50 rg
+BT /F1 8 Tf 46 23 Td (IS 4000 Educational Technology | Group 01 | Low-Bandwidth Course Resource) Tj ET
+BT /F1 8 Tf 495 23 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
 xref
-0 7
+0 9
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
-0000000121 00000 n 
-0000000191 00000 n 
-0000000266 00000 n 
-0000007206 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000007524 00000 n 
+0000007660 00000 n 
+0000008267 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<< /Size 9 /Root 1 0 R >>
 startxref
-7342
+8403
 %%EOF

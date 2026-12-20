@@ -1,53 +1,51 @@
-/* RBAC — roles, permissions, route guards and role-specific navigation */
+/* RBAC v5 — Roles, Blue/Orange Identity, Material Upload Permissions & Nav */
 (function (g) {
   const ROLES = {
-    student:    { label: 'Student',    color: '#4f46e5', soft: '#eef2ff', emoji: '🎓', desc: 'Learn & play',          can: ['learn', 'own-progress'] },
-    instructor: { label: 'Instructor', color: '#059669', soft: '#ecfdf5', emoji: '🧑‍🏫', desc: 'Teach & grade',        can: ['learn', 'teach'] },
-    admin:      { label: 'Admin',      color: '#e11d48', soft: '#fff1f2', emoji: '🛡️', desc: 'Manage users',          can: ['learn', 'teach', 'admin'] }
+    student:    { label: 'Student',    color: '#2563eb', soft: '#e8f1ff', icon: 'student',    desc: 'Learn & play',    can: ['learn', 'own-progress'] },
+    instructor: { label: 'Instructor', color: '#1d4ed8', soft: '#e8f1ff', icon: 'instructor', desc: 'Teach & upload',  can: ['learn', 'teach'] },
+    admin:      { label: 'Admin',      color: '#ea580c', soft: '#fff2e8', icon: 'admin',      desc: 'Manage platform', can: ['learn', 'teach', 'admin'] }
   };
 
-  // Every page and the permission it needs
   const ROUTES = {
     '':            { perm: 'any',          title: 'Home' },
     weeks:         { perm: 'learn',        title: 'Weeks' },
     lessons:       { perm: 'learn',        title: 'Lesson' },
     games:         { perm: 'learn',        title: 'Games' },
-    labs:          { perm: 'learn',        title: 'Labs' },
-    notes:         { perm: 'learn',        title: 'Notes' },
+    labs:          { perm: 'learn',        title: 'Practice Labs' },
+    notes:         { perm: 'learn',        title: 'Interactive Study Hub' },
     progress:      { perm: 'own-progress', title: 'My Progress' },
     students:      { perm: 'teach',        title: 'Students' },
     gradebook:     { perm: 'teach',        title: 'Gradebook' },
+    materials:     { perm: 'teach',        title: 'Upload Materials' },
     announcements: { perm: 'teach',        title: 'Announcements' },
     users:         { perm: 'admin',        title: 'Users & Roles' },
     course:        { perm: 'admin',        title: 'Course Settings' },
     permissions:   { perm: 'admin',        title: 'Permissions' }
   };
 
-  // Each role gets its own sidebar
   const NAV = {
     student: [
-      { group: 'Learn', items: [['', 'home', 'Home'], ['weeks', 'book', 'Weeks'], ['games', 'game', 'Games'], ['labs', 'flask', 'Labs'], ['notes', 'file', 'Notes']] },
+      { group: 'Learn', items: [['', 'home', 'Home'], ['weeks', 'book', 'Weeks'], ['games', 'game', 'Games'], ['labs', 'flask', 'Practice Labs'], ['notes', 'file', 'Study Guides']] },
       { group: 'Me', items: [['progress', 'trophy', 'My Progress']] }
     ],
     instructor: [
-      { group: 'Teach', items: [['', 'home', 'Dashboard'], ['students', 'users', 'Students'], ['gradebook', 'check', 'Gradebook'], ['announcements', 'megaphone', 'Announcements']] },
-      { group: 'Course content', items: [['weeks', 'book', 'Weeks'], ['games', 'game', 'Games'], ['labs', 'flask', 'Labs']] }
+      { group: 'Teach', items: [['', 'home', 'Dashboard'], ['materials', 'upload', 'Upload Materials'], ['gradebook', 'check', 'Gradebook'], ['students', 'users', 'Students'], ['announcements', 'megaphone', 'Announcements']] },
+      { group: 'Preview', items: [['weeks', 'book', 'Weeks'], ['games', 'game', 'Games'], ['labs', 'flask', 'Practice Labs'], ['notes', 'file', 'Study Guides']] }
     ],
     admin: [
       { group: 'Administer', items: [['', 'home', 'Dashboard'], ['users', 'key', 'Users & Roles'], ['course', 'settings', 'Course Settings'], ['permissions', 'shield', 'Permissions']] },
-      { group: 'Oversight', items: [['students', 'users', 'Students'], ['gradebook', 'check', 'Gradebook'], ['announcements', 'megaphone', 'Announcements'], ['weeks', 'book', 'Weeks']] }
+      { group: 'Teaching Tools', items: [['materials', 'upload', 'Upload Materials'], ['gradebook', 'check', 'Gradebook'], ['students', 'users', 'Students'], ['announcements', 'megaphone', 'Announcements']] }
     ]
   };
 
-  // Shown on the Permissions page
   const CAPABILITIES = [
-    ['Open weeks, games & labs', 'learn'],
+    ['Open weeks, interactive games & practice labs', 'learn'],
+    ['Read & download uploaded study guides', 'learn'],
     ['Take quizzes & save own progress', 'own-progress'],
-    ['See all students & their progress', 'teach'],
-    ['Grade journals, reports & capstones', 'teach'],
-    ['Post announcements', 'teach'],
-    ['Add users & change roles', 'admin'],
-    ['Publish or hide weeks', 'admin']
+    ['Upload course materials (PDFs, slides, notes)', 'teach'],
+    ['See all students & grade submissions', 'teach'],
+    ['Post class announcements', 'teach'],
+    ['Add users, change roles & toggle weeks', 'admin']
   ];
 
   function can(user, perm) {

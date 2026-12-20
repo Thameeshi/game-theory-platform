@@ -13,20 +13,20 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<< /Length 6311 >>
+<< /Length 6816 >>
 stream
-0.118 0.227 0.373 rg
+0.043 0.110 0.251 rg
 0 764 595 78 re f
-0.851 0.467 0.024 rg
-0 760 595 4 re f
+0.976 0.451 0.086 rg
+0 759 595 5 re f
 1 1 1 rg
 BT /F2 15 Tf 46 806 Td (Week 5: Cooperation over time: repeated games) Tj ET
 0.92 0.95 1 rg
 BT /F1 9.5 Tf 46 786 Td (Major Topic: 3. The Prisoner's Dilemma and repeated games | Duration: 180 min | CLOs: 4) Tj ET
-0.051 0.580 0.533 rg
-46 724 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
+0.976 0.451 0.086 rg
+46 724 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 728 Td (Lesson Aim & Weekly Rhythm) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 708 Td (Learners understand how repetition and reputation change incentives, and design a strategy for a) Tj ET
 BT /F1 9.8 Tf 46 694.0 Td (repeated game.) Tj ET
@@ -84,10 +84,10 @@ BT /F1 8.4 Tf 491 568.5 Td (25 min) Tj ET
 BT /F1 8.4 Tf 51 552.0 Td (TOTAL) Tj ET
 BT /F1 8.4 Tf 146 552.0 Td (Asynchronous self-paced workload) Tj ET
 BT /F1 8.4 Tf 491 552.0 Td (180 min) Tj ET
-0.051 0.580 0.533 rg
-46 522.5 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 526.5 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
+0.976 0.451 0.086 rg
+46 522.5 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 526.5 Td (Core Theory Summary \(Low-Data Study Notes\)) Tj ET
 0.051 0.580 0.533 rg
 BT /F2 9.6 Tf 50 506.5 Td (-) Tj ET
 0.08 0.13 0.21 rg
@@ -103,47 +103,57 @@ BT /F2 9.6 Tf 50 443.29999999999995 Td (-) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.6 Tf 62 443.29999999999995 Td (Known final round \('finite horizon'\) weakens cooperation unless reputation carries outside the) Tj ET
 BT /F1 9.6 Tf 62 429.49999999999994 Td (game.) Tj ET
-0.91 0.95 0.98 rg
+1.0 0.949 0.910 rg
 46 354.69999999999993 503 65 re f
-0.118 0.227 0.373 rg
-46 354.69999999999993 4 65 re f
-BT /F2 9.8 Tf 58 407.69999999999993 Td (Week 5 Group Strategy Report Brief \(15%\)) Tj ET
+0.976 0.451 0.086 rg
+46 354.69999999999993 5 65 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 407.69999999999993 Td (Week 5 Group Strategy Report Brief \(15%\)) Tj ET
 0.15 0.22 0.32 rg
-BT /F1 9.2 Tf 58 393.69999999999993 Td (In groups of 3 or 4, submit a 1-page wiki page comparing your Tit-for-Tat) Tj ET
-BT /F1 9.2 Tf 58 380.69999999999993 Td (Tournament scores, explaining why your winning strategy thrived \(nice,) Tj ET
-BT /F1 9.2 Tf 58 367.69999999999993 Td (retaliatory, forgiving, clear\) or failed against rivals.) Tj ET
-0.051 0.580 0.533 rg
-46 334.69999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 338.69999999999993 Td (Video Companion & Transcript Summary \(6:00\)) Tj ET
+BT /F1 9.2 Tf 59 393.69999999999993 Td (In groups of 3 or 4, submit a 1-page wiki page comparing your Tit-for-Tat) Tj ET
+BT /F1 9.2 Tf 59 380.69999999999993 Td (Tournament scores, explaining why your winning strategy thrived \(nice,) Tj ET
+BT /F1 9.2 Tf 59 367.69999999999993 Td (retaliatory, forgiving, clear\) or failed against rivals.) Tj ET
+0.976 0.451 0.086 rg
+46 334.69999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 338.69999999999993 Td (Video Companion & Transcript Summary \(6:00\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F2 9.8 Tf 46 318.69999999999993 Td (Title: The Shadow of the Future & Axelrod's Tournament \(6 min\)) Tj ET
 0.08 0.13 0.21 rg
 BT /F1 9.8 Tf 46 300.69999999999993 Td (Explains why indefinite repetition turns a one-shot dilemma into cooperation, compares Always) Tj ET
 BT /F1 9.8 Tf 46 286.69999999999993 Td (Defect, Always Cooperate, Tit-for-Tat and forgiving variants \(Axelrod, 1984; Lange & Baylor, 2007\),) Tj ET
 BT /F1 9.8 Tf 46 272.69999999999993 Td (and highlights end-game effects.) Tj ET
+0.976 0.451 0.086 rg
+46 244.69999999999993 5 15 re f
+0.114 0.306 0.847 rg
+BT /F2 12 Tf 57 248.69999999999993 Td (Interactive Self-Check & Discussion) Tj ET
+1.0 0.949 0.910 rg
+46 184.69999999999993 503 52 re f
+0.976 0.451 0.086 rg
+46 184.69999999999993 5 52 re f
+0.043 0.110 0.251 rg
+BT /F2 9.8 Tf 59 224.69999999999993 Td (Quick Self-Check \(Tick after playing\)) Tj ET
+0.15 0.22 0.32 rg
+BT /F1 9.2 Tf 59 210.69999999999993 Td ([ ] Played Tit-for-Tat Tournament & Rule Builder   [ ] Completed Vendor-Client) Tj ET
+BT /F1 9.2 Tf 59 197.69999999999993 Td (Trust Scenario Lab   [ ] Flipped interactive study cards inside Stratego Lab) Tj ET
 0.051 0.580 0.533 rg
-46 244.69999999999993 4 15 re f
-0.118 0.227 0.373 rg
-BT /F2 12 Tf 56 248.69999999999993 Td (Reflection Prompts & Discussion Task) Tj ET
+BT /F2 9.6 Tf 50 174.69999999999993 Td (-) Tj ET
+0.08 0.13 0.21 rg
+BT /F1 9.6 Tf 62 174.69999999999993 Td (Which strategies scored highest in your tournament run?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 228.69999999999993 Td (-) Tj ET
+BT /F2 9.6 Tf 50 156.89999999999992 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 228.69999999999993 Td (Which strategies scored highest in your tournament run?) Tj ET
+BT /F1 9.6 Tf 62 156.89999999999992 Td (Were the top scorers the nastiest strategies or the nicest ones? What surprised you?) Tj ET
 0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 210.89999999999992 Td (-) Tj ET
+BT /F2 9.6 Tf 50 139.0999999999999 Td (-) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 210.89999999999992 Td (Were the top scorers the nastiest strategies or the nicest ones? What surprised you?) Tj ET
-0.051 0.580 0.533 rg
-BT /F2 9.6 Tf 50 193.0999999999999 Td (-) Tj ET
+BT /F1 9.6 Tf 62 139.0999999999999 Td (Why does Forgiving Tit-for-Tat handle accidental misunderstandings better than Grudger?) Tj ET
 0.08 0.13 0.21 rg
-BT /F1 9.6 Tf 62 193.0999999999999 Td (Why does Forgiving Tit-for-Tat handle accidental misunderstandings better than Grudger?) Tj ET
-0.08 0.13 0.21 rg
-BT /F2 9.8 Tf 46 175.2999999999999 Td (Forum Task \(2-reply rule\): Give your tournament strategy a memorable name and pitch in ONE sentence) Tj ET
-BT /F2 9.8 Tf 46 161.2999999999999 Td (why it should win the class crown. Reply to two classmates.) Tj ET
+BT /F2 9.8 Tf 46 121.29999999999991 Td (Forum Task \(2-reply rule\): Give your tournament strategy a memorable name and pitch in ONE sentence) Tj ET
+BT /F2 9.8 Tf 46 107.29999999999991 Td (why it should win the class crown. Reply to two classmates.) Tj ET
 0.32 0.40 0.49 rg
-BT /F1 9.8 Tf 46 143.2999999999999 Td (Optional Live Drop-in: Optional Week 5 Live Drop-in \(60 min, recorded\): Watching the tournament) Tj ET
-BT /F1 9.8 Tf 46 129.2999999999999 Td (replay and discussing results.) Tj ET
+BT /F1 9.8 Tf 46 89.29999999999991 Td (Optional Live Drop-in: Optional Week 5 Live Drop-in \(60 min, recorded\): Watching the tournament) Tj ET
+BT /F1 9.8 Tf 46 75.29999999999991 Td (replay and discussing results.) Tj ET
 0.80 0.85 0.90 RG 0.5 w
 46 36 m 549 36 l S
 0.35 0.42 0.50 rg
@@ -162,9 +172,9 @@ xref
 0000000121 00000 n 
 0000000191 00000 n 
 0000000266 00000 n 
-0000006629 00000 n 
+0000007134 00000 n 
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-6765
+7270
 %%EOF
