@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W7 Tool: University IT Procurement Case</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 7 · Practice (Real-World Decision Case)</span>
+      <h1>University IT Procurement Case</h1>
+      <p>Should the university IT unit accept the first vendor's quote or run a sealed-bid tender?</p>
+    </div>
+    <span class="g-pill">LKR Budget Decision</span>
+  </div>
+
+  <div class="g-panel">
+    <p style="margin:0 0 0.5rem;"><strong>Scenario:</strong> Your university needs a cloud-ready LMS upgrade. One familiar vendor submits a quick quote of <strong>LKR 12.0M</strong> valid for 48 hours. You estimate true delivery cost is between <strong>LKR 8.0M and 10.5M</strong>, and three qualified local vendors could bid if you open a 2-week sealed-bid tender.</p>
+    <div class="g-row g-mt">
+      <button class="g-btn g-btn-danger" id="optAccept">Accept First Quote (Rs. 12.0M)</button>
+      <button class="g-btn g-btn-accent" id="optTender">Run Sealed-Bid Tender (3 Vendors)</button>
+    </div>
+  </div>
+
+  <div id="outBox" class="g-hidden"></div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  document.getElementById('optAccept').addEventListener('click', ()=>{
+    const out = document.getElementById('outBox');
+    out.className = 'g-callout g-callout-warn';
+    out.innerHTML = '<strong>High risk of overpayment!</strong> By accepting the first 48-hour exploding offer without a competing quote, your BATNA (walk-away option) is weak. The vendor captures most of the LKR 1.5–4.0M surplus. <em>Exception:</em> only accept if emergency downtime costs exceed the expected savings.';
+  });
+  document.getElementById('optTender').addEventListener('click', ()=>{
+    const out = document.getElementById('outBox');
+    out.className = 'g-callout g-callout-good';
+    out.innerHTML = '<strong>Strong game-theoretic choice!</strong> Running a sealed-bid tender (especially second-price or competitive first-price) introduces rival tension, reveals market cost, and strengthens the university’s BATNA. Typical expected award falls closer to <strong>LKR 8.8M–9.8M</strong> — saving ~LKR 2M+ while documenting transparent public procurement!';
+    GTGame.notifyParent({ weekId: 'w7', completeStage: 'practice' });
+  });
+})();
+</script>
+</body>
+</html>

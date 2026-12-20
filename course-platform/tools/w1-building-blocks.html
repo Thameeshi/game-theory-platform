@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W1 Tool: Building Blocks &amp; 2×2 Matrix</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 1 · Practice (H5P-Style Matcher)</span>
+      <h1>Building Blocks &amp; 2×2 Matrix Builder</h1>
+      <p>Match each clue from three IT/management scenarios to the right game element, then check your 2×2 payoff table.</p>
+    </div>
+    <span class="g-pill" id="scorePill">Score: 0 / 6</span>
+  </div>
+
+  <div id="itemsBox"></div>
+  <div class="g-row g-mt">
+    <button class="g-btn g-btn-primary" id="checkBtn">Check All Matches</button>
+    <button class="g-btn" id="resetBtn">Reset</button>
+  </div>
+  <div id="fbBox" class="g-callout g-hidden"></div>
+
+  <div class="g-panel g-mt">
+    <h3 style="margin:0 0 0.4rem;color:#1e3a5f;font-size:1rem;">Quick Build: Two Vendor Shops Setting Prices Simultaneously</h3>
+    <p class="g-muted" style="margin:0 0 0.5rem;">If both keep prices High, each earns 60. If both Cut, each earns 20. If one Cuts while the other stays High, the cutter gets 80 and the other gets 10. Place the payoff pairs:</p>
+    <table class="matrix">
+      <tr><th>Shop A \\ Shop B</th><th>High</th><th>Cut</th></tr>
+      <tr><th>High</th>
+        <td><select id="m00" class="g-input" style="min-height:36px;"><option value="">?</option><option value="60,60">(60, 60)</option><option value="10,80">(10, 80)</option><option value="80,10">(80, 10)</option><option value="20,20">(20, 20)</option></select></td>
+        <td><select id="m01" class="g-input" style="min-height:36px;"><option value="">?</option><option value="60,60">(60, 60)</option><option value="10,80">(10, 80)</option><option value="80,10">(80, 10)</option><option value="20,20">(20, 20)</option></select></td>
+      </tr>
+      <tr><th>Cut</th>
+        <td><select id="m10" class="g-input" style="min-height:36px;"><option value="">?</option><option value="60,60">(60, 60)</option><option value="10,80">(10, 80)</option><option value="80,10">(80, 10)</option><option value="20,20">(20, 20)</option></select></td>
+        <td><select id="m11" class="g-input" style="min-height:36px;"><option value="">?</option><option value="60,60">(60, 60)</option><option value="10,80">(10, 80)</option><option value="80,10">(80, 10)</option><option value="20,20">(20, 20)</option></select></td>
+      </tr>
+    </table>
+    <button class="g-btn g-btn-accent g-btn-sm" id="checkMatBtn">Check Matrix</button>
+    <div id="matFb" class="g-callout g-hidden"></div>
+  </div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  const items = [
+    { txt: 'Vendor Pricing: "Two laptop retailers on Galle Road"', ans: 'Players' },
+    { txt: 'Vendor Pricing: "Hold regular price OR offer 15% discount"', ans: 'Strategies' },
+    { txt: 'Exam Hall: "Seating preference score & reduced distraction"', ans: 'Payoffs' },
+    { txt: 'Project Bid: "Neither team sees the rival’s submitted quotation"', ans: 'Information' },
+    { txt: 'Project Bid: "Freelancer A and Freelancer B"', ans: 'Players' },
+    { txt: 'Exam Hall: "Sit near front, middle, or back row"', ans: 'Strategies' }
+  ];
+  const opts = ['Players','Strategies','Payoffs','Information'];
+  function render() {
+    document.getElementById('itemsBox').innerHTML = items.map((it, i) =>
+      '<div class="g-panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin:0.45rem 0;">' +
+      '<span style="flex:1;min-width:220px;">' + GTGame.esc(it.txt) + '</span>' +
+      '<select data-i="'+i+'" class="g-input" style="min-height:38px;min-width:150px;"><option value="">— Choose —</option>' +
+      opts.map(o=>'<option value="'+o+'">'+o+'</option>').join('') + '</select></div>'
+    ).join('');
+  }
+  document.getElementById('checkBtn').addEventListener('click', ()=>{
+    let ok = 0;
+    document.querySelectorAll('[data-i]').forEach(sel => {
+      const idx = Number(sel.getAttribute('data-i'));
+      const good = sel.value === items[idx].ans;
+      if (good) ok++;
+      sel.style.borderColor = good ? '#059669' : '#dc2626';
+      sel.style.background = good ? '#d1fae5' : '#fee2e2';
+    });
+    document.getElementById('scorePill').textContent = 'Score: ' + ok + ' / ' + items.length;
+    const fb = document.getElementById('fbBox');
+    fb.className = 'g-callout ' + (ok === items.length ? 'g-callout-good' : 'g-callout-warn');
+    fb.innerHTML = '<strong>' + ok + ' / ' + items.length + ' matched correctly.</strong> Remember: Players (who), Strategies (choices), Payoffs (outcomes), Information (what they know).';
+    if (ok >= 5) GTGame.notifyParent({ weekId: 'w1', completeStage: 'practice' });
+  });
+  document.getElementById('checkMatBtn').addEventListener('click', ()=>{
+    const good = document.getElementById('m00').value==='60,60' && document.getElementById('m01').value==='10,80'
+      && document.getElementById('m10').value==='80,10' && document.getElementById('m11').value==='20,20';
+    const box = document.getElementById('matFb');
+    box.className = 'g-callout ' + (good ? 'g-callout-good' : 'g-callout-warn');
+    box.innerHTML = good
+      ? '<strong>Perfect 2×2 matrix!</strong> Remember: Row player (Shop A) payoff is always FIRST inside (A, B).'
+      : 'Check (Row, Column) order! When Shop A stays High and Shop B Cuts, Shop A gets 10 and Shop B gets 80 → (10, 80).';
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{ render(); document.getElementById('fbBox').classList.add('g-hidden'); document.getElementById('scorePill').textContent='Score: 0 / 6'; });
+  render();
+})();
+</script>
+</body>
+</html>

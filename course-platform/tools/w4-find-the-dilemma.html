@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W4 Tool: Find the Dilemma Sorter</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 4 · Practice (H5P-Style Sorter)</span>
+      <h1>Find the Dilemma: 8 Scenarios</h1>
+      <p>Decide which scenarios are genuine <strong>Prisoner's Dilemmas</strong> (T &gt; R &gt; P &gt; S) and which are NOT.</p>
+    </div>
+    <span class="g-pill" id="scorePill">0 / 8 Correct</span>
+  </div>
+  <div id="box"></div>
+  <div class="g-row g-mt">
+    <button class="g-btn g-btn-primary" id="checkBtn">Check All 8 Scenarios</button>
+    <button class="g-btn" id="resetBtn">Reset</button>
+  </div>
+  <div id="sumBox" class="g-callout g-hidden"></div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  const scenarios = [
+    { txt: '1. Two rival shops both cut prices even though keeping prices high yields higher profit for both.', pd: true, why: 'Classic PD: undercutting dominates individually, yet mutual price cuts hurt both.' },
+    { txt: '2. Two students picking whether to meet at Canteen or Library (no chat, both score only if they match).', pd: false, why: 'Coordination game, not PD — no temptation to betray a matching partner.' },
+    { txt: '3. Group assignment where each student prefers resting while hoping teammates finish the slides.', pd: true, why: 'Classic free-rider PD: shirking dominates individually if unmonitored, leaving the group worse off.' },
+    { txt: '4. Penalty kick where kicker wins when keeper guesses wrong and loses when keeper guesses right.', pd: false, why: 'Zero-sum matching game (mixed strategies), not a PD.' },
+    { txt: '5. Shared hostel Wi-Fi where every resident streams 4K at peak hour, slowing speeds for everyone.', pd: true, why: 'Multi-player PD (Tragedy of the Commons): personal gain exceeds personal share of congestion.' },
+    { txt: '6. Driving on the left side of the road in Sri Lanka.', pd: false, why: 'Pure coordination equilibrium — nobody wants to switch alone.' },
+    { txt: '7. Two rival telecoms deciding whether to spend heavily on billboard ads that mostly cancel each other out.', pd: true, why: 'Yes! Each gains market share by advertising alone, so both spend and end up worse off than agreeing not to.' },
+    { txt: '8. A student taking a solo multiple-choice exam with no interaction between scores.', pd: false, why: 'Single-person decision problem, not even a strategic game.' }
+  ];
+  function render() {
+    document.getElementById('box').innerHTML = scenarios.map((s,i)=>
+      '<div class="g-panel" style="margin:0.45rem 0;">'
+      + '<p style="margin:0 0 0.45rem;">' + GTGame.esc(s.txt) + '</p>'
+      + '<div class="g-row">'
+      + '<label><input type="radio" name="s'+i+'" value="true"> Prisoner’s Dilemma</label>'
+      + '<label><input type="radio" name="s'+i+'" value="false"> NOT a PD</label>'
+      + '</div><div id="why'+i+'" class="g-muted g-mt"></div></div>'
+    ).join('');
+  }
+  document.getElementById('checkBtn').addEventListener('click', ()=>{
+    let ok = 0;
+    scenarios.forEach((s,i)=>{
+      const sel = document.querySelector('input[name="s'+i+'"]:checked');
+      const good = sel && (sel.value === String(s.pd));
+      if (good) ok++;
+      const el = document.getElementById('why'+i);
+      el.style.color = good ? '#065f46' : '#991b1b';
+      el.textContent = (good ? '✓ ' : '✗ ') + s.why;
+    });
+    document.getElementById('scorePill').textContent = ok + ' / 8 Correct';
+    const sum = document.getElementById('sumBox');
+    sum.className = 'g-callout ' + (ok>=6 ? 'g-callout-good' : 'g-callout-warn');
+    sum.innerHTML = '<strong>You scored ' + ok + ' / 8.</strong> Always check if a dominant choice leads both sides to a worse outcome than cooperation.';
+    if (ok >= 6) GTGame.notifyParent({ weekId: 'w4', completeStage: 'practice' });
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{ render(); document.getElementById('sumBox').classList.add('g-hidden'); document.getElementById('scorePill').textContent='0 / 8 Correct'; });
+  render();
+})();
+</script>
+</body>
+</html>

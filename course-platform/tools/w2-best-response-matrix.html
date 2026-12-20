@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W2 Tool: Interactive Best-Response Matrix</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 2 · Practice (Signature Matrix Tool)</span>
+      <h1>Interactive Best-Response Matrix Tool</h1>
+      <p>Click a payoff number inside each column (for Row player) or row (for Column player) to mark best responses. Overlap = <strong>Nash Equilibrium!</strong></p>
+    </div>
+    <span class="g-pill" id="lvlPill">Puzzle 1 / 3</span>
+  </div>
+
+  <div class="g-row" style="margin-bottom:0.75rem;">
+    <button class="g-btn g-btn-sm g-btn-primary" data-lvl="0">Puzzle 1: Dominant Strategy</button>
+    <button class="g-btn g-btn-sm" data-lvl="1">Puzzle 2: Two Equilibria</button>
+    <button class="g-btn g-btn-sm" data-lvl="2">Puzzle 3: Asymmetric IT Firms</button>
+  </div>
+
+  <p id="pDesc" style="margin:0.35rem 0 0.5rem;font-weight:600;"></p>
+  <div id="matWrap"></div>
+  <div class="g-row g-mt">
+    <button class="g-btn g-btn-accent" id="checkBtn">Check Nash Equilibrium</button>
+    <button class="g-btn" id="hintBtn">Show Best Responses</button>
+  </div>
+  <div id="outBox" class="g-callout g-hidden"></div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  const puzzles = [
+    {
+      title: 'Puzzle 1 (Easy): Two Cafes Choosing Promo vs. Regular',
+      rows: ['Promo', 'Regular'], cols: ['Promo', 'Regular'],
+      pay: [[[4,4],[7,1]], [[1,7],[5,5]]],
+      note: 'Promo strictly dominates Regular for both cafes! Unique Nash equilibrium is (Promo, Promo) = (4,4).'
+    },
+    {
+      title: 'Puzzle 2 (Medium): Two Student Groups Choosing Messaging App',
+      rows: ['WhatsApp', 'Telegram'], cols: ['WhatsApp', 'Telegram'],
+      pay: [[[8,8],[0,0]], [[0,0],[7,7]]],
+      note: 'There are TWO pure-strategy Nash equilibria: (WhatsApp, WhatsApp) and (Telegram, Telegram).'
+    },
+    {
+      title: 'Puzzle 3 (Challenge): Startup vs. Incumbent Cloud Stack',
+      rows: ['Open API', 'Closed API'], cols: ['Open API', 'Closed API'],
+      pay: [[[6,5],[2,6]], [[4,1],[5,4]]],
+      note: 'Check carefully! Best responses meet at (Open API, Closed API) or (Closed API, Closed API)? Actually: Row BR to Open=Open(6>4), to Closed=Closed(5>2). Col BR to Open=Closed(6>5), to Closed=Closed(4>1). Unique Nash: (Closed API, Closed API)!'
+    }
+  ];
+  let cur = 0;
+  let pickedR = new Set(), pickedC = new Set();
+
+  function bestResponses(p) {
+    const rowBR = new Set(), colBR = new Set();
+    for (let c = 0; c < 2; c++) {
+      const mx = Math.max(p.pay[0][c][0], p.pay[1][c][0]);
+      for (let r = 0; r < 2; r++) if (p.pay[r][c][0] === mx) rowBR.add(r+','+c);
+    }
+    for (let r = 0; r < 2; r++) {
+      const mx = Math.max(p.pay[r][0][1], p.pay[r][1][1]);
+      for (let c = 0; c < 2; c++) if (p.pay[r][c][1] === mx) colBR.add(r+','+c);
+    }
+    return { rowBR, colBR };
+  }
+
+  function render() {
+    const p = puzzles[cur];
+    document.getElementById('lvlPill').textContent = 'Puzzle ' + (cur+1) + ' / 3';
+    document.getElementById('pDesc').textContent = p.title;
+    document.querySelectorAll('[data-lvl]').forEach((b,i)=>b.classList.toggle('g-btn-primary', i===cur));
+
+    let h = '<table class="matrix"><thead><tr><th>Row \\ Column</th><th>' + p.cols[0] + '</th><th>' + p.cols[1] + '</th></tr></thead><tbody>';
+    for (let r = 0; r < 2; r++) {
+      h += '<tr><th>' + p.rows[r] + '</th>';
+      for (let c = 0; c < 2; c++) {
+        const key = r+','+c;
+        const both = pickedR.has(key) && pickedC.has(key);
+        const rOn = pickedR.has(key), cOn = pickedC.has(key);
+        h += '<td class="' + (both ? 'cell-eq' : '') + '">'
+          + '<div class="g-row" style="justify-content:center;gap:0.4rem;">'
+          + '<button class="g-btn g-btn-sm ' + (rOn?'g-btn-accent':'') + '" data-r="'+key+'" title="Click if best response for Row player">R: ' + p.pay[r][c][0] + '</button>'
+          + '<button class="g-btn g-btn-sm ' + (cOn?'g-btn-gold':'') + '" data-c="'+key+'" title="Click if best response for Column player">C: ' + p.pay[r][c][1] + '</button>'
+          + '</div>'
+          + (both ? '<div style="font-size:0.75rem;color:#1d4ed8;font-weight:700;margin-top:0.25rem;">★ Both Best Response!</div>' : '')
+          + '</td>';
+      }
+      h += '</tr>';
+    }
+    h += '</tbody></table><p class="g-muted">Tip: Teal = Row player best response in that column · Gold = Column player best response in that row · Blue cell = Nash Equilibrium!</p>';
+    document.getElementById('matWrap').innerHTML = h;
+    document.querySelectorAll('[data-r]').forEach(btn=>btn.addEventListener('click', ()=>{
+      const k = btn.getAttribute('data-r');
+      pickedR.has(k) ? pickedR.delete(k) : pickedR.add(k);
+      render();
+    }));
+    document.querySelectorAll('[data-c]').forEach(btn=>btn.addEventListener('click', ()=>{
+      const k = btn.getAttribute('data-c');
+      pickedC.has(k) ? pickedC.delete(k) : pickedC.add(k);
+      render();
+    }));
+  }
+
+  document.querySelectorAll('[data-lvl]').forEach(btn=>btn.addEventListener('click', ()=>{
+    cur = Number(btn.getAttribute('data-lvl'));
+    pickedR.clear(); pickedC.clear();
+    document.getElementById('outBox').classList.add('g-hidden');
+    render();
+  }));
+  document.getElementById('checkBtn').addEventListener('click', ()=>{
+    const p = puzzles[cur];
+    const { rowBR, colBR } = bestResponses(p);
+    const rOk = rowBR.size === pickedR.size && [...rowBR].every(x=>pickedR.has(x));
+    const cOk = colBR.size === pickedC.size && [...colBR].every(x=>pickedC.has(x));
+    const out = document.getElementById('outBox');
+    out.className = 'g-callout ' + (rOk && cOk ? 'g-callout-good' : 'g-callout-warn');
+    out.innerHTML = '<strong>' + (rOk && cOk ? 'Exact Nash Equilibrium Found!' : 'Keep checking! Compare payoffs down each column for Row, and across each row for Column.') + '</strong><br>' + p.note;
+    if (rOk && cOk) GTGame.notifyParent({ weekId: 'w2', completeStage: 'practice' });
+  });
+  document.getElementById('hintBtn').addEventListener('click', ()=>{
+    const { rowBR, colBR } = bestResponses(puzzles[cur]);
+    pickedR = new Set(rowBR); pickedC = new Set(colBR);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

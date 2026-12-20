@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W8 Tool: Name That Game (Course Recap)</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 8 · Practice (Full Course Recap)</span>
+      <h1>Name That Game!</h1>
+      <p>Classify 5 real IT/business scenarios by game type, then solve 1 sequential backward-induction mini-game.</p>
+    </div>
+    <span class="g-pill" id="scorePill">0 / 6 Correct</span>
+  </div>
+  <div id="quizBox"></div>
+  <div class="g-row g-mt">
+    <button class="g-btn g-btn-primary" id="checkBtn">Check All Answers</button>
+    <button class="g-btn" id="resetBtn">Reset</button>
+  </div>
+  <div id="sumBox" class="g-callout g-hidden"></div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  const qs = [
+    { txt: '1. Two e-commerce sites slashing delivery fees until both earn razor-thin margins.', opts: ['Prisoner’s Dilemma', 'Mixed Strategy', 'Second-Price Auction', 'Coordination'], ans: 0, exp: 'Mutual undercutting is a classic PD.' },
+    { txt: '2. Developers choosing USB-C vs. proprietary ports so everyone stays compatible.', opts: ['Repeated PD', 'Coordination / Standards Game', 'Zero-Sum Game', 'Ultimatum Game'], ans: 1, exp: 'Strong network effects create coordination equilibria.' },
+    { txt: '3. Security team randomising which of three servers receives an extra nightly audit.', opts: ['Mixed Strategy (Attacker–Defender)', 'Pure Coordination', 'Sealed-Bid Auction', 'Focal Point'], ans: 0, exp: 'Unpredictability stops adaptive attackers from exploiting fixed habits.' },
+    { txt: '4. Cloud contractor expecting annual renewals delivers fast bug fixes to protect future business.', opts: ['One-shot PD', 'Repeated Game (Shadow of the Future)', 'Coin Race', 'Market Entry'], ans: 1, exp: 'Repeated interaction sustains trust and reputation.' },
+    { txt: '5. Buyer asks 4 vendors to submit confidential bids; lowest wins and gets paid the 2nd-lowest price.', opts: ['First-Price Auction', 'Second-Price (Vickrey) Reverse Auction', 'Matching Pennies', 'Ultimatum'], ans: 1, exp: 'Paying the 2nd-best bid encourages vendors to quote true costs.' },
+    { txt: '6. Sequential Solve: Startup decides Build / Wait. If Build, BigTech gets +3 (Coexist) or -2 (Clone War). What is the subgame-perfect outcome?', opts: ['(Build, Clone War)', '(Wait)', '(Build, Coexist)', 'No equilibrium'], ans: 2, exp: 'Backward induction prunes Clone War (-2 < +3), so BigTech Coexists and Startup Builds!' }
+  ];
+  function render() {
+    document.getElementById('quizBox').innerHTML = qs.map((q,i)=>
+      '<div class="g-panel" style="margin:0.5rem 0;"><p style="margin:0 0 0.45rem;font-weight:600;">'+GTGame.esc(q.txt)+'</p>'
+      + '<select data-q="'+i+'" class="g-input" style="width:100%;min-height:40px;"><option value="">— Select answer —</option>'
+      + q.opts.map((o,j)=>'<option value="'+j+'">'+GTGame.esc(o)+'</option>').join('')
+      + '</select><div id="fb'+i+'" class="g-muted g-mt"></div></div>'
+    ).join('');
+  }
+  document.getElementById('checkBtn').addEventListener('click', ()=>{
+    let ok = 0;
+    qs.forEach((q,i)=>{
+      const sel = document.querySelector('[data-q="'+i+'"]');
+      const good = sel.value !== '' && Number(sel.value) === q.ans;
+      if (good) ok++;
+      sel.style.borderColor = good ? '#059669' : '#dc2626';
+      const fb = document.getElementById('fb'+i);
+      fb.style.color = good ? '#065f46' : '#991b1b';
+      fb.textContent = (good ? '✓ ' : '✗ ') + q.exp;
+    });
+    document.getElementById('scorePill').textContent = ok + ' / 6 Correct';
+    const sum = document.getElementById('sumBox');
+    sum.className = 'g-callout ' + (ok>=5?'g-callout-good':'g-callout-warn');
+    sum.innerHTML = '<strong>Recap Complete: ' + ok + ' / 6.</strong> Ready for your Week 8 Capstone Case Study!';
+    if (ok >= 4) GTGame.notifyParent({ weekId: 'w8', completeStage: 'practice' });
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{ render(); document.getElementById('sumBox').classList.add('g-hidden'); document.getElementById('scorePill').textContent='0 / 6 Correct'; });
+  render();
+})();
+</script>
+</body>
+</html>
