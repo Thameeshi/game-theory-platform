@@ -5,48 +5,83 @@
   <title>W7: Mobile Data Price War</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
   <style>
-    .price-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin:0.85rem 0; }
-    @media (max-width:540px) { .price-cards { grid-template-columns:1fr; } }
+    .price-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1rem 0; }
+    @media (max-width:640px) { .price-cards { grid-template-columns:1fr; } }
     .p-card {
-      border:2px solid #cbd5e1; border-radius:14px; background:#fff; padding:1rem; text-align:center; cursor:pointer;
+      border:2px solid var(--g-border); border-radius:18px; background:#ffffff;
+      padding:1.45rem 1.2rem; text-align:center; cursor:pointer;
       transition:transform 0.14s, border-color 0.15s, box-shadow 0.15s;
+      display:flex; flex-direction:column; align-items:center; gap:.4rem;
     }
-    .p-card:hover { transform:translateY(-3px); border-color:#14284b; box-shadow:0 8px 20px rgba(15,23,42,0.08); }
-    .p-card strong { display:block; font-size:1.45rem; color:#14284b; margin:0.2rem 0; }
+    .p-card:hover { transform:translateY(-4px); border-color:var(--g-blue); box-shadow:0 12px 24px -14px rgba(37,99,235,.32); }
+    .p-card.low:hover { border-color:var(--g-orange); background:#fffaf5; }
+    .p-card strong { display:block; font-size:1.85rem; font-weight:900; color:var(--g-navy); margin:0.2rem 0; }
+    .p-card .p-sub { font-size:.94rem; font-weight:700; color:var(--g-text); }
+    .p-card .p-tip { font-size:.84rem; color:var(--g-muted); line-height:1.35; }
+    .tag-lo { background:#fff2e8; color:#c2410c; border:1px solid #fed7aa; }
+    .tag-md { background:#eef5ff; color:#1d4ed8; border:1px solid #bfdbfe; }
+    .tag-hi { background:#ecfdf5; color:#15803d; border:1px solid #bbf7d0; }
   </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 7 · Price Competition</span>
-      <h1>Price War: Data Providers</h1>
-      <p>Pick your monthly data pack price for 6 rounds. Mutual High earns <strong>252M</strong>; a Low price war only earns <strong>120M</strong>!</p>
+      <span class="game-tag">Week 7 · Business Price Competition</span>
+      <h1>Price War: Mobile Data Providers</h1>
+      <p>Set your monthly data pack price for <strong>6 rounds</strong>. Holding High earns <strong>252M</strong> together; a Low price war drops both to <strong>120M</strong>!</p>
     </div>
     <span class="g-pill" id="rndPill">Round 0 / 6</span>
   </div>
 
-  <div class="g-stats">
-    <div class="g-stat"><strong id="stYou">0</strong><span>Your Profit (LKR M)</span></div>
-    <div class="g-stat"><strong id="stRiv">0</strong><span>Rival Profit (LKR M)</span></div>
-    <div class="g-stat"><strong>252</strong><span>Best Mutual Total</span></div>
+  <div class="howto-strip">
+    <div class="howto-head">
+      <span class="howto-title">How to Play</span>
+      <span class="howto-goal">Goal: Maximize your 6-round profit without triggering a price war</span>
+    </div>
+    <div class="howto-steps">
+      <div class="howto-step"><span class="howto-num">1</span><div><strong>Pick Your Rival Style</strong>Choose a Price-Matcher (copies your last price) or Aggressive Discounter.</div></div>
+      <div class="howto-step"><span class="howto-num">2</span><div><strong>Click 1 of 3 Price Cards</strong>Choose Low (Rs. 299), Medium (Rs. 499), or High (Rs. 699).</div></div>
+      <div class="howto-step"><span class="howto-num">3</span><div><strong>Track Round Profits</strong>Watch the bar chart grow across all 6 billing months!</div></div>
+    </div>
   </div>
 
-  <div class="g-panel">
-    <div class="g-row" style="justify-content:space-between;margin-bottom:0.5rem;">
-      <strong style="color:#14284b;">Choose Your Monthly Data Plan Price:</strong>
-      <select id="rivSel" class="g-input" style="min-height:36px;">
+  <div class="g-stats">
+    <div class="g-stat"><strong id="stYou">0</strong><span>Your Profit (LKR M)</span></div>
+    <div class="g-stat"><strong id="stRiv" style="color:#ea580c">0</strong><span>Rival Profit (LKR M)</span></div>
+    <div class="g-stat"><strong style="color:#15803d">252</strong><span>Best Mutual Target</span></div>
+  </div>
+
+  <div class="g-stage">
+    <div class="g-row" style="justify-content:space-between;margin-bottom:0.8rem;">
+      <strong style="color:var(--g-navy);font-size:1.05rem;">Step 1 · Select Your Monthly Data Pack Price:</strong>
+      <select id="rivSel" class="g-input">
         <option value="match">Rival: Price-Matcher (Tit-for-Tat)</option>
-        <option value="cut">Rival: Aggressive Discounter (Low)</option>
+        <option value="cut">Rival: Aggressive Discounter (Always Low)</option>
       </select>
     </div>
     <div class="price-cards">
-      <button class="p-card" data-p="0"><span class="g-pill" style="background:#fee2e2;color:#991b1b;">LOW</span><strong>Rs. 299</strong><span class="g-muted">Undercut rival</span></button>
-      <button class="p-card" data-p="1"><span class="g-pill" style="background:#fef3c7;color:#92400e;">MEDIUM</span><strong>Rs. 499</strong><span class="g-muted">Balanced margin</span></button>
-      <button class="p-card" data-p="2"><span class="g-pill" style="background:#d1fae5;color:#065f46;">HIGH</span><strong>Rs. 699</strong><span class="g-muted">Max industry profit</span></button>
+      <button class="p-card low" data-p="0">
+        <span class="g-pill tag-lo">LOW PRICE</span>
+        <strong>Rs. 299</strong>
+        <span class="p-sub">Undercut Rival</span>
+        <span class="p-tip">+55M if rival is High · only +20M if both go Low</span>
+      </button>
+      <button class="p-card" data-p="1">
+        <span class="g-pill tag-md">MEDIUM PRICE</span>
+        <strong>Rs. 499</strong>
+        <span class="p-sub">Balanced Margin</span>
+        <span class="p-tip">+35M if both Medium · +50M vs High</span>
+      </button>
+      <button class="p-card" data-p="2">
+        <span class="g-pill tag-hi">HIGH PRICE</span>
+        <strong>Rs. 699</strong>
+        <span class="p-sub">Max Joint Profit</span>
+        <span class="p-tip">+42M each if both High (252M in 6 rounds!)</span>
+      </button>
     </div>
     <div class="g-row" style="justify-content:flex-end;">
-      <button class="g-btn g-btn-sm" id="resetBtn">Restart</button>
+      <button class="g-btn g-btn-sm" id="resetBtn">Restart 6 Rounds</button>
     </div>
   </div>
 
@@ -64,15 +99,15 @@
     const y = Number(btn.getAttribute('data-p'));
     const rv = document.getElementById('rivSel').value==='cut' ? 0 : (r===0 ? 2 : lastY);
     const [py,pr] = pay[y][rv];
-    lastY=y; r++; yt+=py; rt+=pr; hist.push({ label:'R'+r, value:py, color:py>=35?'#059669':'#dc2626' });
+    lastY=y; r++; yt+=py; rt+=pr; hist.push({ label:'Month '+r, value:py, color:py>=35?'#2563eb':'#f97316' });
     document.getElementById('rndPill').textContent = `Round ${r} / 6`;
     document.getElementById('stYou').textContent = yt;
     document.getElementById('stRiv').textContent = rt;
-    document.getElementById('chartBox').innerHTML = GTGame.svgBarChart(hist, { width:560, height:150 });
+    document.getElementById('chartBox').innerHTML = GTGame.svgBarChart(hist, { width:620, height:170 });
     const out = document.getElementById('outBox');
     out.className = 'g-callout ' + (py>=35?'g-callout-good':'g-callout-warn');
-    out.innerHTML = `<strong>Round ${r}: You picked ${names[y]} · Rival picked ${names[rv]} → Profit (+${py}M, +${pr}M).</strong>`
-      + (r===6 ? `<br>Final score: <strong>${yt}M</strong> vs Mutual High (252M).` : '');
+    out.innerHTML = `<strong>Month ${r}: You set ${names[y]} · Rival set ${names[rv]} → Profit (+${py}M, +${pr}M).</strong>`
+      + (r===6 ? `<br>Final 6-Month Profit: <strong>${yt}M</strong> vs Mutual High benchmark (252M). Against a Price-Matcher, cutting prices triggers a costly war!` : '');
     if (r===6) GTGame.notifyParent({ weekId:'w7', completeStage:'play' });
   }));
   document.getElementById('resetBtn').addEventListener('click', () => {

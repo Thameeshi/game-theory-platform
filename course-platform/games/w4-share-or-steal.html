@@ -5,54 +5,97 @@
   <title>W4: Share or Steal</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
   <style>
-    .stage { display:grid; grid-template-columns:1fr auto 1fr; gap:1rem; align-items:center; background:linear-gradient(135deg,#0b1c40,#1d4ed8); color:#fff; border-radius:20px; padding:1.5rem; margin:.8rem 0; }
-    @media (max-width:560px){ .stage{ grid-template-columns:1fr; } }
-    .flip-slot { perspective:900px; height:145px; }
+    .stage {
+      display:grid; grid-template-columns:1fr auto 1fr; gap:1.25rem; align-items:center;
+      background:linear-gradient(135deg,#eef5ff 0%,#fff8f1 100%);
+      border:2px solid var(--g-blue-line);
+      border-radius:22px; padding:1.65rem; margin:.9rem 0;
+    }
+    @media (max-width:600px){ .stage{ grid-template-columns:1fr; } }
+    .vs-badge {
+      width:54px; height:54px; border-radius:50%; margin:0 auto;
+      background:#fff; border:2px solid var(--g-orange-line); color:var(--g-orange-dark);
+      display:grid; place-items:center; font-weight:900; font-size:1.15rem;
+    }
+    .flip-slot { perspective:1000px; height:190px; }
     .flip-slot-in { position:relative; width:100%; height:100%; transition:transform .5s cubic-bezier(.22,1,.36,1); transform-style:preserve-3d; }
     .flip-slot.reveal .flip-slot-in { transform:rotateY(180deg); }
-    .sf { position:absolute; inset:0; backface-visibility:hidden; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:.8rem; border:2px solid rgba(255,255,255,.22); }
-    .sf-front { background:rgba(255,255,255,.1); }
+    .sf {
+      position:absolute; inset:0; backface-visibility:hidden; border-radius:18px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem;
+      border:2px solid var(--g-blue-line); text-align:center;
+    }
+    .sf-front { background:#ffffff; box-shadow:0 8px 20px -14px rgba(30,58,110,.25); }
+    .sf-front small { font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--g-muted); }
+    .sf-front b { font-size:2.35rem; font-weight:900; margin-top:.3rem; }
+    .sf-front span { font-size:.86rem; color:var(--g-muted); margin-top:.3rem; font-weight:600; }
     .sf-back { transform:rotateY(180deg); background:#fff; color:var(--g-navy); }
-    .sf-back.share { background:#e8f1ff; border-color:#2563eb; color:#0b1c40; }
-    .sf-back.steal { background:#fff2e8; border-color:#f97316; color:#9a3412; }
-    .pick-row { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; margin:1rem 0; }
-    .pick-card { min-height:64px; font-size:1.1rem; }
+    .sf-back small { font-size:.8rem; font-weight:800; letter-spacing:.07em; }
+    .sf-back b { font-size:1.85rem; font-weight:900; margin:.2rem 0; }
+    .sf-back.share { background:#eef5ff; border-color:#2563eb; color:#1e3a6e; }
+    .sf-back.steal { background:#fff5eb; border-color:#f97316; color:#9a3412; }
+
+    .pick-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.1rem 0; }
+    @media (max-width:560px){ .pick-row{ grid-template-columns:1fr; } }
+    .pick-card {
+      flex-direction:column; min-height:86px; padding:1rem 1.25rem;
+      font-size:1.15rem; gap:.2rem; border-radius:18px;
+    }
+    .pick-card small { font-size:.86rem; font-weight:600; opacity:.92; }
   </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 4 · 3D Card Showdown</span>
+      <span class="game-tag">Week 4 · Prisoner’s Dilemma Card Showdown</span>
       <h1>Share or Steal</h1>
-      <p>Lock in your hidden card! Both Share = <strong>(5, 5)</strong> · Both Steal = <strong>(1, 1)</strong> · Steal vs Share = <strong>(8, 0)</strong>.</p>
+      <p>Can you trust your partner? Play <strong>5 secret card rounds</strong> and see how mutual trust compares to temptation.</p>
     </div>
     <span class="g-pill" id="rndPill">Round 0 / 5</span>
+  </div>
+
+  <div class="howto-strip">
+    <div class="howto-head">
+      <span class="howto-title">How to Play</span>
+      <span class="howto-goal">Payoffs: Both Share (5,5) · Steal beats Share (8,0) · Both Steal (1,1)</span>
+    </div>
+    <div class="howto-steps">
+      <div class="howto-step"><span class="howto-num">1</span><div><strong>Pick a Card Below</strong>Click the Blue <strong>SHARE</strong> button or Orange <strong>STEAL</strong> button.</div></div>
+      <div class="howto-step"><span class="howto-num">2</span><div><strong>Both Cards Flip</strong>See your partner’s secret card and watch the payoff table highlight.</div></div>
+      <div class="howto-step"><span class="howto-num">3</span><div><strong>Finish 5 Rounds</strong>Try different partner types to discover the Prisoner’s Dilemma!</div></div>
+    </div>
   </div>
 
   <div class="stage">
     <div class="flip-slot" id="youSlot">
       <div class="flip-slot-in">
-        <div class="sf sf-front"><small style="color:#93c5fd;font-weight:800">YOUR CARD</small><b style="font-size:1.9rem;color:#fdba74;margin-top:.2rem" id="yTot">0 pts</b></div>
-        <div class="sf sf-back" id="yBack"><small>YOU PLAYED</small><b style="font-size:1.5rem" id="yChoice">—</b><span id="yDelta" style="font-weight:800;margin-top:.2rem"></span></div>
+        <div class="sf sf-front"><small>YOUR SCORE</small><b style="color:#2563eb" id="yTot">0 pts</b><span>Ready for your card</span></div>
+        <div class="sf sf-back" id="yBack"><small>YOU PLAYED</small><b id="yChoice">—</b><span id="yDelta" style="font-weight:800;font-size:.98rem"></span></div>
       </div>
     </div>
-    <div style="text-align:center;font-weight:900;font-size:1.35rem;color:#fdba74">VS</div>
+    <div class="vs-badge">VS</div>
     <div class="flip-slot" id="oppSlot">
       <div class="flip-slot-in">
-        <div class="sf sf-front"><small style="color:#93c5fd;font-weight:800">PARTNER CARD</small><b style="font-size:1.9rem;color:#fff;margin-top:.2rem" id="oTot">0 pts</b></div>
-        <div class="sf sf-back" id="oBack"><small>PARTNER PLAYED</small><b style="font-size:1.5rem" id="oChoice">—</b><span id="oDelta" style="font-weight:800;margin-top:.2rem"></span></div>
+        <div class="sf sf-front"><small>PARTNER SCORE</small><b style="color:#f97316" id="oTot">0 pts</b><span>Card hidden</span></div>
+        <div class="sf sf-back" id="oBack"><small>PARTNER PLAYED</small><b id="oChoice">—</b><span id="oDelta" style="font-weight:800;font-size:.98rem"></span></div>
       </div>
     </div>
   </div>
 
   <div class="pick-row">
-    <button class="g-btn g-btn-primary pick-card" id="btnShare">Play SHARE Card</button>
-    <button class="g-btn g-btn-accent pick-card" id="btnSteal">Play STEAL Card</button>
+    <button class="g-btn g-btn-primary pick-card" id="btnShare">
+      <span>Play SHARE Card</span>
+      <small>Safe teamwork: +5 each if both Share (0 if robbed)</small>
+    </button>
+    <button class="g-btn g-btn-accent pick-card" id="btnSteal">
+      <span>Play STEAL Card</span>
+      <small>High temptation: +8 if they Share (+1 if both Steal)</small>
+    </button>
   </div>
 
-  <div class="g-row" style="justify-content:space-between">
-    <select id="modeSel" class="g-input" style="min-height:40px">
+  <div class="g-panel g-row" style="justify-content:space-between">
+    <select id="modeSel" class="g-input" style="flex:1;min-width:250px">
       <option value="mixed">Classmate (50% Share / 50% Steal)</option>
       <option value="trust">Trusting Partner (80% Share)</option>
       <option value="rational">Strictly Selfish (Always Steal)</option>
@@ -61,10 +104,10 @@
   </div>
 
   <table class="matrix g-mt">
-    <thead><tr><th>You \ Partner</th><th>SHARE</th><th>STEAL</th></tr></thead>
+    <thead><tr><th>You \ Partner</th><th>Partner: SHARE</th><th>Partner: STEAL</th></tr></thead>
     <tbody>
-      <tr><th>SHARE</th><td id="cSS">(5, 5)</td><td id="cST">(0, 8)</td></tr>
-      <tr><th>STEAL</th><td id="cTS">(8, 0)</td><td id="cTT" class="cell-eq">(1, 1) Nash</td></tr>
+      <tr><th>You: SHARE</th><td id="cSS">(5, 5) Mutual Trust</td><td id="cST">(0, 8) You Lose Out</td></tr>
+      <tr><th>You: STEAL</th><td id="cTS">(8, 0) You Take All</td><td id="cTT" class="cell-eq">(1, 1) Nash Equilibrium</td></tr>
     </tbody>
   </table>
 
@@ -107,7 +150,7 @@
     const box = document.getElementById('outBox');
     box.className = 'g-callout ' + (y>=5?'g-callout-good':'g-callout-warn');
     box.innerHTML = `<strong>Round ${r}: You played ${you} (+${y}) · Partner played ${opp} (+${o}).</strong><br>`
-      + (r===MAX ? `Final Totals: You ${ys} vs Partner ${os}. Notice STEAL always beats SHARE in a single round, yet mutual sharing (25 each) beats mutual stealing (5 each)!` : 'Tap your next card once cards reset.');
+      + (r===MAX ? `Match Complete! Final Totals: You ${ys} vs Partner ${os}. Notice STEAL always earns more in a single round, yet mutual sharing (25 each) crushes mutual stealing (5 each)!` : 'Wait a moment for cards to flip back, then choose your next card.');
     if (r===MAX) GTGame.notifyParent({ weekId:'w4', completeStage:'play' });
 
     setTimeout(() => {

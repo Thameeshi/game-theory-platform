@@ -148,12 +148,12 @@
           <p>Flip 3D cards to pair real-world IT &amp; business scenarios with the exact Game Theory concept. Build combos, beat the timer and earn 3 stars!</p>
           <a class="btn btn-orange btn-lg" href="${U.gameHref('games/game-strategy-match.html')}">${U.icon('play', 18)} Play Strategy Match</a>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
-          <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:1.1rem;text-align:center">
-            <b style="display:block;font-size:1.6rem;color:#fb923c">8 Pairs</b><span style="font-size:.88rem;color:#dbeafe">3D Flip Cards</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.85rem">
+          <div style="background:#fff;border:1.5px solid #bfdbfe;border-radius:16px;padding:1.15rem;text-align:center">
+            <b style="display:block;font-size:1.65rem;color:#ea580c">8 Pairs</b><span style="font-size:.9rem;color:#3b4f73;font-weight:600">Big Flip Cards</span>
           </div>
-          <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:1.1rem;text-align:center">
-            <b style="display:block;font-size:1.6rem;color:#fb923c">Combo ×</b><span style="font-size:.88rem;color:#dbeafe">Streak Multiplier</span>
+          <div style="background:#fff;border:1.5px solid #fed7aa;border-radius:16px;padding:1.15rem;text-align:center">
+            <b style="display:block;font-size:1.65rem;color:#2563eb">Combo ×</b><span style="font-size:.9rem;color:#3b4f73;font-weight:600">Streak Bonus</span>
           </div>
         </div>
       </section>

@@ -5,11 +5,11 @@
   <title>W8 Tool: Name That Game</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
   <style>
-    .scen-box { background:linear-gradient(145deg,#0b1c40,#1d4ed8); color:#fff; border-radius:20px; padding:1.8rem 1.5rem; margin-bottom:1rem; }
-    .scen-box h2 { color:#fff; font-size:1.28rem; margin:.5rem 0 0; line-height:1.45; }
-    .opt-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+    .scen-box { background:linear-gradient(135deg,#eef5ff 0%,#fff8f1 100%); color:var(--g-navy); border:2px solid var(--g-blue-line); border-radius:22px; padding:2rem 1.75rem; margin-bottom:1.15rem; }
+    .scen-box h2 { color:var(--g-navy); font-size:1.38rem; margin:.6rem 0 0; line-height:1.45; }
+    .opt-grid { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
     @media (max-width:560px){ .opt-grid{ grid-template-columns:1fr; } }
-    .opt-card { text-align:left; padding:1rem 1.1rem; border-radius:14px; border:2px solid var(--g-border); background:#fff; font-weight:700; cursor:pointer; font-size:.98rem; transition:all .14s; }
+    .opt-card { text-align:left; min-height:68px; padding:1.1rem 1.25rem; border-radius:16px; border:2px solid var(--g-border); background:#fff; color:var(--g-navy); font-weight:800; cursor:pointer; font-size:1.05rem; transition:all .14s; }
     .opt-card:hover:not(:disabled) { border-color:var(--g-orange); background:var(--g-orange-soft); transform:translateY(-2px); }
     .opt-card.ok { border-color:var(--g-green); background:var(--g-green-soft); color:#14532d; }
     .opt-card.bad { border-color:var(--g-red); background:var(--g-red-soft); color:#7f1d1d; }
@@ -29,7 +29,7 @@
 
   <div id="playArea">
     <div class="scen-box">
-      <span class="g-pill" style="background:rgba(255,255,255,.16);color:#fdba74" id="sTag">Case 1</span>
+      <span class="g-pill" style="background:#fff5eb;color:#c2410c;border-color:#fed7aa" id="sTag">Case 1</span>
       <h2 id="sTxt"></h2>
     </div>
     <div class="opt-grid" id="optGrid"></div>

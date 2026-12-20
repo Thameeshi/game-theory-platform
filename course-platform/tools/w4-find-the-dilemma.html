@@ -6,14 +6,14 @@
   <link rel="stylesheet" href="../assets/css/game-shared.css">
   <style>
     .deck-card {
-      background: linear-gradient(155deg, #0b1c40, #1d4ed8);
-      color: #fff; border-radius: 20px; padding: 2rem 1.6rem;
-      text-align: center; min-height: 185px; display: flex; flex-direction: column;
-      justify-content: center; gap: .6rem; box-shadow: 0 14px 30px -12px rgba(15,37,84,.45);
+      background: linear-gradient(135deg, #eef5ff 0%, #fff8f1 100%);
+      color: var(--g-navy); border: 2px solid var(--g-blue-line); border-radius: 22px; padding: 2.2rem 1.8rem;
+      text-align: center; min-height: 205px; display: flex; flex-direction: column;
+      justify-content: center; gap: .75rem;
     }
-    .deck-card h2 { color: #fff; font-size: 1.32rem; margin: 0; line-height: 1.45; }
-    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.1rem; }
-    .choice-big { min-height: 60px; font-size: 1.08rem; }
+    .deck-card h2 { color: var(--g-navy); font-size: 1.42rem; margin: 0; line-height: 1.45; }
+    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem; }
+    .choice-big { min-height: 66px; font-size: 1.12rem; }
   </style>
 </head>
 <body>
@@ -22,7 +22,7 @@
     <div>
       <span class="game-tag">Week 4 · Guided Card Classifier</span>
       <h1>Find the Dilemma</h1>
-      <p>Read each real-life card and decide: is it a genuine <strong>Prisoner’s Dilemma</strong> or <strong>Not a PD</strong>?</p>
+      <p>Read each real-life card and decide: is it a genuine <strong>Prisoner’s Dilemma</strong> or <strong>Not a Dilemma</strong>?</p>
     </div>
     <span class="g-pill" id="cntPill">Card 1 / 8</span>
   </div>
@@ -31,7 +31,7 @@
 
   <div id="playArea">
     <div class="deck-card">
-      <span class="g-pill" style="align-self:center;background:rgba(255,255,255,.16);color:#fdba74" id="catPill">Scenario 1</span>
+      <span class="g-pill" style="align-self:center;background:#fff5eb;color:#c2410c;border-color:#fed7aa" id="catPill">Scenario 1</span>
       <h2 id="cardTxt"></h2>
     </div>
     <div class="choice-row">
