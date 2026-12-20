@@ -1,4 +1,4 @@
-/* View: Resources & Live REST API Explorer (/resources & /api-explorer) */
+/* View: Offline PDF Resources & Teaching Team (API section removed per request) */
 (function (global) {
   const PDFS = [
     ['Course Syllabus & Assessment Plan', 'resources/Course_Syllabus_and_Assessment_Plan.pdf'],
@@ -17,81 +17,32 @@
     const prefix = GTRouter.isHTTP ? '/' : '';
     const C = global.GT_COURSE;
     root.innerHTML = `
-      <div class="breadcrumb"><button data-go="/">Home</button><span class="sep">/</span><span>Resources</span></div>
+      <div class="breadcrumb"><button data-go="/">Home</button><span class="sep">/</span><span>PDF Library</span></div>
       <div class="section-head" style="margin-top:0;">
-        <div><h2 style="font-size:1.65rem;">Offline PDF Packs &amp; Course Info</h2><p>Lightweight PDFs (~7 KB each) ready for mobile download and Moodle upload.</p></div>
-        <button class="btn btn-outline btn-sm" data-go="/api-explorer">REST API Paths →</button>
+        <div><h2 style="font-size:1.6rem;">Offline PDF Packs &amp; Study Guides</h2><p>Lightweight downloadable PDFs (~7 KB each) for mobile reading &amp; Moodle upload.</p></div>
+        <span class="chip chip-teal">10 PDF Packs</span>
       </div>
       <div class="grid g-2 mb-2">
         ${PDFS.map(p => `<a class="card card-link flex justify-between items-center gap-1" href="${prefix}${p[1]}" target="_blank" style="color:inherit;">
           <strong>📄 ${GTGame.esc(p[0])}</strong><span class="chip chip-teal">Download PDF</span>
         </a>`).join('')}
       </div>
-      <div class="card">
-        <h3 style="margin-top:0;color:var(--navy);">Group 01 Teaching Team</h3>
-        <div class="grid g-2">${C.meta.members.map(m => `<div style="padding:0.75rem;border:1px solid var(--border);border-radius:10px;"><strong>${m.name}</strong> <span class="chip">${m.index}</span><div class="small muted">${m.weeks} · ${m.focus}</div></div>`).join('')}</div>
-      </div>
-    `;
-  }
-
-  function renderAPI(root) {
-    const routes = [
-      ['GET', '/api/health', 'Server status & version'],
-      ['GET', '/api/course', 'Course metadata, CLOs, assessments, badges'],
-      ['GET', '/api/lessons', 'All 8 weekly lessons'],
-      ['GET', '/api/lessons/1', 'Single lesson detail (supports w1..w8 or 1..8)'],
-      ['GET', '/api/games', 'Catalog of all 10 games with clean URLs'],
-      ['GET', '/api/labs', 'Catalog of all 8 interactive labs'],
-      ['GET', '/api/resources', 'List of all 10 downloadable PDFs'],
-      ['GET', '/api/quizzes/q1', 'Fetch quiz questions (answers hidden)'],
-      ['POST', '/api/quizzes/q1/submit', 'Grade quiz & persist best score'],
-      ['GET', '/api/progress', 'Learner progress, grades & summary'],
-      ['POST', '/api/progress/stage', 'Mark a lesson stage complete'],
-      ['POST', '/api/progress/demo', 'Seed demo learner profile'],
-      ['GET', '/api/leaderboard?game=penalty', 'Game high scores leaderboard'],
-      ['POST', '/api/leaderboard', 'Save new score entry'],
-      ['GET', '/api/forums/w1', 'Fetch forum posts for a week'],
-      ['POST', '/api/forums/w1', 'Publish a forum reply']
-    ];
-    root.innerHTML = `
-      <div class="breadcrumb"><button data-go="/">Home</button><span class="sep">/</span><span>REST API &amp; Clean URLs</span></div>
-      <div class="section-head" style="margin-top:0;">
-        <div><h2 style="font-size:1.65rem;">Clean URLs &amp; REST API Paths</h2><p>Start the server with <code>node server/server.js</code> → <code>http://localhost:3000</code></p></div>
-        <span class="chip ${GTAPI.isOnline()?'chip-green':'chip-amber'}">${GTAPI.isOnline() ? 'API Online' : 'Offline Fallback Active'}</span>
-      </div>
-
       <div class="card mb-2">
-        <h3 style="margin-top:0;color:var(--navy);">Clean Page URLs</h3>
-        <div class="flex flex-wrap gap-1">
-          <span class="chip mono">/</span>
-          <span class="chip mono">/curriculum</span>
-          <span class="chip mono">/lessons/1 … /lessons/8</span>
-          <span class="chip mono">/arcade</span>
-          <span class="chip mono">/games/:slug</span>
-          <span class="chip mono">/labs/:slug</span>
-          <span class="chip mono">/progress</span>
-          <span class="chip mono">/resources</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-top:0;color:var(--navy);">REST API Endpoints (Zero Dependencies · JSON DB)</h3>
+        <h3 style="margin-top:0;color:var(--navy);">Constructive Alignment Matrix</h3>
         <div class="table-wrap"><table class="data-table">
-          <thead><tr><th>Method</th><th>Endpoint Path</th><th>Purpose</th><th>Try</th></tr></thead>
+          <thead><tr><th>Stage</th><th>Theory / Model</th><th>Bloom's / SOLO</th><th>VAK &amp; Tool</th></tr></thead>
           <tbody>
-            ${routes.map(([m, p, d]) => `<tr>
-              <td><span class="chip ${m==='GET'?'chip-blue':'chip-amber'} mono">${m}</span></td>
-              <td class="mono"><strong>${p}</strong></td>
-              <td class="small muted">${d}</td>
-              <td>${m==='GET' && GTRouter.isHTTP ? `<a class="btn btn-outline btn-sm" href="${p}" target="_blank">Test ↗</a>` : '—'}</td>
-            </tr>`).join('')}
+            ${C.theories.map(t => `<tr><td><strong>${t.stage}</strong></td><td>${t.theory}</td><td>${t.bloomSolo}</td><td>${t.styleTool}</td></tr>`).join('')}
           </tbody>
         </table></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--navy);">Teaching Team — Group 01</h3>
+        <div class="grid g-2">${C.meta.members.map(m => `<div style="padding:0.75rem;border:1px solid var(--border);border-radius:10px;"><strong>${m.name}</strong> <span class="chip">${m.index}</span><div class="small muted">${m.weeks} · ${m.focus}</div></div>`).join('')}</div>
       </div>
     `;
   }
 
   global.GTViews = global.GTViews || {};
   global.GTViews.resources = renderResources;
-  global.GTViews.api = renderAPI;
 })(window);

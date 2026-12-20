@@ -1,8 +1,7 @@
-/* View: Clean Game Arcade & Practice Labs (Direct Friendly Links + Clear Back Nav) */
+/* View: Game Arcade (10) & Practice Labs (8) */
 (function (global) {
-  let filter = 'all';
-
-  function render(root) {
+  function render(root, defaultFilter) {
+    const filter = defaultFilter || 'all';
     const C = global.GT_COURSE;
     const prefix = GTRouter.isHTTP ? '/' : '';
     const items = [];
@@ -10,40 +9,37 @@
       const gSlug = w.game.url.split('/').pop().replace('.html', '');
       items.push({
         kind: 'game', week: w.num, title: w.game.title, desc: w.game.desc, time: w.game.time + ' min',
-        img: GTStore.topicArt(w.num),
-        href: GTRouter.isHTTP ? '/games/' + gSlug : w.game.url
+        img: GTStore.topicArt(w.num), href: GTRouter.isHTTP ? '/games/' + gSlug : w.game.url
       });
       if (w.secondaryGame) {
         const g2Slug = w.secondaryGame.url.split('/').pop().replace('.html', '');
         items.push({
           kind: 'game', week: w.num, title: w.secondaryGame.title, desc: w.secondaryGame.desc, time: w.secondaryGame.time + ' min',
-          img: GTStore.topicArt(w.num),
-          href: GTRouter.isHTTP ? '/games/' + g2Slug : w.secondaryGame.url
+          img: GTStore.topicArt(w.num), href: GTRouter.isHTTP ? '/games/' + g2Slug : w.secondaryGame.url
         });
       }
       const lSlug = w.tool.url.split('/').pop().replace('.html', '');
       items.push({
         kind: 'lab', week: w.num, title: w.tool.title, desc: w.tool.desc, time: w.tool.time + ' min',
-        img: GTStore.topicArt(w.num),
-        href: GTRouter.isHTTP ? '/labs/' + lSlug : w.tool.url
+        img: GTStore.topicArt(w.num), href: GTRouter.isHTTP ? '/labs/' + lSlug : w.tool.url
       });
     });
 
     const shown = items.filter(it => filter === 'all' || it.kind === filter);
+    const title = filter === 'lab' ? 'Interactive Practice Labs (8)' : filter === 'game' ? 'Game Arcade (10 Games)' : 'All Games & Practice Labs (18)';
 
     root.innerHTML = `
-      <div class="breadcrumb"><button data-go="/">Home</button><span class="sep">/</span><span>Arcade</span></div>
+      <div class="breadcrumb"><button data-go="/">Home</button><span class="sep">/</span><span>${filter === 'lab' ? 'Practice Labs' : 'Game Arcade'}</span></div>
       <div class="section-head" style="margin-top:0;">
         <div>
-          <h2 style="font-size:1.65rem;">Interactive Games &amp; Strategy Labs</h2>
-          <p>Click any card to open fullscreen with its own built-in <strong>← Back to Arcade</strong> bar.</p>
+          <h2 style="font-size:1.6rem;">${title}</h2>
+          <p>Every activity opens fullscreen with a built-in <strong>← Back to Arcade</strong> bar for smooth navigation.</p>
         </div>
       </div>
 
       <div class="filter-row">
-        <button class="fpill ${filter==='all'?'active':''}" data-f="all">All Activities (18)</button>
-        <button class="fpill ${filter==='game'?'active':''}" data-f="game">Playable Games (10)</button>
-        <button class="fpill ${filter==='lab'?'active':''}" data-f="lab">Interactive Labs (8)</button>
+        <button class="fpill ${filter==='game'?'active':''}" data-go="/arcade">Playable Games (10)</button>
+        <button class="fpill ${filter==='lab'?'active':''}" data-go="/labs">Practice Labs (8)</button>
       </div>
 
       <div class="grid g-3">
@@ -57,7 +53,7 @@
               <h3>${GTGame.esc(it.title)}</h3>
               <p>${GTGame.esc(it.desc)}</p>
               <div class="flex justify-between items-center mt-1">
-                <span class="chip ${it.kind==='game'?'chip-amber':'chip-teal'}">${it.kind==='game' ? '▶ Play Now' : '✦ Open Lab'}</span>
+                <span class="chip ${it.kind==='game'?'chip-amber':'chip-teal'}">${it.kind==='game' ? '▶ Play Game' : '✦ Open Lab'}</span>
                 <span class="small muted">${it.time}</span>
               </div>
             </div>
@@ -65,11 +61,6 @@
         `).join('')}
       </div>
     `;
-
-    root.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
-      filter = b.getAttribute('data-f');
-      render(root);
-    }));
   }
 
   global.GTViews = global.GTViews || {};

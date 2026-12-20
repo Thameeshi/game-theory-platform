@@ -4,14 +4,21 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>W7: Sealed-Bid Auction</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
+  <style>
+    .env-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.65rem; margin:0.9rem 0; }
+    @media (max-width:560px) { .env-grid { grid-template-columns:repeat(2,1fr); } }
+    .env { background:#fef3c7; border:2px solid #f59e0b; border-radius:12px; padding:0.9rem 0.6rem; text-align:center; }
+    .env.win { background:#d1fae5; border-color:#059669; }
+    .env strong { display:block; font-size:1.3rem; color:#14284b; }
+  </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 7 · Play (Auctions &amp; Bidding)</span>
-      <h1>Sealed-Bid Auction: IT Project Contract</h1>
-      <p>Your private value for winning the mystery contract is shown below. Test <strong>First-Price</strong> vs. <strong>Second-Price (Vickrey)</strong> rules!</p>
+      <span class="game-tag">Week 7 · Auction Design</span>
+      <h1>Sealed-Bid Auction</h1>
+      <p>Win the IT project contract by comparing <strong>First-Price</strong> (shade bid) vs. <strong>Second-Price Vickrey</strong> (bid true value!).</p>
     </div>
     <span class="g-pill" id="valPill">Your Value: Rs. 80k</span>
   </div>
@@ -19,67 +26,66 @@
   <div class="g-panel">
     <div class="g-grid-2">
       <div>
-        <label class="g-muted">Auction rule:</label>
+        <label class="g-muted">Auction Rule</label>
         <select id="ruleSel" class="g-input" style="width:100%;">
-          <option value="first">First-Price Sealed-Bid (Winner pays own bid)</option>
-          <option value="second">Second-Price / Vickrey (Winner pays 2nd-highest bid)</option>
+          <option value="first">First-Price (Winner pays own bid)</option>
+          <option value="second">Second-Price Vickrey (Pay 2nd bid)</option>
         </select>
       </div>
       <div>
-        <label class="g-muted">Your sealed bid (Rs. thousands, 0–120):</label>
-        <input id="bidInput" class="g-input" type="number" min="0" max="120" value="65" style="width:100%;">
+        <label class="g-muted">Your Sealed Bid (Rs. thousands)</label>
+        <div class="g-row"><input id="bidRng" type="range" min="10" max="120" value="65" style="flex:1;accent-color:#0d9488;"><strong id="bidLbl" style="min-width:56px;">65k</strong></div>
       </div>
     </div>
-    <div class="g-row g-mt">
-      <button class="g-btn g-btn-primary" id="bidBtn">Submit Sealed Bid</button>
-      <button class="g-btn" id="newValBtn">New Mystery Contract</button>
+    <div class="g-row g-mt" style="justify-content:center;">
+      <button class="g-btn g-btn-primary" id="subBtn">✉️ Reveal All Sealed Bids</button>
+      <button class="g-btn" id="newBtn">New Contract Value</button>
     </div>
   </div>
 
+  <div id="envWrap" class="env-grid g-hidden"></div>
   <div id="outBox" class="g-callout g-hidden"></div>
-  <div class="g-panel g-mt" id="histPanel">
-    <h3 style="margin:0 0 0.35rem;font-size:0.95rem;color:#1e3a5f;">Auction History</h3>
-    <table class="g-table" id="histTable">
-      <thead><tr><th>Rule</th><th>Your Value</th><th>Your Bid</th><th>Top Rival Bid</th><th>Result &amp; Profit</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
 </div>
 <script src="../assets/js/game-ui.js"></script>
 <script>
 (function(){
-  let val = 80, rows = [];
-  function rollVal() {
-    val = 50 + Math.floor(Math.random()*51);
+  let val = 80;
+  const rng = document.getElementById('bidRng');
+  rng.addEventListener('input', () => { document.getElementById('bidLbl').textContent = rng.value + 'k'; });
+  function roll() {
+    val = 55 + Math.floor(Math.random()*46);
     document.getElementById('valPill').textContent = 'Your Value: Rs. ' + val + 'k';
+    document.getElementById('envWrap').classList.add('g-hidden');
+    document.getElementById('outBox').classList.add('g-hidden');
   }
-  document.getElementById('bidBtn').addEventListener('click', ()=>{
-    const bid = Number(document.getElementById('bidInput').value);
+  document.getElementById('subBtn').addEventListener('click', () => {
+    const bid = Number(rng.value);
     const rule = document.getElementById('ruleSel').value;
-    if (isNaN(bid) || bid < 0 || bid > 120) { alert('Enter a bid between 0 and 120.'); return; }
-    const rivals = [1,2,3].map(()=>{
-      const rv = 40 + Math.floor(Math.random()*61);
-      return rule === 'first' ? Math.round(rv * 0.78) : rv;
+    const rivals = [1,2,3].map(i => {
+      const rv = 40 + Math.floor(Math.random()*60);
+      return { name: 'Rival ' + i, bid: rule==='first' ? Math.round(rv*0.78) : rv };
     });
-    const topRival = Math.max(...rivals);
-    const won = bid >= topRival;
-    const pricePaid = rule === 'first' ? bid : topRival;
-    const profit = won ? val - pricePaid : 0;
-    const rLabel = rule === 'first' ? '1st-Price' : '2nd-Price';
-    rows.unshift({ rLabel, val, bid, topRival, res: won ? 'WON (pay '+pricePaid+'k) · Profit: '+(profit>=0?'+':'')+profit+'k' : 'Lost · Profit: 0' });
-    document.querySelector('#histTable tbody').innerHTML = rows.slice(0,8).map(x=>
-      '<tr><td>'+x.rLabel+'</td><td>'+x.val+'k</td><td>'+x.bid+'k</td><td>'+x.topRival+'k</td><td>'+x.res+'</td></tr>'
-    ).join('');
-    const out = document.getElementById('outBox');
-    out.className = 'g-callout ' + (won && profit > 0 ? 'g-callout-good' : profit < 0 ? 'g-callout-bad' : 'g-callout-warn');
-    const lesson = rule === 'first'
-      ? 'In a <strong>First-Price</strong> auction, bidding your exact value gives zero profit — so rational bidders <em>shade</em> below their value (typically 70–85%).'
-      : 'In a <strong>Second-Price (Vickrey)</strong> auction, bidding your <strong>exact true value ('+val+'k)</strong> is weakly dominant because your bid never changes the price you pay!';
-    out.innerHTML = '<strong>' + (won ? 'Contract Won! Profit = Rs. ' + profit + 'k' : 'Outbid! Rival bid Rs. ' + topRival + 'k') + '</strong><br>' + lesson;
-    GTGame.notifyParent({ weekId: 'w7', completeStage: 'play' });
+    const all = [{ name: 'YOU', bid, you:true }].concat(rivals).sort((a,b)=>b.bid-a.bid);
+    const winner = all[0];
+    const payAmt = rule==='first' ? winner.bid : all[1].bid;
+    const profit = winner.you ? (val - payAmt) : 0;
+
+    const ew = document.getElementById('envWrap');
+    ew.classList.remove('g-hidden');
+    ew.innerHTML = all.map((x,i)=>`<div class="env ${i===0?'win':''}">
+      <div style="font-size:0.75rem;font-weight:700;color:#475569;">${x.name}</div>
+      <strong>Rs. ${x.bid}k</strong>
+      <div style="font-size:0.72rem;margin-top:0.2rem;">${i===0?'🏆 Winner':'#'+(i+1)}</div>
+    </div>`).join('');
+
+    const box = document.getElementById('outBox');
+    box.className = 'g-callout ' + (winner.you && profit > 0 ? 'g-callout-good' : 'g-callout-warn');
+    box.innerHTML = `<strong>${winner.you ? `You won! Paid Rs. ${payAmt}k → Profit: ${profit>=0?'+':''}Rs. ${profit}k` : `${winner.name} won at Rs. ${payAmt}k.`}</strong><br>`
+      + (rule==='first' ? 'First-Price rule: shade your bid below your true value ('+val+'k) to keep profit.' : 'Second-Price rule: bidding your exact true value ('+val+'k) is always optimal!');
+    GTGame.notifyParent({ weekId:'w7', completeStage:'play' });
   });
-  document.getElementById('newValBtn').addEventListener('click', rollVal);
-  rollVal();
+  document.getElementById('newBtn').addEventListener('click', roll);
+  roll();
 })();
 </script>
 </body>

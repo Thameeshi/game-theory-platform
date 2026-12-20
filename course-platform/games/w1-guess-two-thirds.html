@@ -4,108 +4,110 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>W1: Guess 2/3 of the Average</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
+  <style>
+    .slider-stage { background: linear-gradient(135deg,#14284b,#1d4ed8); color:#fff; border-radius:16px; padding:1.5rem 1.35rem; text-align:center; margin:0.75rem 0; }
+    .big-num { font-size: 3.1rem; font-weight: 900; color: #fde68a; line-height: 1; margin: 0.2rem 0 0.7rem; }
+    .num-track { position:relative; height:14px; background:rgba(255,255,255,0.2); border-radius:999px; margin:1.2rem 0 0.4rem; }
+    .pin { position:absolute; top:-8px; width:4px; height:30px; border-radius:4px; transform:translateX(-50%); transition:left 0.4s ease; }
+    .pin span { position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:0.7rem; font-weight:800; white-space:nowrap; }
+  </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 1 · Play (Kolb CE)</span>
+      <span class="game-tag">Week 1 · Strategic Reasoning</span>
       <h1>Guess 2/3 of the Average</h1>
-      <p>Pick a number from 0 to 100. Whoever lands closest to two-thirds of the class average wins!</p>
+      <p>Slide to pick a number from <strong>0 to 100</strong>. Land closest to <strong>two-thirds of the class average</strong> to win!</p>
     </div>
-    <span class="g-pill" id="roundPill">Round 1</span>
+    <span class="g-pill" id="rndPill">Round 1</span>
   </div>
 
-  <div class="g-panel">
-    <div class="g-row" style="align-items:flex-end;">
-      <div style="flex:1;min-width:160px;">
-        <label for="guessInput" style="display:block;font-weight:600;margin-bottom:0.25rem;">Your number (0–100):</label>
-        <input id="guessInput" class="g-input" type="number" min="0" max="100" value="33" style="width:100%;">
+  <div class="slider-stage">
+    <div style="font-size:0.78rem;opacity:0.85;text-transform:uppercase;letter-spacing:0.08em;">Your Chosen Number</div>
+    <div class="big-num" id="bigNum">33</div>
+    <input id="guessRange" type="range" min="0" max="100" value="33" style="width:100%;accent-color:#fbbf24;height:8px;cursor:pointer;">
+    <div style="display:flex;justify-content:space-between;font-size:0.76rem;opacity:0.8;margin-top:0.25rem;"><span>0 (Nash Equilibrium)</span><span>50</span><span>100</span></div>
+
+    <div id="trackWrap" class="g-hidden" style="margin-top:1.75rem;">
+      <div class="num-track">
+        <div class="pin" id="pinYou" style="background:#fbbf24;"><span style="color:#fde68a;">YOU</span></div>
+        <div class="pin" id="pinAvg" style="background:#38bdf8;"><span style="color:#bae6fd;">AVG</span></div>
+        <div class="pin" id="pinTgt" style="background:#10b981;"><span style="color:#6ee7b7;">2/3 TARGET</span></div>
       </div>
-      <div style="min-width:180px;">
-        <label for="cohortSel" style="display:block;font-weight:600;margin-bottom:0.25rem;">Simulated class level:</label>
-        <select id="cohortSel" class="g-input" style="width:100%;">
-          <option value="mixed">Realistic mixed class (avg ~36)</option>
-          <option value="first">First-time players (avg ~48)</option>
-          <option value="experts">Experienced game theorists (avg ~12)</option>
-        </select>
-      </div>
-      <button class="g-btn g-btn-primary" id="submitBtn">Submit Guess</button>
-      <button class="g-btn" id="resetBtn">Play Again</button>
     </div>
-    <p class="g-muted" style="margin:0.5rem 0 0;">Tip: Think about what <em>other</em> students will guess before picking yours.</p>
   </div>
 
-  <div id="resultArea" class="g-hidden">
+  <div class="g-panel g-row" style="justify-content:space-between;">
+    <select id="cohortSel" class="g-input" style="min-height:40px;flex:1;min-width:210px;">
+      <option value="mixed">Realistic mixed class (avg ~36)</option>
+      <option value="first">First-time players (avg ~48)</option>
+      <option value="experts">Experienced theorists (avg ~12)</option>
+    </select>
+    <button class="g-btn g-btn-primary" id="lockBtn">Lock In Guess</button>
+    <button class="g-btn" id="againBtn">Play Again</button>
+  </div>
+
+  <div id="resArea" class="g-hidden">
     <div class="g-stats">
       <div class="g-stat"><strong id="stYou">-</strong><span>Your Guess</span></div>
       <div class="g-stat"><strong id="stAvg">-</strong><span>Class Average</span></div>
-      <div class="g-stat"><strong id="stTarget">-</strong><span>2/3 Target</span></div>
-      <div class="g-stat"><strong id="stWin">-</strong><span>Closest Guess</span></div>
+      <div class="g-stat"><strong id="stTgt">-</strong><span>2/3 Target</span></div>
+      <div class="g-stat"><strong id="stDiff">-</strong><span>Distance Away</span></div>
     </div>
     <div id="chartBox"></div>
-    <div id="feedbackBox" class="g-callout"></div>
+    <div id="fbBox" class="g-callout"></div>
   </div>
 </div>
 <script src="../assets/js/game-ui.js"></script>
 <script>
 (function(){
-  let round = 1;
   const profiles = {
     mixed: [0,5,12,18,22,22,25,28,30,33,33,34,35,38,40,42,45,50,50,52,55,60,67,72],
     first: [15,25,30,33,35,40,42,45,48,50,50,52,55,58,60,62,65,67,70,75,80,82,88,91],
     experts: [0,0,1,2,3,5,6,8,10,11,12,14,15,15,18,20,22,22,25,28]
   };
-  const submitBtn = document.getElementById('submitBtn');
-  const resetBtn = document.getElementById('resetBtn');
+  let round = 1;
+  const rng = document.getElementById('guessRange');
+  rng.addEventListener('input', () => { document.getElementById('bigNum').textContent = rng.value; });
 
-  submitBtn.addEventListener('click', function(){
-    const val = Number(document.getElementById('guessInput').value);
-    if (isNaN(val) || val < 0 || val > 100) { alert('Please enter a number between 0 and 100.'); return; }
-    const cohort = document.getElementById('cohortSel').value;
-    const peers = profiles[cohort].map(n => Math.max(0, Math.min(100, Math.round(n + (Math.random()*6 - 3)))));
+  document.getElementById('lockBtn').addEventListener('click', () => {
+    const val = Number(rng.value);
+    const peers = profiles[document.getElementById('cohortSel').value].map(n => Math.max(0, Math.min(100, Math.round(n + (Math.random()*6 - 3)))));
     const all = peers.concat([val]);
     const avg = all.reduce((a,b)=>a+b,0) / all.length;
-    const target = avg * (2/3);
-    const closest = all.reduce((best, x) => Math.abs(x - target) < Math.abs(best - target) ? x : best, all[0]);
-    const youWon = Math.abs(val - target) <= Math.abs(closest - target) + 0.001;
+    const tgt = avg * (2/3);
+    const closest = all.reduce((b,x)=>Math.abs(x-tgt)<Math.abs(b-tgt)?x:b, all[0]);
+    const won = Math.abs(val - tgt) <= Math.abs(closest - tgt) + 0.01;
+
+    document.getElementById('trackWrap').classList.remove('g-hidden');
+    document.getElementById('pinYou').style.left = val + '%';
+    document.getElementById('pinAvg').style.left = avg.toFixed(1) + '%';
+    document.getElementById('pinTgt').style.left = tgt.toFixed(1) + '%';
 
     document.getElementById('stYou').textContent = val;
     document.getElementById('stAvg').textContent = avg.toFixed(1);
-    document.getElementById('stTarget').textContent = target.toFixed(1);
-    document.getElementById('stWin').textContent = youWon ? val + ' (You!)' : closest;
+    document.getElementById('stTgt').textContent = tgt.toFixed(1);
+    document.getElementById('stDiff').textContent = Math.abs(val - tgt).toFixed(1);
 
-    const buckets = [0,1,2,3,4,5,6,7,8,9].map(i => ({ label: (i*10)+'-'+(i*10+9), lo: i*10, hi: i===9?100:i*10+9, value: 0, color: '#1e3a5f' }));
-    all.forEach(x => {
-      const idx = Math.min(9, Math.floor(x / 10));
-      buckets[idx].value++;
-    });
-    const tIdx = Math.min(9, Math.floor(target / 10));
-    const yIdx = Math.min(9, Math.floor(val / 10));
-    buckets[tIdx].color = '#059669';
-    if (yIdx !== tIdx) buckets[yIdx].color = '#d97706';
+    const buckets = Array.from({length:10}, (_,i)=>({ label:(i*10)+'-'+(i*10+9), value:0, color:'#14284b' }));
+    all.forEach(x => buckets[Math.min(9, Math.floor(x/10))].value++);
+    buckets[Math.min(9, Math.floor(tgt/10))].color = '#059669';
+    if (Math.min(9, Math.floor(val/10)) !== Math.min(9, Math.floor(tgt/10))) buckets[Math.min(9, Math.floor(val/10))].color = '#d97706';
+    document.getElementById('chartBox').innerHTML = GTGame.svgBarChart(buckets, { width: 600, height: 175 });
 
-    document.getElementById('chartBox').innerHTML =
-      GTGame.svgBarChart(buckets, { width: 620, height: 190 }) +
-      '<p class="g-muted" style="margin:0.35rem 0 0;">Legend: <span style="color:#059669;font-weight:700;">■</span> 2/3 Target bucket &nbsp; <span style="color:#d97706;font-weight:700;">■</span> Your guess bucket &nbsp; <span style="color:#1e3a5f;font-weight:700;">■</span> Classmates</p>';
-
-    const fb = document.getElementById('feedbackBox');
-    const diff = Math.abs(val - target).toFixed(1);
-    fb.className = 'g-callout ' + (youWon ? 'g-callout-good' : '');
-    let insight = '';
-    if (val === 0 && target > 5) insight = 'Notice the trap! 0 is the theoretical Nash equilibrium, yet real classes rarely jump all the way to 0 on round 1.';
-    else if (val > 66) insight = 'Numbers above 66.7 can never win because even if everyone picked 100, two-thirds of 100 is 66.7 — those numbers are strictly dominated!';
-    else insight = 'Reasoning step by step: Random avg 50 → 1-step 33 → 2-step 22 → 3-step 15 → ... → 0.';
-    fb.innerHTML = '<strong>' + (youWon ? 'Winner! You landed right on the target!' : 'You were ' + diff + ' away from the 2/3 target.') + '</strong><br>' + insight;
-
-    document.getElementById('resultArea').classList.remove('g-hidden');
-    GTGame.notifyParent({ weekId: 'w1', completeStage: 'play', statKey: 'w1_guess_last', statVal: val });
+    const fb = document.getElementById('fbBox');
+    fb.className = 'g-callout ' + (won ? 'g-callout-good' : '');
+    fb.innerHTML = `<strong>${won ? '🏆 Winner! You nailed the 2/3 target!' : 'Close! Winning guess was ' + closest + '.'}</strong><br>`
+      + (val > 66 ? 'Anything above 66.7 is strictly dominated — even if everyone guessed 100, 2/3 of 100 is 66.7!' : 'Thinking 1 step ahead: 50 → 33 → 22 → 15 → … → 0. Great play beats guessing blindly!');
+    document.getElementById('resArea').classList.remove('g-hidden');
+    GTGame.notifyParent({ weekId:'w1', completeStage:'play', statKey:'w1_guess', statVal:val });
   });
 
-  resetBtn.addEventListener('click', function(){
-    round++;
-    document.getElementById('roundPill').textContent = 'Round ' + round;
-    document.getElementById('resultArea').classList.add('g-hidden');
+  document.getElementById('againBtn').addEventListener('click', () => {
+    round++; document.getElementById('rndPill').textContent = 'Round ' + round;
+    document.getElementById('resArea').classList.add('g-hidden');
+    document.getElementById('trackWrap').classList.add('g-hidden');
   });
 })();
 </script>
