@@ -41,12 +41,12 @@
       const x = pad + i * bw + 3;
       const y = h - pad - bh;
       const fill = d.color || '#1e3a5f';
-      return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(4, bw - 6).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + fill + '"/>'
-        + '<text x="' + (x + Math.max(4, bw - 6) / 2).toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="10" fill="#52657d">' + esc(d.label) + '</text>'
-        + (d.showVal !== false ? '<text x="' + (x + Math.max(4, bw - 6) / 2).toFixed(1) + '" y="' + Math.max(12, y - 4).toFixed(1) + '" text-anchor="middle" font-size="10" fill="#142235" font-weight="bold">' + d.value + '</text>' : '');
+      return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(4, bw - 6).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + fill + '"/>'
+        + '<text x="' + (x + Math.max(4, bw - 6) / 2).toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="10" fill="#94a3b8">' + esc(d.label) + '</text>'
+        + (d.showVal !== false ? '<text x="' + (x + Math.max(4, bw - 6) / 2).toFixed(1) + '" y="' + Math.max(12, y - 4).toFixed(1) + '" text-anchor="middle" font-size="10" fill="#f8fafc" font-weight="bold">' + d.value + '</text>' : '');
     }).join('');
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="background:#fff;border:1px solid #d5dfec;border-radius:8px;">'
-      + '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#b6c6db"/>'
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="background:rgba(7,13,27,0.62);border:1px solid rgba(148,163,184,0.2);border-radius:12px;">'
+      + '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="rgba(148,163,184,0.35)"/>'
       + bars + '</svg>';
   }
 

@@ -1,154 +1,178 @@
-/* Course Hub Controller */
-(function(){
-  const C = window.GT_COURSE;
-  const Q = window.GT_QUIZZES;
-  const CORE = ['play', 'reflect', 'learn', 'practice', 'discuss'];
+/* Stratego Lab — Main SPA Controller */
+(function (global) {
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  }
 
-  const PDF_LIST = [
-    ['Course Syllabus & Assessment Plan (100%)', 'resources/Course_Syllabus_and_Assessment_Plan.pdf', 'Full overview, CLOs, timing & weights'],
-    ['W1: Foundations Summary & Transcript', 'resources/W1_Foundations_Summary_and_Transcript.pdf', '4 building blocks, rationality & 2×2 guide'],
-    ['W2: Dominance & Nash Worked Examples', 'resources/W2_Dominance_Nash_Worked_Examples.pdf', 'Plain-language Nash (1950) & focal points'],
-    ['W3: Mixed Strategies Visual Guide', 'resources/W3_Mixed_Strategies_Visual_Guide.pdf', 'Simple fractions guide & video transcript'],
-    ['W4: Prisoner’s Dilemma Real Cases', 'resources/W4_Prisoners_Dilemma_Cases.pdf', 'Pricing, group projects & hostel bandwidth'],
-    ['W5: Repeated Games & Report Brief', 'resources/W5_Repeated_Games_and_Report_Brief.pdf', 'Axelrod traits, horizon notes & wiki brief'],
-    ['W6: Sequential Games & Backward Induction', 'resources/W6_Sequential_Games_Backward_Induction.pdf', 'Coin Race tree & telecom market entry'],
-    ['W7: Negotiation Briefs (Vendor & Buyer)', 'resources/W7_Negotiation_Briefs_Vendor_and_Buyer.pdf', 'Private briefs, auction rules & BATNA'],
-    ['W8: Standards, Capstone Brief & Checklist', 'resources/W8_Standards_Capstone_Brief_and_Checklist.pdf', '3 scenarios, 700–800w brief & peer checklist'],
-    ['SOLO Marking Rubrics & Feedback Survey', 'resources/SOLO_Marking_Rubrics_and_Survey.pdf', 'Journals, Forum, Wiki, Capstone & Pilot Survey']
-  ];
+  function refreshHUD() {
+    const s = GTStore.load();
+    const xp = GTStore.computeXP(s);
+    const demoBtn = document.getElementById('demoBtn');
+    if (demoBtn) {
+      demoBtn.textContent = s.demoMode ? '★ Demo ON' : 'Demo Mode';
+      demoBtn.classList.toggle('active', !!s.demoMode);
+    }
+    const streakEl = document.getElementById('hudStreak');
+    if (streakEl) streakEl.textContent = '🔥 ' + s.streak + 'd';
+    const xpEl = document.getElementById('hudXP');
+    if (xpEl) xpEl.textContent = '⚡ ' + xp.total.toLocaleString() + ' XP';
+    const lvlEl = document.getElementById('sideLvl');
+    if (lvlEl) lvlEl.textContent = 'Level ' + xp.level;
+    const xpSide = document.getElementById('sideXPPct');
+    if (xpSide) xpSide.textContent = xp.inLevel + ' / 500 XP';
+    const bar = document.getElementById('sideXPBar');
+    if (bar) bar.style.width = xp.pct + '%';
+    const sfxBtn = document.getElementById('sfxBtn');
+    if (sfxBtn) {
+      sfxBtn.classList.toggle('on', s.sfxOn !== false);
+      sfxBtn.textContent = s.sfxOn !== false ? '🔊' : '🔇';
+    }
+    const themeBtn = document.getElementById('themeBtn');
+    if (themeBtn) themeBtn.textContent = s.theme === 'light' ? '🌙' : '☀️';
+  }
 
-  function setupTabs() {
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + btn.getAttribute('data-tab')).classList.add('active');
-      });
+  function setActiveNav(routeName) {
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-nav') === routeName);
     });
   }
 
-  function render() {
-    const state = GTStore.load();
-    const grade = GTStore.computeGrade(state);
+  function renderRoute() {
+    const root = document.getElementById('viewRoot');
+    const r = GTRouter.parseHash();
+    const top = r.parts[0] || '';
+    // Restart entrance animation
+    root.style.animation = 'none';
+    void root.offsetWidth;
+    root.style.animation = '';
 
-    // Demo toggle button
-    const demoBtn = document.getElementById('demoToggleBtn');
-    demoBtn.textContent = state.demoMode ? 'Demo Mode: ON' : 'Demo Mode: OFF';
-    demoBtn.classList.toggle('demo-on', !!state.demoMode);
-
-    // Progress
-    let doneCount = 0;
-    C.weeks.forEach(w => CORE.forEach(k => { if (state.completedStages[w.id + ':' + k]) doneCount++; }));
-    const pct = Math.round((doneCount / (C.weeks.length * CORE.length)) * 100);
-    document.getElementById('heroPct').textContent = pct + '%';
-    document.getElementById('progressBar').style.width = pct + '%';
-    document.getElementById('progressText').textContent = doneCount + ' / 40 core stages (' + pct + '%)';
-    document.getElementById('gradeQuick').textContent = grade.total + '%';
-    document.getElementById('learnerLabel').textContent = '· ' + state.studentName;
-
-    // Weeks Grid
-    document.getElementById('weeksGrid').innerHTML = C.weeks.map(w => {
-      const wDone = CORE.filter(k => state.completedStages[w.id + ':' + k]).length;
-      const wpct = Math.round((wDone / 5) * 100);
-      return '<div class="card week-card">'
-        + '<div>'
-        + '<div class="week-meta"><span class="week-num">Week ' + w.num + '</span><span>' + w.totalMinutes + ' min · CLOs ' + w.clos.join(', ') + '</span></div>'
-        + '<h3>' + GTGame.esc(w.title) + '</h3>'
-        + '<p>' + GTGame.esc(w.aim) + '</p>'
-        + '<div class="chip-row">'
-        + '<span class="chip chip-accent">Game: ' + GTGame.esc(w.game.title) + '</span>'
-        + (w.secondaryGame ? '<span class="chip chip-gold">+ ' + GTGame.esc(w.secondaryGame.title) + '</span>' : '')
-        + (wDone === 5 ? '<span class="chip chip-success">✓ Completed</span>' : '<span class="chip">' + wDone + '/5 stages</span>')
-        + '</div>'
-        + '</div>'
-        + '<div>'
-        + '<div class="progress-wrap mb-1" style="height:7px;"><div class="progress-fill" style="width:' + wpct + '%;"></div></div>'
-        + '<div class="flex gap-1 justify-between items-center">'
-        + '<a class="btn btn-primary btn-sm" href="week.html?w=' + w.id + '">Open Lesson →</a>'
-        + '<a class="btn btn-outline btn-sm" href="' + w.pdf + '" target="_blank">PDF Pack</a>'
-        + '</div>'
-        + '</div>'
-        + '</div>';
-    }).join('');
-
-    // Team
-    document.getElementById('teamBody').innerHTML = C.meta.members.map(m =>
-      '<tr><td><strong>' + GTGame.esc(m.name) + '</strong><br><span class="muted small">' + GTGame.esc(m.focus) + '</span></td><td>' + m.index + '</td><td>' + m.weeks + '</td></tr>'
-    ).join('');
-
-    // Gradebook
-    const rows = [
-      ['Weekly Quizzes (1–6)', '20%', grade.quizzes + '%'],
-      ['Reflective Journals (1 & 2)', '15%', grade.journals + '%'],
-      ['Forum Participation (W1–W8)', '10%', grade.forums + '%'],
-      ['Mid-Course Test (W4)', '10%', grade.midtest + '%'],
-      ['Group Strategy Report Wiki (W5)', '15%', grade.wiki + '%'],
-      ['Final Capstone Case Study (W8)', '30%', grade.capstone + '%'],
-      ['Diagnostic Pre/Post-Test (Ungraded)', '0%', 'Pilot only']
-    ];
-    document.getElementById('gradeBody').innerHTML = rows.map(r =>
-      '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td><strong>' + r[2] + '</strong></td></tr>'
-    ).join('') + '<tr style="background:var(--primary-soft);"><td><strong>TOTAL</strong></td><td><strong>100%</strong></td><td><strong>' + grade.total + '%</strong></td></tr>';
-
-    document.getElementById('weightChartBox').innerHTML = GTGame.svgBarChart([
-      { label: 'Quizzes', value: 20, color: '#1e3a5f' },
-      { label: 'Journals', value: 15, color: '#0d9488' },
-      { label: 'Forums', value: 10, color: '#2563eb' },
-      { label: 'MidTest', value: 10, color: '#d97706' },
-      { label: 'Wiki', value: 15, color: '#0f766e' },
-      { label: 'Capstone', value: 30, color: '#059669' }
-    ], { width: 520, height: 190 });
-
-    document.getElementById('quizLogBody').innerHTML = Object.keys(Q).map(k => {
-      const rec = state.quizScores[k];
-      return '<tr><td>' + GTGame.esc(Q[k].title) + '</td><td>' + (rec ? rec.best + ' / ' + rec.total : '—') + '</td><td>' + (rec ? rec.attempts : 0) + '</td><td>' + (rec ? '<span class="chip chip-success">Recorded</span>' : '<span class="chip">Not started</span>') + '</td></tr>';
-    }).join('');
-
-    // Badges
-    const unlocked = Object.keys(state.badges || {}).length;
-    document.getElementById('badgeCountText').textContent = unlocked + ' / ' + C.badges.length + ' unlocked';
-    document.getElementById('badgesGrid').innerHTML = C.badges.map(b => {
-      const dt = state.badges[b.id];
-      return '<div class="badge-card ' + (dt ? '' : 'locked') + '">'
-        + '<div class="badge-icon">' + b.icon + '</div>'
-        + '<div><strong>' + GTGame.esc(b.title) + '</strong><div class="small muted">' + GTGame.esc(b.criteria) + '</div>'
-        + (dt ? '<div class="small" style="color:var(--success);font-weight:600;">Unlocked ' + dt + '</div>' : '<div class="small muted">Locked</div>')
-        + '</div></div>';
-    }).join('');
-
-    // CLOs & Theory
-    document.getElementById('closBody').innerHTML = C.clos.map(c =>
-      '<tr><td><strong>CLO ' + c.id + '</strong></td><td>' + GTGame.esc(c.text) + '</td><td><span class="chip chip-accent">' + c.bloom + '</span></td><td>W' + c.weeks.join(', W') + '</td></tr>'
-    ).join('');
-    document.getElementById('theoryBody').innerHTML = C.theories.map(t =>
-      '<tr><td><strong>' + t.stage + '</strong></td><td>' + t.theory + '</td><td>' + t.bloomSolo + '</td><td>' + t.styleTool + '</td></tr>'
-    ).join('');
-
-    // Resources
-    document.getElementById('resourcesGrid').innerHTML = PDF_LIST.map(p =>
-      '<div class="card flex justify-between items-center gap-1">'
-      + '<div><strong>' + GTGame.esc(p[0]) + '</strong><div class="small muted">' + GTGame.esc(p[2]) + '</div></div>'
-      + '<a class="btn btn-outline btn-sm" href="' + p[1] + '" target="_blank">Open PDF</a>'
-      + '</div>'
-    ).join('');
+    if (top === 'path') {
+      setActiveNav('path'); GTViews.path(root);
+    } else if (top === 'arcade') {
+      setActiveNav('arcade'); GTViews.arcade(root);
+    } else if (top === 'analytics') {
+      setActiveNav('analytics'); GTViews.analytics(root);
+    } else if (top === 'library') {
+      setActiveNav('library'); GTViews.library(root);
+    } else if (top === 'week') {
+      setActiveNav('path'); GTViews.week(root, r.parts[1] || 'w1');
+    } else {
+      setActiveNav('home'); GTViews.dashboard(root);
+    }
+    global.scrollTo({ top: 0, behavior: 'smooth' });
+    refreshHUD();
   }
 
-  document.getElementById('demoToggleBtn').addEventListener('click', () => {
-    const s = GTStore.load();
-    if (s.demoMode) { GTStore.reset(); GTStore.toast('Demo mode disabled — progress cleared.'); }
-    else { GTStore.seedDemo(); GTStore.toast('Demo mode ON — sample student progress loaded!'); }
-    render();
-  });
-  document.getElementById('heroResetBtn').addEventListener('click', () => {
-    if (confirm('Clear all saved local progress, quiz scores, and badges?')) {
-      GTStore.reset();
-      render();
-      GTStore.toast('All progress reset.');
+  /* Theatre Modal Launcher */
+  function openTheatre(url, title) {
+    if (global.GTSfx) global.GTSfx.click();
+    const m = document.getElementById('theatreModal');
+    document.getElementById('theatreTitle').textContent = title || 'Interactive Simulation';
+    document.getElementById('theatreFrame').src = url;
+    document.getElementById('theatreExt').href = url;
+    m.classList.remove('hidden');
+  }
+  function closeTheatre() {
+    const m = document.getElementById('theatreModal');
+    document.getElementById('theatreFrame').src = 'about:blank';
+    m.classList.add('hidden');
+    refreshHUD();
+  }
+
+  /* Command Palette (Cmd+K / Ctrl+K) */
+  function buildCmdItems(q) {
+    const C = global.GT_COURSE;
+    const all = [
+      { label: 'Home Dashboard', hint: 'View', action: () => GTRouter.go('#/') },
+      { label: 'Interactive Skill Path (Weeks 1–8)', hint: 'View', action: () => GTRouter.go('#/path') },
+      { label: 'Game Arcade (10 Games + 8 Labs)', hint: 'View', action: () => GTRouter.go('#/arcade') },
+      { label: 'Analytics, Gradebook & Badges', hint: 'View', action: () => GTRouter.go('#/analytics') },
+      { label: 'Low-Data PDF Library & Team', hint: 'View', action: () => GTRouter.go('#/library') }
+    ];
+    C.weeks.forEach(w => {
+      all.push({ label: `Week ${w.num}: ${w.title}`, hint: 'Lesson', action: () => GTRouter.go('#/week/' + w.id) });
+      all.push({ label: `Play: ${w.game.title}`, hint: 'Game · W' + w.num, action: () => openTheatre(w.game.url, w.game.title) });
+      if (w.secondaryGame) all.push({ label: `Play: ${w.secondaryGame.title}`, hint: 'Game · W' + w.num, action: () => openTheatre(w.secondaryGame.url, w.secondaryGame.title) });
+      all.push({ label: `Lab: ${w.tool.title}`, hint: 'Tool · W' + w.num, action: () => openTheatre(w.tool.url, w.tool.title) });
+    });
+    const ql = (q || '').trim().toLowerCase();
+    return ql ? all.filter(it => it.label.toLowerCase().includes(ql) || it.hint.toLowerCase().includes(ql)) : all;
+  }
+
+  function openCmd() {
+    const m = document.getElementById('cmdModal');
+    const inp = document.getElementById('cmdInput');
+    m.classList.remove('hidden');
+    inp.value = '';
+    renderCmdList('');
+    setTimeout(() => inp.focus(), 30);
+  }
+  function closeCmd() { document.getElementById('cmdModal').classList.add('hidden'); }
+  function renderCmdList(q) {
+    const items = buildCmdItems(q);
+    const list = document.getElementById('cmdList');
+    list.innerHTML = items.length ? items.map((it, i) =>
+      `<button class="cmd-item" data-cmd="${i}"><span>${GTGame.esc(it.label)}</span><span class="tag">${GTGame.esc(it.hint)}</span></button>`
+    ).join('') : '<div class="small muted" style="padding:1rem;text-align:center;">No matches found.</div>';
+    list.querySelectorAll('[data-cmd]').forEach(btn => btn.addEventListener('click', () => {
+      const it = items[Number(btn.getAttribute('data-cmd'))];
+      closeCmd(); it.action();
+    }));
+  }
+
+  /* Global Delegated Clicks */
+  document.addEventListener('click', e => {
+    const goEl = e.target.closest('[data-go]');
+    if (goEl) { e.preventDefault(); GTRouter.go(goEl.getAttribute('data-go')); return; }
+    const launchEl = e.target.closest('[data-launch]');
+    if (launchEl) {
+      e.preventDefault();
+      openTheatre(launchEl.getAttribute('data-launch'), launchEl.getAttribute('data-title'));
+      return;
     }
   });
 
-  window.onGTStateChange = render;
-  setupTabs();
-  render();
-})();
+  function init() {
+    const s = GTStore.load();
+    applyTheme(s.theme || 'dark');
+
+    document.getElementById('demoBtn').addEventListener('click', () => {
+      const cur = GTStore.load();
+      if (cur.demoMode) { GTStore.reset(); GTStore.toast('Demo Mode OFF — progress cleared.'); }
+      else { GTStore.seedDemo(); if (global.GTSfx) global.GTSfx.win(); GTStore.toast('★ Demo Mode ON — rich learner profile loaded!', true); }
+      renderRoute();
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const cur = GTStore.load();
+      cur.theme = cur.theme === 'light' ? 'dark' : 'light';
+      GTStore.save(cur); applyTheme(cur.theme); refreshHUD();
+      if (global.GTSfx) global.GTSfx.click();
+    });
+
+    document.getElementById('sfxBtn').addEventListener('click', () => {
+      const cur = GTStore.load();
+      cur.sfxOn = cur.sfxOn === false;
+      GTStore.save(cur); refreshHUD();
+      if (cur.sfxOn && global.GTSfx) global.GTSfx.ok();
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', openCmd);
+    document.getElementById('cmdInput').addEventListener('input', e => renderCmdList(e.target.value));
+    document.getElementById('cmdModal').addEventListener('click', e => { if (e.target.id === 'cmdModal') closeCmd(); });
+    document.getElementById('theatreClose').addEventListener('click', closeTheatre);
+    document.getElementById('theatreModal').addEventListener('click', e => { if (e.target.id === 'theatreModal') closeTheatre(); });
+
+    global.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') { closeCmd(); closeTheatre(); }
+    });
+
+    global.addEventListener('hashchange', renderRoute);
+    global.onGTStateChange = () => refreshHUD();
+    global.GTApp = { refreshHUD, openTheatre, closeTheatre };
+    renderRoute();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})(window);

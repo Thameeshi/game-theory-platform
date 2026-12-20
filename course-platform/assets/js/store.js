@@ -1,23 +1,27 @@
-/* LocalStorage State Manager + Demo Mode Seeder + Moodle postMessage bridge */
+/* Unified Client Store v2 — Progress, XP, Streaks, Theme, SFX, Badges & Moodle Bridge */
 (function (global) {
   const KEY = 'gt_course_state_v1';
 
   const DEFAULT_STATE = {
     demoMode: false,
-    studentName: 'Student Learner',
-    completedStages: {},   // { "w1:play": true, ... }
-    quizScores: {},        // { "q1": { best: 4, total: 5, attempts: 1, history: [4] } }
-    journals: {},          // { "j1": { text: "", submitted: false, score: null } }
-    forums: {},            // { "w1": [ { author, role, text, ts } ] }
+    theme: 'dark',
+    sfxOn: true,
+    studentName: 'Strategic Learner',
+    streak: 1,
+    completedStages: {},
+    quizScores: {},
+    journals: {},
+    forums: {},
     wiki: { groupName: 'Group 01', strategyName: '', body: '', updatedAt: null },
     capstone: { scenario: 'pricing', text: '', submitted: false, peerChecked: false, score: null },
     survey: { submitted: false, ratings: {}, comment: '' },
-    polls: {},             // { "w1_char": "Strategist" }
-    badges: {},            // { "b_w1": "2026-12-20" }
-    gameStats: {},         // { "coin_race_beat_ai": true, ... }
+    polls: {},
+    badges: {},
+    gameStats: {},
+    playsCount: {},
     gallery: [
       { author: 'Nadeesha K.', title: 'WhatsApp vs Telegram', text: 'Everyone stays on WhatsApp because switching alone means missing class notices — classic two-equilibrium lock-in.' },
-      { author: 'Tharindu M.', title: 'Driving Side', text: 'Left side in Sri Lanka is a pure coordination equilibrium: nobody gains by switching alone!' }
+      { author: 'Tharindu M.', title: 'Left-Side Driving', text: 'Pure coordination equilibrium: nobody gains by switching sides alone!' }
     ]
   };
 
@@ -27,8 +31,7 @@
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return clone(DEFAULT_STATE);
-      const parsed = JSON.parse(raw);
-      return Object.assign(clone(DEFAULT_STATE), parsed);
+      return Object.assign(clone(DEFAULT_STATE), JSON.parse(raw));
     } catch (e) {
       return clone(DEFAULT_STATE);
     }
@@ -39,18 +42,46 @@
     return state;
   }
 
-  function toast(msg) {
-    let root = document.getElementById('toast-root');
+  function toast(msg, celebrate) {
+    let root = document.getElementById('toast-stack');
     if (!root) {
       root = document.createElement('div');
-      root.id = 'toast-root';
+      root.id = 'toast-stack';
       document.body.appendChild(root);
     }
     const el = document.createElement('div');
-    el.className = 'toast';
+    el.className = 'toast-item';
     el.textContent = msg;
     root.appendChild(el);
-    setTimeout(() => { el.remove(); }, 3200);
+    if (celebrate && global.GTFx) global.GTFx.burst();
+    setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(28px)'; setTimeout(() => el.remove(), 260); }, 3200);
+  }
+
+  function computeXP(s) {
+    const stages = Object.keys(s.completedStages || {}).length * 50;
+    const quizXP = Object.values(s.quizScores || {}).reduce((acc, q) => acc + (q.best * 20), 0);
+    const badgeXP = Object.keys(s.badges || {}).length * 120;
+    const playsXP = Object.values(s.playsCount || {}).reduce((acc, c) => acc + c * 15, 0);
+    const writeXP = (s.journals.j1?.submitted ? 150 : 0) + (s.journals.j2?.submitted ? 150 : 0) + (s.capstone?.submitted ? 300 : 0);
+    const total = stages + quizXP + badgeXP + playsXP + writeXP;
+    const level = Math.floor(total / 500) + 1;
+    const inLevel = total % 500;
+    return { total, level, inLevel, pct: Math.round((inLevel / 500) * 100) };
+  }
+
+  function topicArt(weekNum) {
+    if (weekNum === 1) return 'assets/img/topic1.jpg';
+    if (weekNum === 2 || weekNum === 3) return 'assets/img/topic2.jpg';
+    if (weekNum === 4 || weekNum === 5) return 'assets/img/topic3.jpg';
+    if (weekNum === 6) return 'assets/img/topic4.jpg';
+    return 'assets/img/topic5.jpg';
+  }
+
+  function recordPlay(id) {
+    const s = load();
+    s.playsCount = s.playsCount || {};
+    s.playsCount[id] = (s.playsCount[id] || 0) + 1;
+    save(s);
   }
 
   function unlockBadge(id, label) {
@@ -58,23 +89,21 @@
     if (!s.badges[id]) {
       s.badges[id] = new Date().toISOString().slice(0, 10);
       save(s);
-      toast('Badge unlocked: ' + (label || id));
+      if (global.GTSfx) global.GTSfx.badge();
+      toast('🏆 Badge Unlocked: ' + (label || id), true);
     }
   }
 
   function markStageDone(weekId, stageKey) {
     const s = load();
+    const isNew = !s.completedStages[weekId + ':' + stageKey];
     s.completedStages[weekId + ':' + stageKey] = true;
     save(s);
+    if (isNew && global.GTSfx) global.GTSfx.ok();
     const badgeMap = {
-      w1: ['b_w1', 'First Move'],
-      w2: ['b_w2', 'Equilibrium Hunter'],
-      w3: ['b_w3', 'Unpredictable'],
-      w4: ['b_w4', 'Midway Strategist'],
-      w5: ['b_w5', 'Tournament Tactician'],
-      w6: ['b_w6', 'Tree Thinker'],
-      w7: ['b_w7', 'Master Negotiator'],
-      w8: ['b_w8', 'Game Theory Finisher']
+      w1: ['b_w1', 'First Move'], w2: ['b_w2', 'Equilibrium Hunter'], w3: ['b_w3', 'Unpredictable'],
+      w4: ['b_w4', 'Midway Strategist'], w5: ['b_w5', 'Tournament Tactician'], w6: ['b_w6', 'Tree Thinker'],
+      w7: ['b_w7', 'Master Negotiator'], w8: ['b_w8', 'Game Theory Finisher']
     };
     const core = ['play', 'reflect', 'learn', 'practice', 'discuss'];
     if (core.every(k => s.completedStages[weekId + ':' + k]) && badgeMap[weekId]) {
@@ -84,13 +113,15 @@
   }
 
   function seedDemo() {
+    const prev = load();
     const s = clone(DEFAULT_STATE);
+    s.theme = prev.theme;
+    s.sfxOn = prev.sfxOn;
     s.demoMode = true;
-    s.studentName = 'Demo Student (225199Z)';
+    s.streak = 6;
+    s.studentName = 'Kavindi Perera (Demo)';
     ['w1','w2','w3','w4','w5','w6'].forEach(w => {
-      ['welcome','diagnostic','recap','play','reflect','learn','practice','journal','midtest','group','discuss'].forEach(k => {
-        s.completedStages[w + ':' + k] = true;
-      });
+      ['play','reflect','learn','practice','discuss'].forEach(k => { s.completedStages[w + ':' + k] = true; });
     });
     s.completedStages['w7:play'] = true;
     s.completedStages['w7:reflect'] = true;
@@ -100,99 +131,74 @@
       q1: { best: 5, total: 5, attempts: 2, history: [3, 5] },
       q2: { best: 5, total: 6, attempts: 1, history: [5] },
       q3: { best: 4, total: 5, attempts: 1, history: [4] },
-      midtest: { best: 12, total: 15, attempts: 1, history: [12] },
+      midtest: { best: 13, total: 15, attempts: 1, history: [13] },
       q4: { best: 5, total: 6, attempts: 2, history: [4, 5] },
-      q5: { best: 5, total: 6, attempts: 1, history: [5] }
+      q5: { best: 6, total: 6, attempts: 1, history: [6] }
     };
     s.journals = {
-      j1: {
-        submitted: true,
-        score: 82,
-        text: 'Penalty Shootout changed how I think about predictable habits. When I kicked left three times in a row, the adaptive goalkeeper immediately dived left. In IT security, fixed firewall check schedules or reused tokens create the exact same vulnerability—randomising our defence forces the attacker to guess.'
-      },
-      j2: {
-        submitted: true,
-        score: 86,
-        text: 'In our last group sprint I warned a teammate I would drop their feature if they missed Friday. Because we needed that feature for Monday’s demo, everyone knew my threat was not credible—just like an incumbent threatening a price war that also hurts them. Next time I will set smaller earlier milestones backed by a realistic fallback.'
-      }
+      j1: { submitted: true, score: 86, text: 'Penalty Shootout changed how I think about predictable habits. When I kicked left three times in a row, the adaptive goalkeeper immediately dived left. In IT security, fixed audit schedules create the exact same vulnerability—randomising our checks forces attackers to guess.' },
+      j2: { submitted: true, score: 89, text: 'In our sprint I threatened to drop a teammate’s feature if they missed Friday. Because Monday’s demo needed it, the threat wasn’t credible—just like an incumbent threatening a price war that hurts itself. Setting smaller earlier milestones creates a credible commitment.' }
     };
     s.wiki = {
-      groupName: 'Group 01',
-      strategyName: 'Forgiving-TFT Shield',
-      body: 'Our strategy cooperates on round 1, copies the partner’s previous move, and forgives one isolated defection after two mutual cooperations. Against Always Defect it capped losses quickly; against Tit-for-Tat and Grudger it captured steady mutual 5-point rounds across the tournament.',
-      updatedAt: '2026-12-18'
+      groupName: 'Group 01', strategyName: 'Forgiving-TFT Shield',
+      body: 'Cooperates on round 1, mirrors the partner’s last move, and forgives an isolated defection after two mutual cooperations. Capped losses against Always Defect while capturing steady (3,3) streams with cooperative bots.',
+      updatedAt: '2026-12-19'
     };
     s.forums = {
       w1: [
-        { author: 'Kavindi P.', role: 'Student', text: 'Choosing which seat to take before a crowded lab is a game—I want power sockets without sitting too close to the front!', ts: '2026-12-09' },
-        { author: 'Demo Student', role: 'Student', text: 'Agree! Adding hostel Wi-Fi bandwidth at night: everyone downloading HD hurts everyone else.', ts: '2026-12-10' }
+        { author: 'Tharindu M.', text: 'Choosing which lab seat to grab before lectures is a game—everyone competes for power sockets!', ts: '2026-12-11' },
+        { author: 'Kavindi Perera', text: 'So true! And hostel Wi-Fi at 9 PM is basically a multi-player game over bandwidth.', ts: '2026-12-12' }
       ],
-      w4: [
-        { author: 'Rohan S.', role: 'Student', text: 'Group assignments are classic PD. Clear peer-rated milestones act as a payoff changer.', ts: '2026-12-14' }
-      ]
+      w4: [{ author: 'Rohan S.', text: 'Group assignments become Prisoner’s Dilemmas unless peer ratings change the payoffs.', ts: '2026-12-15' }]
     };
     s.badges = {
-      b_w1: '2026-12-09', b_w2: '2026-12-11', b_w3: '2026-12-12',
-      b_w4: '2026-12-14', b_w5: '2026-12-16', b_w6: '2026-12-18'
+      b_w1: '2026-12-11', b_w2: '2026-12-12', b_w3: '2026-12-13',
+      b_w4: '2026-12-15', b_w5: '2026-12-17', b_w6: '2026-12-19', b_beat_machine: '2026-12-19'
     };
+    s.playsCount = { w1: 3, w2: 2, w3: 4, w4: 2, w5: 5, w6: 3, w7: 1, w8: 1 };
     s.polls = { w1_char: 'The Strategist (thinks 2 steps ahead)', w5_name: 'Forgiving-TFT Shield' };
     save(s);
     return s;
   }
 
   function reset() {
-    localStorage.removeItem(KEY);
-    return clone(DEFAULT_STATE);
-  }
-
-  function computeGrade(state) {
-    const q = state.quizScores;
-    const quizKeys = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
-    let quizSum = 0;
-    let quizDone = 0;
-    quizKeys.forEach(k => {
-      if (q[k] && q[k].total > 0) {
-        quizSum += q[k].best / q[k].total;
-        quizDone++;
-      }
-    });
-    const quizzesPct = (quizSum / 6) * 20;
-
-    const j1 = state.journals.j1 && state.journals.j1.submitted ? (state.journals.j1.score != null ? state.journals.j1.score / 100 : 0.8) : 0;
-    const j2 = state.journals.j2 && state.journals.j2.submitted ? (state.journals.j2.score != null ? state.journals.j2.score / 100 : 0.8) : 0;
-    const journalsPct = ((j1 + j2) / 2) * 15;
-
-    const forumWeeks = Object.keys(state.forums || {}).filter(w => (state.forums[w] || []).length > 0).length;
-    const forumPct = (Math.min(8, forumWeeks) / 8) * 10;
-
-    const midPct = q.midtest && q.midtest.total > 0 ? (q.midtest.best / q.midtest.total) * 10 : 0;
-
-    const wikiPct = state.wiki && state.wiki.body && state.wiki.body.trim().length > 20 ? 12.75 : 0; // 85% placeholder until graded
-
-    const capPct = state.capstone && state.capstone.submitted ? (state.capstone.score != null ? (state.capstone.score / 100) * 30 : 25.5) : 0;
-
-    return {
-      quizzes: round2(quizzesPct),
-      journals: round2(journalsPct),
-      forums: round2(forumPct),
-      midtest: round2(midPct),
-      wiki: round2(wikiPct),
-      capstone: round2(capPct),
-      total: round2(quizzesPct + journalsPct + forumPct + midPct + wikiPct + capPct),
-      quizDone: quizDone
-    };
+    const prev = load();
+    const fresh = clone(DEFAULT_STATE);
+    fresh.theme = prev.theme;
+    fresh.sfxOn = prev.sfxOn;
+    save(fresh);
+    return fresh;
   }
 
   function round2(n) { return Math.round(n * 100) / 100; }
 
-  // Listen for completion messages from embedded HTML5 games
-  global.addEventListener('message', function (ev) {
+  function computeGrade(state) {
+    const q = state.quizScores || {};
+    const quizKeys = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+    let quizSum = 0, quizDone = 0;
+    quizKeys.forEach(k => { if (q[k] && q[k].total > 0) { quizSum += q[k].best / q[k].total; quizDone++; } });
+    const quizzesPct = (quizSum / 6) * 20;
+    const j1 = state.journals.j1?.submitted ? ((state.journals.j1.score ?? 82) / 100) : 0;
+    const j2 = state.journals.j2?.submitted ? ((state.journals.j2.score ?? 82) / 100) : 0;
+    const journalsPct = ((j1 + j2) / 2) * 15;
+    const forumWeeks = Object.keys(state.forums || {}).filter(w => (state.forums[w] || []).length > 0).length;
+    const forumPct = (Math.min(8, forumWeeks) / 8) * 10;
+    const midPct = q.midtest?.total > 0 ? (q.midtest.best / q.midtest.total) * 10 : 0;
+    const wikiPct = state.wiki?.body?.trim().length > 20 ? 12.75 : 0;
+    const capPct = state.capstone?.submitted ? (((state.capstone.score ?? 86) / 100) * 30) : 0;
+    return {
+      quizzes: round2(quizzesPct), journals: round2(journalsPct), forums: round2(forumPct),
+      midtest: round2(midPct), wiki: round2(wikiPct), capstone: round2(capPct),
+      total: round2(quizzesPct + journalsPct + forumPct + midPct + wikiPct + capPct), quizDone
+    };
+  }
+
+  global.addEventListener('message', ev => {
     if (!ev.data || ev.data.type !== 'gt-game-event') return;
     if (ev.data.badgeId) unlockBadge(ev.data.badgeId, ev.data.badgeLabel);
+    if (ev.data.weekId) recordPlay(ev.data.weekId);
     if (ev.data.statKey) {
-      const s = load();
-      s.gameStats[ev.data.statKey] = ev.data.statVal;
-      save(s);
+      const s = load(); s.gameStats[ev.data.statKey] = ev.data.statVal; save(s);
     }
     if (ev.data.completeStage && ev.data.weekId) {
       markStageDone(ev.data.weekId, ev.data.completeStage);
@@ -201,7 +207,7 @@
   });
 
   global.GTStore = {
-    load, save, seedDemo, reset, toast,
-    unlockBadge, markStageDone, computeGrade
+    load, save, seedDemo, reset, toast, unlockBadge, markStageDone,
+    computeGrade, computeXP, topicArt, recordPlay
   };
 })(window);
