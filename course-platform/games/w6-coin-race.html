@@ -4,111 +4,135 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>W6: The Coin Race</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
+  <style>
+    .coin-table {
+      background: radial-gradient(circle at 50% 35%, #1e3a5f, #0f172a);
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      color: #fff;
+      margin: 0.75rem 0;
+    }
+    .coins-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; min-height: 70px; align-items: center; margin: 1rem 0; }
+    .coin {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #fef08a, #f59e0b 65%, #b45309);
+      border: 3px solid #fde68a;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+      display: grid; place-items: center;
+      color: #451a03; font-weight: 900; font-size: 1rem;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .coin.gone { opacity: 0.14; transform: scale(0.65); }
+    .coin.safe { box-shadow: 0 0 0 3px #14b8a6, 0 6px 16px rgba(0,0,0,0.45); }
+  </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 6 · Play (Backward Induction)</span>
-      <h1>The Coin Race (9 Coins)</h1>
-      <p>Take turns picking <strong>1 or 2 coins</strong> from the pile. Whoever takes the <strong>last coin wins!</strong></p>
+      <span class="game-tag">Week 6 · Backward Induction Puzzle</span>
+      <h1>The Coin Race</h1>
+      <p>Take turns grabbing <strong>1 or 2 golden coins</strong>. Whoever grabs the <strong>LAST coin wins!</strong></p>
     </div>
-    <span class="g-pill" id="coinsPill">9 coins left</span>
+    <span class="g-pill" id="leftPill">9 coins left</span>
   </div>
 
-  <div class="g-panel">
-    <div class="g-row" style="margin-bottom:0.75rem;">
-      <label class="g-muted">Play order:</label>
-      <select id="orderSel" class="g-input" style="min-height:38px;">
-        <option value="first">I move FIRST</option>
-        <option value="second">I move SECOND (Watch what happens!)</option>
-      </select>
-      <label class="g-muted">Starting pile:</label>
-      <select id="pileSel" class="g-input" style="min-height:38px;">
-        <option value="9">9 coins (Classic)</option>
-        <option value="10">10 coins (Rule twist — try beating AI!)</option>
-      </select>
-      <button class="g-btn g-btn-sm" id="startBtn">New Game</button>
-    </div>
-
-    <div id="coinVisual" style="display:flex;flex-wrap:wrap;gap:0.45rem;min-height:48px;align-items:center;padding:0.75rem;background:#fff;border:1px solid #d5dfec;border-radius:8px;margin-bottom:0.75rem;"></div>
-
+  <div class="g-panel g-row" style="justify-content:space-between;">
     <div class="g-row">
-      <button class="g-btn g-btn-primary" id="take1">Take 1 Coin</button>
-      <button class="g-btn g-btn-primary" id="take2">Take 2 Coins</button>
-      <span class="g-muted" id="turnLbl">Your turn!</span>
+      <select id="orderSel" class="g-input" style="min-height:38px;">
+        <option value="first">I go FIRST</option>
+        <option value="second">I go SECOND</option>
+      </select>
+      <select id="pileSel" class="g-input" style="min-height:38px;">
+        <option value="9">9 Coins (Classic)</option>
+        <option value="10">10 Coins (Beat the AI!)</option>
+      </select>
     </div>
-    <div id="logBox" class="g-muted g-mt" style="font-family:monospace;font-size:0.84rem;"></div>
+    <div class="g-row">
+      <label class="g-muted" style="font-weight:600;"><input type="checkbox" id="hintChk"> Show Winning Multiples of 3</label>
+      <button class="g-btn g-btn-sm" id="resetBtn">New Game</button>
+    </div>
+  </div>
+
+  <div class="coin-table">
+    <div id="turnBanner" style="font-weight:800;font-size:1.08rem;color:#fde68a;">Your turn — pick 1 or 2 coins!</div>
+    <div class="coins-tray" id="tray"></div>
+    <div class="g-row" style="justify-content:center;">
+      <button class="g-btn g-btn-gold" id="take1">Grab 1 Coin</button>
+      <button class="g-btn g-btn-accent" id="take2">Grab 2 Coins</button>
+    </div>
   </div>
 
   <div id="resBox" class="g-callout g-hidden"></div>
+  <div id="logBox" class="g-panel g-muted" style="font-family:monospace;font-size:0.84rem;">Move log: —</div>
 </div>
 <script src="../assets/js/game-ui.js"></script>
 <script>
 (function(){
-  let coins = 9, over = false, log = [];
-  function renderCoins() {
+  let startN = 9, coins = 9, over = false, log = [];
+  function draw() {
+    const showHint = document.getElementById('hintChk').checked;
     let h = '';
-    for (let i = 0; i < coins; i++) {
-      h += '<span style="display:inline-flex;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde68a,#d97706);border:2px solid #92400e;color:#451a03;font-weight:800;font-size:0.8rem;align-items:center;justify-content:center;">'+(i+1)+'</span>';
+    for (let i = 1; i <= startN; i++) {
+      const gone = i > coins;
+      const safe = showHint && i % 3 === 0;
+      h += `<div class="coin ${gone?'gone':''} ${safe?'safe':''}">${i}</div>`;
     }
-    if (coins === 0) h = '<span class="g-muted">Pile is empty!</span>';
-    document.getElementById('coinVisual').innerHTML = h;
-    document.getElementById('coinsPill').textContent = coins + ' coin' + (coins===1?'':'s') + ' left';
+    document.getElementById('tray').innerHTML = h;
+    document.getElementById('leftPill').textContent = coins + ' coin' + (coins===1?'':'s') + ' left';
     document.getElementById('take1').disabled = over || coins < 1;
     document.getElementById('take2').disabled = over || coins < 2;
   }
-  function endGame(playerWon) {
-    over = true;
-    renderCoins();
-    const res = document.getElementById('resBox');
-    res.className = 'g-callout ' + (playerWon ? 'g-callout-good' : 'g-callout-warn');
-    if (playerWon) {
-      res.innerHTML = '<strong>🎉 YOU BEAT THE MACHINE!</strong> Secret badge <em>"Can You Beat the Machine?"</em> unlocked!<br>Backward-induction secret: always leave a multiple of 3 (6, 3, then 0) for your opponent.';
-      GTGame.notifyParent({ weekId: 'w6', completeStage: 'play', badgeId: 'b_beat_machine', badgeLabel: 'Can You Beat the Machine?' });
-    } else {
-      res.innerHTML = '<strong>The AI won using backward induction!</strong> Notice it always tries to leave you a multiple of 3 coins (6, 3, or 0). Try playing SECOND on 9 coins — or switch to 10 coins as FIRST mover!';
-      GTGame.notifyParent({ weekId: 'w6', completeStage: 'play' });
-    }
+  function finish(youWon) {
+    over = true; draw();
+    const box = document.getElementById('resBox');
+    box.className = 'g-callout ' + (youWon ? 'g-callout-good' : 'g-callout-warn');
+    document.getElementById('turnBanner').textContent = youWon ? '🎉 YOU WIN THE COIN RACE!' : '🤖 AI Wins — Try Finding the Winning Pattern!';
+    box.innerHTML = youWon
+      ? '<strong>🎉 Victory! You beat the optimal AI!</strong> Secret badge <em>Can You Beat the Machine?</em> unlocked. Leaving multiples of 3 (6, 3, 0) guarantees victory!'
+      : '<strong>Backward Induction Secret:</strong> Always leave your opponent a multiple of 3 coins (6, 3, then 0). Switch to <strong>10 coins (go FIRST)</strong> or <strong>9 coins (go SECOND)</strong> to win!';
+    GTGame.notifyParent({ weekId:'w6', completeStage:'play', ...(youWon?{badgeId:'b_beat_machine',badgeLabel:'Can You Beat the Machine?'}:{}) });
   }
-  function aiMove() {
+  function aiTurn() {
     if (over || coins <= 0) return;
     const rem = coins % 3;
-    const take = rem === 0 ? (Math.random() < 0.5 && coins >= 2 ? 2 : 1) : rem;
+    const take = rem === 0 ? (coins >= 2 && Math.random()<0.5 ? 2 : 1) : rem;
     coins -= take;
-    log.push('AI took ' + take + ' → ' + coins + ' left');
-    document.getElementById('logBox').textContent = log.join(' | ');
-    if (coins <= 0) { endGame(false); return; }
-    document.getElementById('turnLbl').textContent = 'Your turn! (' + coins + ' left)';
-    renderCoins();
+    log.push(`AI took ${take} (${coins} left)`);
+    document.getElementById('logBox').textContent = 'Move log: ' + log.join('  →  ');
+    if (coins <= 0) return finish(false);
+    document.getElementById('turnBanner').textContent = `Your turn (${coins} left)!`;
+    draw();
   }
-  function playerMove(n) {
+  function youTurn(n) {
     if (over || n > coins) return;
     coins -= n;
-    log.push('You took ' + n + ' → ' + coins + ' left');
-    document.getElementById('logBox').textContent = log.join(' | ');
-    if (coins <= 0) { endGame(true); return; }
-    renderCoins();
-    document.getElementById('turnLbl').textContent = 'AI thinking...';
-    setTimeout(aiMove, 400);
+    log.push(`You took ${n} (${coins} left)`);
+    document.getElementById('logBox').textContent = 'Move log: ' + log.join('  →  ');
+    if (coins <= 0) return finish(true);
+    draw();
+    document.getElementById('turnBanner').textContent = 'AI is thinking…';
+    setTimeout(aiTurn, 480);
   }
-  function start() {
-    coins = Number(document.getElementById('pileSel').value);
-    over = false; log = [];
-    document.getElementById('logBox').textContent = '';
+  function reset() {
+    startN = Number(document.getElementById('pileSel').value);
+    coins = startN; over = false; log = [];
     document.getElementById('resBox').classList.add('g-hidden');
-    renderCoins();
+    document.getElementById('logBox').textContent = 'Move log: —';
+    draw();
     if (document.getElementById('orderSel').value === 'second') {
-      document.getElementById('turnLbl').textContent = 'AI moves first...';
-      setTimeout(aiMove, 400);
+      document.getElementById('turnBanner').textContent = 'AI goes first…';
+      setTimeout(aiTurn, 480);
     } else {
-      document.getElementById('turnLbl').textContent = 'Your turn!';
+      document.getElementById('turnBanner').textContent = 'Your turn — pick 1 or 2 coins!';
     }
   }
-  document.getElementById('take1').addEventListener('click', ()=>playerMove(1));
-  document.getElementById('take2').addEventListener('click', ()=>playerMove(2));
-  document.getElementById('startBtn').addEventListener('click', start);
-  start();
+  document.getElementById('take1').addEventListener('click', () => youTurn(1));
+  document.getElementById('take2').addEventListener('click', () => youTurn(2));
+  document.getElementById('resetBtn').addEventListener('click', reset);
+  document.getElementById('hintChk').addEventListener('change', draw);
+  reset();
 })();
 </script>
 </body>

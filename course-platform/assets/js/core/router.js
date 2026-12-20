@@ -1,20 +1,27 @@
-/* Lightweight Hash-Based SPA Router */
+/* Dual-mode Router: Clean History URLs on http://localhost:3000, Hash URLs on file:// */
 (function (global) {
-  function parseHash() {
-    const raw = (global.location.hash || '#/').replace(/^#/, '');
-    const [pathPart, queryPart] = raw.split('?');
-    const parts = pathPart.split('/').filter(Boolean);
-    const params = {};
-    if (queryPart) {
-      new URLSearchParams(queryPart).forEach((v, k) => { params[k] = v; });
+  const isHTTP = location.protocol === 'http:' || location.protocol === 'https:';
+
+  function parse() {
+    let raw = isHTTP ? location.pathname : (location.hash || '#/').replace(/^#/, '');
+    if (!raw || raw === '/') return { path: '/', parts: [] };
+    const clean = raw.split('?')[0].replace(/\/+$/, '');
+    const parts = clean.split('/').filter(Boolean);
+    return { path: '/' + parts.join('/'), parts };
+  }
+
+  function go(routePath) {
+    const p = routePath.startsWith('/') ? routePath : '/' + routePath;
+    if (isHTTP) {
+      if (location.pathname !== p) history.pushState({}, '', p);
+      if (typeof global.onGTRoute === 'function') global.onGTRoute();
+    } else {
+      location.hash = '#' + p;
     }
-    return { path: '/' + parts.join('/'), parts, params };
   }
 
-  function go(hash) {
-    if (global.GTSfx) global.GTSfx.nav();
-    global.location.hash = hash;
-  }
+  if (isHTTP) global.addEventListener('popstate', () => { if (typeof global.onGTRoute === 'function') global.onGTRoute(); });
+  else global.addEventListener('hashchange', () => { if (typeof global.onGTRoute === 'function') global.onGTRoute(); });
 
-  global.GTRouter = { parseHash, go };
+  global.GTRouter = { parse, go, isHTTP };
 })(window);

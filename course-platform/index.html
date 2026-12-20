@@ -1,162 +1,75 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Stratego Lab — Playing to Learn: Game Theory</title>
-  <meta name="description" content="Modern interactive Game Theory learning studio with 10 playable simulations, 8 strategy labs, analytics, and Moodle integration.">
-  <link rel="stylesheet" href="assets/css/app.css">
+  <title>Stratego Lab — Game Theory Learning Platform</title>
+  <link rel="stylesheet" href="/assets/css/app.css" id="mainCss">
 </head>
 <body>
-  <!-- Ambient Floating Gradient Orbs + Confetti FX Canvas -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-  </div>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <div class="app-shell">
-    <!-- Persistent Left App Sidebar -->
-    <aside class="sidebar" aria-label="Primary navigation">
-      <div class="brand-lockup" data-go="#/">
-        <div class="brand-logo">SL</div>
-        <div>
-          <div class="brand-name">Stratego Lab</div>
-          <div class="brand-sub">IS 4000 · Game Theory</div>
-        </div>
+  <!-- Simple, Calm, 5-Item Educational Platform Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" data-go="/">
+        <div class="brand-mark">GT</div>
+        <span>Stratego Lab</span>
       </div>
 
-      <div class="side-section-label">Workspace</div>
-      <nav class="side-nav">
-        <button class="side-link" data-nav="home" data-go="#/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-          <span>Dashboard</span>
-        </button>
-        <button class="side-link" data-nav="path" data-go="#/path">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/></svg>
-          <span>Skill Path</span>
-          <span class="pill-count">8W</span>
-        </button>
-        <button class="side-link" data-nav="arcade" data-go="#/arcade">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4m-2-2v4m8-1h.01M18 11h.01"/></svg>
-          <span>Game Arcade</span>
-          <span class="pill-count">18</span>
-        </button>
-        <button class="side-link" data-nav="analytics" data-go="#/analytics">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
-          <span>Analytics</span>
-        </button>
-        <button class="side-link" data-nav="library" data-go="#/library">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>PDF Library</span>
-          <span class="pill-count">10</span>
-        </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-btn" data-nav="home" data-go="/">Home</button>
+        <button class="nav-btn" data-nav="curriculum" data-go="/curriculum">Curriculum</button>
+        <button class="nav-btn" data-nav="arcade" data-go="/arcade">Arcade</button>
+        <button class="nav-btn" data-nav="progress" data-go="/progress">My Progress</button>
+        <button class="nav-btn" data-nav="resources" data-go="/resources">Resources</button>
       </nav>
 
-      <div class="side-section-label">Quick Launch</div>
-      <nav class="side-nav">
-        <button class="side-link" data-launch="games/w5-tit-for-tat-tournament.html" data-title="Tit-for-Tat Tournament">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          <span>Tit-for-Tat</span>
+      <div class="header-actions">
+        <button class="api-badge" id="apiBadge" data-go="/api-explorer" title="Inspect REST API paths">
+          <span class="api-dot"></span><span id="apiTxt">Offline Mode</span>
         </button>
-        <button class="side-link" data-launch="tools/w2-best-response-matrix.html" data-title="Best-Response Matrix Lab">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>
-          <span>Matrix Lab</span>
-        </button>
-        <button class="side-link" data-launch="games/w8-guard-the-servers.html" data-title="Guard the Servers">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Guard Servers</span>
-        </button>
-      </nav>
-
-      <div class="side-footer">
-        <div class="xp-mini-card">
-          <div class="xp-mini-top"><span id="sideLvl">Level 1</span><span id="sideXPPct" class="muted">0 / 500 XP</span></div>
-          <div class="bar"><i id="sideXPBar" style="width:0%"></i></div>
-        </div>
-        <div class="small muted" style="text-align:center;">Group 01 · Offline-Ready App</div>
+        <button class="btn btn-outline btn-sm" id="demoBtn">Demo Data</button>
       </div>
-    </aside>
-
-    <!-- Main Column -->
-    <div class="app-main">
-      <header class="topbar">
-        <button class="search-trigger" id="searchBtn" aria-label="Open quick search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span>Jump to any week, game or lab…</span>
-          <kbd>⌘K</kbd>
-        </button>
-        <div class="topbar-right">
-          <span class="hud-chip streak hide-sm" id="hudStreak">🔥 1d</span>
-          <span class="hud-chip xp hide-sm" id="hudXP">⚡ 0 XP</span>
-          <button class="icon-btn on" id="sfxBtn" title="Toggle sound effects" aria-label="Toggle sound effects">🔊</button>
-          <button class="icon-btn" id="themeBtn" title="Switch dark/light theme" aria-label="Switch theme">☀️</button>
-          <button class="demo-btn" id="demoBtn" title="Load rich demo learner profile for presentation">Demo Mode</button>
-        </div>
-      </header>
-
-      <main class="view-root" id="viewRoot"></main>
     </div>
-  </div>
+  </header>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <button class="m-nav-btn" data-nav="home" data-go="#/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home
-    </button>
-    <button class="m-nav-btn" data-nav="path" data-go="#/path">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/></svg>Path
-    </button>
-    <button class="m-nav-btn" data-nav="arcade" data-go="#/arcade">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4m-2-2v4m8-1h.01M18 11h.01"/></svg>Arcade
-    </button>
-    <button class="m-nav-btn" data-nav="analytics" data-go="#/analytics">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>Stats
-    </button>
-    <button class="m-nav-btn" data-nav="library" data-go="#/library">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>PDFs
-    </button>
-  </nav>
+  <main class="page-wrap" id="appRoot"></main>
 
-  <!-- Theatre Modal for Playing Any Game / Lab -->
-  <div class="modal-backdrop hidden" id="theatreModal" role="dialog" aria-modal="true" aria-labelledby="theatreTitle">
-    <div class="modal-panel">
-      <div class="modal-hdr">
-        <strong id="theatreTitle" style="font-size:1.05rem;">Interactive Simulation</strong>
-        <div class="flex gap-1">
-          <a class="btn btn-surface btn-sm" id="theatreExt" href="#" target="_blank">Fullscreen ↗</a>
-          <button class="btn btn-brand btn-sm" id="theatreClose">Close ✕</button>
-        </div>
-      </div>
-      <iframe class="modal-frame" id="theatreFrame" title="Simulation theatre"></iframe>
-    </div>
-  </div>
+  <footer class="site-footer">
+    <strong>Stratego Lab</strong> · IS 4000 Educational Technology · Group 01 · B.Sc. (Hons) IT &amp; Management
+    · <a href="javascript:void(0)" data-go="/api-explorer">API Endpoints</a>
+  </footer>
 
-  <!-- Command Palette Modal (Cmd/Ctrl + K) -->
-  <div class="modal-backdrop hidden" id="cmdModal" role="dialog" aria-modal="true">
-    <div class="cmd-panel">
-      <input class="cmd-input" id="cmdInput" type="text" placeholder="Type a week, game, lab or view… (Esc to close)">
-      <div class="cmd-list" id="cmdList"></div>
-    </div>
-  </div>
+  <div id="toast-root"></div>
 
-  <div id="toast-stack"></div>
-
-  <!-- Scripts (ordered cleanly for zero-bundler offline file:// compatibility) -->
-  <script src="assets/js/course-data.js"></script>
-  <script src="assets/js/quiz-data.js"></script>
-  <script src="assets/js/game-ui.js"></script>
-  <script src="assets/js/core/sfx.js"></script>
-  <script src="assets/js/core/fx.js"></script>
-  <script src="assets/js/core/router.js"></script>
-  <script src="assets/js/store.js"></script>
-  <script src="assets/js/views/dashboard.js"></script>
-  <script src="assets/js/views/skillpath.js"></script>
-  <script src="assets/js/views/arcade.js"></script>
-  <script src="assets/js/views/lesson-view.js"></script>
-  <script src="assets/js/views/analytics.js"></script>
-  <script src="assets/js/views/library.js"></script>
-  <script src="assets/js/app.js"></script>
+  <!-- Ensure assets load on both http://localhost:3000 AND direct file:// -->
+  <script>
+    (function(){
+      const isHTTP = location.protocol === 'http:' || location.protocol === 'https:';
+      const prefix = isHTTP ? '/' : '';
+      if (!isHTTP) document.getElementById('mainCss').href = 'assets/css/app.css';
+      const scripts = [
+        'assets/js/course-data.js',
+        'assets/js/quiz-data.js',
+        'assets/js/game-ui.js',
+        'assets/js/core/sfx.js',
+        'assets/js/core/fx.js',
+        'assets/js/core/router.js',
+        'assets/js/api/client.js',
+        'assets/js/store.js',
+        'assets/js/views/dashboard.js',
+        'assets/js/views/skillpath.js',
+        'assets/js/views/arcade.js',
+        'assets/js/views/lesson-view.js',
+        'assets/js/views/analytics.js',
+        'assets/js/views/library.js',
+        'assets/js/app.js'
+      ];
+      scripts.forEach(s => {
+        document.write('<script src="' + prefix + s + '"><\/script>');
+      });
+    })();
+  </script>
 </body>
 </html>

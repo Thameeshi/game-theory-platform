@@ -4,101 +4,84 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>W2: The Canteen Meet-up</title>
   <link rel="stylesheet" href="../assets/css/game-shared.css">
+  <style>
+    .map-spot { cursor: pointer; transition: transform 0.15s; transform-box: fill-box; transform-origin: center; }
+    .map-spot:hover { transform: scale(1.06); }
+  </style>
 </head>
 <body>
 <div class="game-shell">
   <div class="game-header">
     <div>
-      <span class="game-tag">Week 2 · Play (Coordination &amp; Focal Points)</span>
+      <span class="game-tag">Week 2 · Campus Coordination Game</span>
       <h1>The Canteen Meet-up</h1>
-      <p>You and an anonymous classmate must meet on campus without talking. Score +10 if you pick the exact same spot!</p>
+      <p>Click a spot on the <strong>campus map</strong> to meet an anonymous classmate at 12:30 PM — no chatting allowed!</p>
     </div>
     <span class="g-pill" id="scorePill">Matches: 0 / 0</span>
   </div>
 
-  <div class="g-panel">
-    <p style="margin:0 0 0.65rem;font-weight:600;">Choose where to meet at 12:30 PM (no chat allowed):</p>
-    <div class="g-grid-2" id="placeGrid">
-      <button class="g-btn g-btn-primary" data-place="Canteen">Canteen</button>
-      <button class="g-btn g-btn-primary" data-place="Library">Library</button>
-      <button class="g-btn g-btn-primary" data-place="Main Gate">Main Gate</button>
-      <button class="g-btn g-btn-primary" data-place="Auditorium">Auditorium</button>
-    </div>
-    <div class="g-row g-mt">
-      <label class="g-muted"><input type="checkbox" id="showMatrixChk"> Reveal 4×4 Coordination Payoff Matrix</label>
-      <button class="g-btn g-btn-sm" id="resetBtn">Reset Stats</button>
-    </div>
+  <div style="border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;background:#e2e8f0;">
+    <svg viewBox="0 0 680 300" width="100%" style="display:block;">
+      <!-- Campus lawn & walkways -->
+      <rect width="680" height="300" fill="#dcfce7"/>
+      <path d="M 170 85 L 510 85 L 510 215 L 170 215 Z" fill="none" stroke="#e2e8f0" stroke-width="26" stroke-linejoin="round"/>
+      <path d="M 340 20 L 340 280" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="340" cy="150" r="32" fill="#86efac" stroke="#ffffff" stroke-width="4"/>
+      <text x="340" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">12:30 PM</text>
+
+      <!-- 4 Clickable Campus Spots -->
+      <g class="map-spot" data-place="Canteen">
+        <rect x="85" y="42" width="170" height="84" rx="14" fill="#f59e0b" stroke="#ffffff" stroke-width="4"/>
+        <text x="170" y="79" text-anchor="middle" font-size="24">🍛</text>
+        <text x="170" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">CANTEEN</text>
+      </g>
+      <g class="map-spot" data-place="Library">
+        <rect x="425" y="42" width="170" height="84" rx="14" fill="#2563eb" stroke="#ffffff" stroke-width="4"/>
+        <text x="510" y="79" text-anchor="middle" font-size="24">📚</text>
+        <text x="510" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">LIBRARY</text>
+      </g>
+      <g class="map-spot" data-place="Main Gate">
+        <rect x="85" y="174" width="170" height="84" rx="14" fill="#0d9488" stroke="#ffffff" stroke-width="4"/>
+        <text x="170" y="211" text-anchor="middle" font-size="24">🚪</text>
+        <text x="170" y="238" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">MAIN GATE</text>
+      </g>
+      <g class="map-spot" data-place="Auditorium">
+        <rect x="425" y="174" width="170" height="84" rx="14" fill="#6366f1" stroke="#ffffff" stroke-width="4"/>
+        <text x="510" y="211" text-anchor="middle" font-size="24">🎭</text>
+        <text x="510" y="238" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">AUDITORIUM</text>
+      </g>
+    </svg>
   </div>
 
   <div id="outBox" class="g-callout g-hidden"></div>
-  <div id="matrixBox" class="g-hidden g-mt"></div>
   <div id="statsBox" class="g-mt"></div>
+  <div class="g-row g-mt">
+    <button class="g-btn g-btn-sm" id="resetBtn">Reset Stats</button>
+  </div>
 </div>
 <script src="../assets/js/game-ui.js"></script>
 <script>
 (function(){
   const places = ['Canteen', 'Library', 'Main Gate', 'Auditorium'];
-  // Focal-point weighted anonymous peer distribution (lunchtime canteen is most salient!)
-  const weights = [0.46, 0.24, 0.20, 0.10];
+  const w = [0.46, 0.24, 0.20, 0.10];
   let rounds = 0, matches = 0, counts = { Canteen:0, Library:0, 'Main Gate':0, Auditorium:0 };
-
-  function samplePeer() {
-    let r = Math.random(), acc = 0;
-    for (let i = 0; i < places.length; i++) {
-      acc += weights[i];
-      if (r <= acc) return places[i];
-    }
-    return 'Canteen';
-  }
-
-  function renderMatrix(you, peer) {
-    let h = '<table class="matrix"><tr><th>You \\ Partner</th>' + places.map(p=>'<th>'+p+'</th>').join('') + '</tr>';
-    places.forEach(r => {
-      h += '<tr><th>' + r + '</th>';
-      places.forEach(c => {
-        const isMatch = r === c;
-        const isSel = r === you && c === peer;
-        const cls = isSel ? (isMatch ? 'cell-hi' : 'cell-sel') : (isMatch ? 'cell-eq' : '');
-        h += '<td class="'+cls+'">' + (isMatch ? '(10, 10)' : '(0, 0)') + '</td>';
-      });
-      h += '</tr>';
-    });
-    h += '</table><p class="g-muted">All 4 diagonal cells (blue outline) are pure-strategy Nash equilibria — neither student gains by switching spots alone.</p>';
-    document.getElementById('matrixBox').innerHTML = h;
-  }
-
-  function renderStats() {
-    if (rounds === 0) { document.getElementById('statsBox').innerHTML = ''; return; }
-    const data = places.map((p,i)=>({ label: p.replace(' ','\n'), value: counts[p], color: i===0?'#0d9488':'#1e3a5f' }));
-    document.getElementById('statsBox').innerHTML = '<h3 style="margin:0.4rem 0;font-size:0.95rem;color:#1e3a5f;">Anonymous Partner Choices Observed</h3>' + GTGame.svgBarChart(data, { width: 520, height: 160 });
-  }
-
-  document.querySelectorAll('[data-place]').forEach(btn => {
-    btn.addEventListener('click', function(){
-      const you = btn.getAttribute('data-place');
-      const peer = samplePeer();
-      rounds++;
-      counts[peer]++;
-      const ok = you === peer;
-      if (ok) matches++;
-      document.getElementById('scorePill').textContent = 'Matches: ' + matches + ' / ' + rounds;
-      const out = document.getElementById('outBox');
-      out.className = 'g-callout ' + (ok ? 'g-callout-good' : 'g-callout-warn');
-      out.innerHTML = '<strong>You picked ' + you + ' · Partner picked ' + peer + ' → ' + (ok ? 'MATCH! (+10 pts each)' : 'MISSED (0 pts each)') + '</strong><br>' +
-        'Notice why <strong>Canteen</strong> often acts as a <em>focal point</em> (Schelling point) at 12:30 PM: shared habits help strangers align without talking.';
-      renderMatrix(you, peer);
-      renderStats();
-      GTGame.notifyParent({ weekId: 'w2', completeStage: 'play' });
-    });
-  });
-
-  document.getElementById('showMatrixChk').addEventListener('change', function(e){
-    document.getElementById('matrixBox').classList.toggle('g-hidden', !e.target.checked);
-    if (e.target.checked && rounds === 0) renderMatrix('', '');
-  });
-  document.getElementById('resetBtn').addEventListener('click', function(){
-    rounds = 0; matches = 0;
-    counts = { Canteen:0, Library:0, 'Main Gate':0, Auditorium:0 };
+  function sample(){ let r=Math.random(), a=0; for(let i=0;i<4;i++){a+=w[i]; if(r<=a) return places[i];} return 'Canteen'; }
+  document.querySelectorAll('[data-place]').forEach(el => el.addEventListener('click', () => {
+    const you = el.getAttribute('data-place'), peer = sample();
+    rounds++; counts[peer]++;
+    const ok = you === peer; if (ok) matches++;
+    document.getElementById('scorePill').textContent = `Matches: ${matches} / ${rounds}`;
+    const out = document.getElementById('outBox');
+    out.className = 'g-callout ' + (ok ? 'g-callout-good' : 'g-callout-warn');
+    out.innerHTML = `<strong>You: ${you}  ·  Partner: ${peer}  →  ${ok ? '🎉 MATCH! (+10 pts each)' : 'Missed! (0 pts each)'}</strong><br>At 12:30 PM, <strong>Canteen</strong> is a natural <em>focal point</em> (Schelling point) — shared habits help people coordinate without talking!`;
+    document.getElementById('statsBox').innerHTML = GTGame.svgBarChart(
+      places.map((p,i)=>({ label:p, value:counts[p], color:['#f59e0b','#2563eb','#0d9488','#6366f1'][i] })),
+      { width: 540, height: 155 }
+    );
+    GTGame.notifyParent({ weekId:'w2', completeStage:'play' });
+  }));
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    rounds=0; matches=0; counts={ Canteen:0, Library:0, 'Main Gate':0, Auditorium:0 };
     document.getElementById('scorePill').textContent = 'Matches: 0 / 0';
     document.getElementById('outBox').classList.add('g-hidden');
     document.getElementById('statsBox').innerHTML = '';

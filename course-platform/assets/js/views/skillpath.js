@@ -1,68 +1,46 @@
-/* View: Interactive Skill Path Map (Duolingo / Brilliant inspired) */
+/* View: Clean 8-Week Curriculum Roadmap */
 (function (global) {
   const CORE = ['play', 'reflect', 'learn', 'practice', 'discuss'];
 
   function render(root) {
     const C = global.GT_COURSE;
     const s = GTStore.load();
-    let currentFound = false;
-
-    const rows = C.weeks.map((w, idx) => {
-      const wd = CORE.filter(k => s.completedStages[w.id + ':' + k]).length;
-      const done = wd === 5;
-      const isCurrent = !done && !currentFound;
-      if (isCurrent) currentFound = true;
-      const leftSide = idx % 2 === 0;
-      const cardHTML = `
-        <article class="glass-card interactive path-card" data-go="#/week/${w.id}">
-          <img src="${GTStore.topicArt(w.num)}" alt="Week ${w.num}">
-          <div>
-            <div class="tag-row mb-1">
-              <span class="tag ${done?'emerald':isCurrent?'gold':'teal'}">${done ? 'Completed' : isCurrent ? 'Up Next' : 'Week ' + w.num}</span>
-              <span class="tag">${w.totalMinutes} min</span>
-            </div>
-            <h3 style="margin:0 0 0.25rem;font-size:0.98rem;font-weight:800;">${GTGame.esc(w.title)}</h3>
-            <p class="small muted" style="margin:0 0 0.4rem;">Game: <strong>${GTGame.esc(w.game.title)}</strong></p>
-            <div class="mini-progress"><i style="width:${Math.round((wd/5)*100)}%"></i></div>
-          </div>
-        </article>`;
-
-      return `
-        <div class="path-row">
-          ${leftSide ? cardHTML : '<div class="path-spacer"></div>'}
-          <button class="path-node-btn ${done?'done':isCurrent?'current':''}" data-go="#/week/${w.id}" title="Open Week ${w.num}">
-            ${done ? '✓' : 'W' + w.num}
-          </button>
-          ${leftSide ? '<div class="path-spacer"></div>' : cardHTML}
-        </div>`;
-    }).join('');
+    const prefix = GTRouter.isHTTP ? '/' : '';
 
     root.innerHTML = `
-      <div class="section-hdr" style="margin-top:0.2rem;">
-        <div>
-          <h2 style="font-size:1.65rem;">Interactive Learning Path</h2>
-          <p>Follow the progression from Foundations (Remember/Understand) to Cybersecurity &amp; Capstone (Evaluate/Create).</p>
-        </div>
-        <div class="tag-row">
-          <span class="tag emerald">✓ Completed</span>
-          <span class="tag gold">● Active Focus</span>
-          <span class="tag teal">5 Major Topics → 8 Weeks</span>
-        </div>
+      <div class="breadcrumb"><button data-go="/">Home</button><span class="sep">/</span><span>Curriculum</span></div>
+      <div class="section-head" style="margin-top:0;">
+        <div><h2 style="font-size:1.65rem;">Course Curriculum (8 Weeks)</h2><p>5 major topics sequenced from foundational intuition to real-world IT &amp; business strategy.</p></div>
+        <span class="chip chip-teal">100% Assessment · 6 CLOs</span>
       </div>
 
-      <div class="glass-card mb-2" style="padding:1rem;">
-        <img src="assets/svg/course-map.svg" alt="Curriculum roadmap diagram" style="border-radius:12px;">
+      <div class="card mb-2" style="padding:1rem;">
+        <img src="${prefix}assets/svg/course-map.svg" alt="8-Week course roadmap">
       </div>
 
-      <div class="path-wrap">
-        <div class="path-track">
-          <div class="path-spine"></div>
-          ${rows}
-        </div>
+      <div class="grid g-2">
+        ${C.weeks.map(w => {
+          const wd = CORE.filter(k => s.completedStages[w.id + ':' + k]).length;
+          return `
+            <div class="card card-link" data-go="/lessons/${w.num}" style="display:flex;gap:1rem;align-items:center;">
+              <img src="${prefix}${GTStore.topicArt(w.num)}" alt="Week ${w.num}" style="width:118px;height:86px;object-fit:cover;border-radius:10px;flex-shrink:0;">
+              <div style="flex:1;min-width:0;">
+                <div class="flex gap-1 items-center flex-wrap mb-1">
+                  <span class="chip ${wd===5?'chip-green':'chip-teal'}">${wd===5 ? '✓ Complete' : 'Week ' + w.num}</span>
+                  <span class="chip">${w.totalMinutes} min</span>
+                  <span class="chip">CLOs ${w.clos.join(', ')}</span>
+                </div>
+                <h3 style="margin:0 0 0.2rem;font-size:1.03rem;color:var(--navy);">${GTGame.esc(w.title)}</h3>
+                <p class="small muted" style="margin:0 0 0.45rem;">Game: <strong>${GTGame.esc(w.game.title)}</strong></p>
+                <div class="pbar"><i style="width:${Math.round((wd/5)*100)}%"></i></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
       </div>
     `;
   }
 
   global.GTViews = global.GTViews || {};
-  global.GTViews.path = render;
+  global.GTViews.curriculum = render;
 })(window);

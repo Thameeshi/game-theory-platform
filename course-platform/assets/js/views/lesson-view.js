@@ -1,376 +1,194 @@
-/* View: Interactive 5-Stage Lesson Studio */
+/* View: Clean 5-Step Lesson Page (/lessons/1 .. /lessons/8) */
 (function (global) {
   let activeStage = 'play';
   let lastWeekId = null;
-
   const STAGES = [
-    { key: 'play', label: '1. Play' },
-    { key: 'reflect', label: '2. Reflect' },
-    { key: 'learn', label: '3. Learn' },
-    { key: 'practice', label: '4. Practice & Quiz' },
-    { key: 'discuss', label: '5. Discuss & Fun' }
+    ['play', '1. Play'], ['reflect', '2. Reflect'], ['learn', '3. Learn'], ['practice', '4. Practice & Quiz'], ['discuss', '5. Discuss']
   ];
 
-  function renderQuizWidget(quizKey) {
-    const Q = global.GT_QUIZZES;
-    const qz = Q[quizKey];
+  function renderQuiz(quizKey) {
+    const qz = global.GT_QUIZZES[quizKey];
     if (!qz) return '';
-    const state = GTStore.load();
-    const rec = state.quizScores[quizKey];
-    let h = `<div class="glass-card mt-2" id="qz-${quizKey}">
+    const rec = GTStore.load().quizScores[quizKey];
+    return `<div class="card mt-2">
       <div class="flex justify-between items-center flex-wrap gap-1 mb-1">
-        <h3 style="margin:0;font-size:1.05rem;">${GTGame.esc(qz.title)}</h3>
-        <span class="tag">${qz.questions.length} Qs · ${qz.timeLimitMin} min${qz.retakes ? ' · 2 attempts' : ' · 1 attempt'}</span>
-      </div>`;
-    if (rec) h += `<p class="small" style="color:var(--emerald);font-weight:700;margin:0 0 0.75rem;">Best score: ${rec.best} / ${rec.total} (Attempts: ${rec.attempts})</p>`;
-    qz.questions.forEach((item, idx) => {
-      h += `<div class="quiz-item">
-        <p style="margin:0 0 0.35rem;font-weight:700;">${idx + 1}. ${GTGame.esc(item.q)}</p>
-        ${item.opts.map((o, oi) => `<label class="quiz-opt"><input type="radio" name="${quizKey}_q${idx}" value="${oi}"> <span>${GTGame.esc(o)}</span></label>`).join('')}
-        <div id="${quizKey}_fb${idx}"></div>
-      </div>`;
-    });
-    h += `<button class="btn btn-brand" data-submit-quiz="${quizKey}">Submit Quiz &amp; Instant Feedback</button>
-      <div id="${quizKey}_sum" class="mt-1"></div></div>`;
-    return h;
+        <h3 style="margin:0;color:var(--navy);">${GTGame.esc(qz.title)}</h3>
+        <span class="chip">${qz.questions.length} Qs · ${qz.timeLimitMin} min</span>
+      </div>
+      ${rec ? `<p class="small" style="color:var(--green);font-weight:700;margin:0 0 0.7rem;">Best Score: ${rec.best}/${rec.total} (${rec.attempts} attempt${rec.attempts===1?'':'s'})</p>` : ''}
+      ${qz.questions.map((it, i) => `
+        <div class="quiz-card">
+          <div style="font-weight:700;">${i + 1}. ${GTGame.esc(it.q)}</div>
+          ${it.opts.map((o, oi) => `<label class="quiz-opt"><input type="radio" name="${quizKey}_${i}" value="${oi}"> <span>${GTGame.esc(o)}</span></label>`).join('')}
+          <div id="${quizKey}_fb_${i}"></div>
+        </div>`).join('')}
+      <button class="btn btn-primary" data-quiz="${quizKey}">Submit Answers &amp; Check</button>
+      <div id="${quizKey}_sum" class="mt-1"></div>
+    </div>`;
   }
 
-  function render(root, weekId) {
+  function render(root, weekNumOrId) {
     const C = global.GT_COURSE;
-    const Q = global.GT_QUIZZES;
-    const idx = Math.max(0, C.weeks.findIndex(w => w.id === weekId));
+    const idx = Math.max(0, C.weeks.findIndex(w => w.id === weekNumOrId || String(w.num) === String(weekNumOrId)));
     const W = C.weeks[idx];
     if (lastWeekId !== W.id) { activeStage = 'play'; lastWeekId = W.id; }
     const s = GTStore.load();
-    const doneCount = STAGES.filter(st => s.completedStages[W.id + ':' + st.key]).length;
-    const prev = C.weeks[idx - 1];
-    const next = C.weeks[idx + 1];
+    const prefix = GTRouter.isHTTP ? '/' : '';
+    const gameHref = GTRouter.isHTTP ? '/games/' + W.game.url.split('/').pop().replace('.html','') : W.game.url;
+    const toolHref = GTRouter.isHTTP ? '/labs/' + W.tool.url.split('/').pop().replace('.html','') : W.tool.url;
+    const prev = C.weeks[idx - 1], next = C.weeks[idx + 1];
 
-    const stageContent = buildStageHTML(W, s);
+    let bodyHTML = '';
+    if (activeStage === 'play') {
+      bodyHTML = `
+        <div class="card mb-2">
+          <div class="flex justify-between items-center flex-wrap gap-1 mb-1">
+            <div><h2 style="margin:0;color:var(--navy);font-size:1.2rem;">${GTGame.esc(W.game.title)}</h2><p class="small muted" style="margin:0;">${GTGame.esc(W.game.desc)}</p></div>
+            <div class="flex gap-1">
+              <a class="btn btn-outline btn-sm" href="${gameHref}">Open Fullscreen ↗</a>
+              <button class="btn btn-teal btn-sm" id="markDone">Mark Complete ✓</button>
+            </div>
+          </div>
+          <div class="embed-box"><iframe src="${prefix}${W.game.url}" title="${GTGame.esc(W.game.title)}"></iframe></div>
+        </div>
+        ${W.secondaryGame ? `<div class="card"><div class="flex justify-between items-center flex-wrap gap-1 mb-1"><div><h3 style="margin:0;color:var(--navy);">Bonus: ${GTGame.esc(W.secondaryGame.title)}</h3></div><a class="btn btn-outline btn-sm" href="${GTRouter.isHTTP ? '/games/' + W.secondaryGame.url.split('/').pop().replace('.html','') : W.secondaryGame.url}">Open Fullscreen ↗</a></div><div class="embed-box"><iframe src="${prefix}${W.secondaryGame.url}" title="${GTGame.esc(W.secondaryGame.title)}"></iframe></div></div>` : ''}`;
+    } else if (activeStage === 'reflect') {
+      const jr = W.journal ? (s.journals[W.journal.id] || { text: '' }) : null;
+      bodyHTML = `<div class="card">
+        <h2 style="margin-top:0;color:var(--navy);">Reflection Questions</h2>
+        <ul style="padding-left:1.2rem;line-height:1.7;">${W.reflectPrompts.map(p => `<li>${GTGame.esc(p)}</li>`).join('')}</ul>
+        ${W.journal ? `
+          <div class="field mt-2"><label>${GTGame.esc(W.journal.title)}</label><p class="small muted">${GTGame.esc(W.journal.prompt)}</p><textarea id="journalTxt" class="input" placeholder="150–200 words…">${GTGame.esc(jr.text)}</textarea></div>
+          <button class="btn btn-primary" id="saveJournal">Submit Journal</button>
+        ` : `<button class="btn btn-teal mt-1" id="markDone">Mark Reflection Done ✓</button>`}
+      </div>`;
+    } else if (activeStage === 'learn') {
+      bodyHTML = `<div class="grid g-2">
+        <div class="card">
+          <span class="chip chip-teal">Video Summary (${W.video.length})</span>
+          <h2 style="margin:0.5rem 0;color:var(--navy);font-size:1.18rem;">${GTGame.esc(W.video.title)}</h2>
+          <p class="small">${GTGame.esc(W.video.transcriptSummary)}</p>
+          <div class="flex gap-1 flex-wrap mt-2">
+            <a class="btn btn-primary btn-sm" href="${prefix}${W.pdf}" target="_blank">Download Low-Data PDF</a>
+            <button class="btn btn-teal btn-sm" id="markDone">Mark Complete ✓</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--navy);">Key Takeaways</h3>
+          <ul style="padding-left:1.2rem;margin:0;">${W.notes.map(n => `<li style="margin-bottom:0.55rem;font-size:0.92rem;">${GTGame.esc(n)}</li>`).join('')}</ul>
+        </div>
+      </div>`;
+    } else if (activeStage === 'practice') {
+      bodyHTML = `<div class="card mb-2">
+        <div class="flex justify-between items-center flex-wrap gap-1 mb-1">
+          <div><h2 style="margin:0;color:var(--navy);font-size:1.2rem;">${GTGame.esc(W.tool.title)}</h2><p class="small muted" style="margin:0;">${GTGame.esc(W.tool.desc)}</p></div>
+          <a class="btn btn-outline btn-sm" href="${toolHref}">Open Fullscreen ↗</a>
+        </div>
+        <div class="embed-box"><iframe src="${prefix}${W.tool.url}" title="${GTGame.esc(W.tool.title)}" style="height:520px;"></iframe></div>
+      </div>
+      ${W.recapQuizId ? renderQuiz(W.recapQuizId) : ''}
+      ${W.diagnosticId ? renderQuiz(W.diagnosticId) : ''}
+      ${W.quizId ? renderQuiz(W.quizId) : ''}
+      ${W.midtestId ? renderQuiz(W.midtestId) : ''}`;
+    } else {
+      const posts = s.forums[W.id] || [];
+      bodyHTML = `<div class="grid g-2">
+        <div class="card">
+          <h2 style="margin-top:0;color:var(--navy);font-size:1.18rem;">Discussion Forum</h2>
+          <p class="small" style="background:var(--teal-soft);padding:0.75rem;border-radius:10px;margin:0 0 0.85rem;">${GTGame.esc(W.forumPrompt)}</p>
+          <div class="field"><textarea id="forumMsg" class="input" placeholder="Write your post or peer reply…"></textarea></div>
+          <button class="btn btn-primary btn-sm" id="postForum">Post Message</button>
+          <div class="mt-2">${posts.map(p => `<div style="padding:0.65rem 0;border-top:1px solid var(--border);"><strong>${GTGame.esc(p.author)}</strong> <span class="small muted">· ${p.ts}</span><p class="small" style="margin:0.2rem 0 0;">${GTGame.esc(p.text)}</p></div>`).join('') || '<p class="small muted">No posts yet.</p>'}</div>
+        </div>
+        <div class="card">
+          <span class="chip chip-amber">Enjoyment Activity</span>
+          <h3 style="color:var(--navy);margin:0.5rem 0 0.4rem;">${GTGame.esc(W.enjoyment.title)}</h3>
+          <p class="small muted">${GTGame.esc(W.enjoyment.desc || 'Light-hearted weekly activity to keep learning fun!')}</p>
+          <button class="btn btn-teal btn-sm mt-2" id="markDone">Mark Week ${W.num} Discuss Done ✓</button>
+        </div>
+      </div>`;
+    }
 
     root.innerHTML = `
-      <div class="lesson-hero">
-        <img src="${GTStore.topicArt(W.num)}" alt="Week ${W.num} artwork">
-        <div class="scrim"></div>
-        <div class="lesson-hero-inner">
-          <div>
-            <div class="tag-row mb-1">
-              <span class="tag teal" style="background:rgba(20,184,166,0.25);color:#5eead4;">Week ${W.num} · ${GTGame.esc(W.majorTopic)}</span>
-              <span class="tag" style="background:rgba(255,255,255,0.12);color:#fff;">${W.totalMinutes} min</span>
-              <span class="tag gold" style="background:rgba(245,158,11,0.25);color:#fde68a;">CLOs ${W.clos.join(', ')}</span>
-            </div>
-            <h1 style="margin:0 0 0.25rem;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:900;">${GTGame.esc(W.title)}</h1>
-            <p style="margin:0;color:#cbd5e1;font-size:0.92rem;max-width:65ch;">${GTGame.esc(W.aim)}</p>
-          </div>
-          <div class="flex gap-1 flex-wrap">
-            <a class="btn btn-glass btn-sm" href="${W.pdf}" target="_blank">📄 Low-Data PDF</a>
-            <button class="btn btn-gold btn-sm" data-go="#/path">All Weeks</button>
-          </div>
+      <div class="breadcrumb">
+        <button data-go="/">Home</button><span class="sep">/</span>
+        <button data-go="/curriculum">Curriculum</button><span class="sep">/</span>
+        <span>Week ${W.num}: ${GTGame.esc(W.title)}</span>
+      </div>
+      <div class="card mb-2" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <div class="flex gap-1 flex-wrap mb-1"><span class="chip chip-teal">Week ${W.num}</span><span class="chip">${W.totalMinutes} min</span><span class="chip">CLOs ${W.clos.join(', ')}</span></div>
+          <h1 style="margin:0;font-size:1.55rem;color:var(--navy);">${GTGame.esc(W.title)}</h1>
+          <p class="small muted" style="margin:0.2rem 0 0;">${GTGame.esc(W.aim)}</p>
         </div>
+        <a class="btn btn-outline btn-sm" href="${prefix}${W.pdf}" target="_blank">Download PDF Notes</a>
       </div>
 
-      <div class="flex justify-between items-center flex-wrap gap-1 mb-1">
-        <div class="stage-stepper">
-          ${STAGES.map(st => {
-            const d = !!s.completedStages[W.id + ':' + st.key];
-            return `<button class="step-btn ${activeStage===st.key?'active':''} ${d?'done':''}" data-stage="${st.key}"><span class="step-dot"></span>${st.label}</button>`;
-          }).join('')}
-        </div>
-        <span class="tag ${doneCount===5?'emerald':'teal'}">${doneCount} / 5 Core Stages Done</span>
+      <div class="stage-bar">
+        ${STAGES.map(([k, lbl]) => `<button class="stage-btn ${activeStage===k?'active':''} ${s.completedStages[W.id+':'+k]?'done':''}" data-st="${k}">${lbl}${s.completedStages[W.id+':'+k]?' ✓':''}</button>`).join('')}
       </div>
 
-      <div id="lessonStagePanel">${stageContent}</div>
+      ${bodyHTML}
 
-      <div class="flex justify-between items-center mt-2 pt-1" style="border-top:1px solid var(--border);padding-top:1rem;">
-        ${prev ? `<button class="btn btn-surface btn-sm" data-go="#/week/${prev.id}">← Week ${prev.num}</button>` : `<button class="btn btn-surface btn-sm" data-go="#/">← Dashboard</button>`}
-        ${next ? `<button class="btn btn-brand btn-sm" data-go="#/week/${next.id}">Week ${next.num} →</button>` : `<button class="btn btn-gold btn-sm" data-go="#/analytics">View Analytics &amp; Gradebook →</button>`}
+      <div class="flex justify-between items-center mt-2" style="padding-top:1rem;border-top:1px solid var(--border);">
+        ${prev ? `<button class="btn btn-outline btn-sm" data-go="/lessons/${prev.num}">← Week ${prev.num}</button>` : `<button class="btn btn-outline btn-sm" data-go="/curriculum">← Curriculum</button>`}
+        ${next ? `<button class="btn btn-primary btn-sm" data-go="/lessons/${next.num}">Next: Week ${next.num} →</button>` : `<button class="btn btn-teal btn-sm" data-go="/progress">View My Progress →</button>`}
       </div>
     `;
 
-    root.querySelectorAll('[data-stage]').forEach(btn => btn.addEventListener('click', () => {
-      activeStage = btn.getAttribute('data-stage');
-      if (global.GTSfx) global.GTSfx.click();
-      render(root, W.id);
-    }));
-
-    bindStageHandlers(root, W, Q);
-  }
-
-  function buildStageHTML(W, s) {
-    if (activeStage === 'play') {
-      return `
-        <div class="glass-card mb-2">
-          <div class="flex justify-between items-center flex-wrap gap-1 mb-1">
-            <div>
-              <h2 style="margin:0;font-size:1.15rem;">🎮 ${GTGame.esc(W.game.title)}</h2>
-              <p class="small muted" style="margin:0;">${GTGame.esc(W.game.desc)} (~${W.game.time} min)</p>
-            </div>
-            <div class="flex gap-1">
-              <button class="btn btn-surface btn-sm" data-launch="${W.game.url}" data-title="${GTGame.esc(W.game.title)}">Theatre Mode ⛶</button>
-              <button class="btn btn-brand btn-sm" id="markDoneBtn">Mark Play Done ✓</button>
-            </div>
-          </div>
-          <div class="studio-frame-wrap"><iframe class="studio-frame" src="${W.game.url}" title="${GTGame.esc(W.game.title)}"></iframe></div>
-        </div>
-        ${W.secondaryGame ? `
-          <div class="glass-card">
-            <div class="flex justify-between items-center flex-wrap gap-1 mb-1">
-              <div>
-                <h3 style="margin:0;">Bonus Game: ${GTGame.esc(W.secondaryGame.title)}</h3>
-                <p class="small muted" style="margin:0;">${GTGame.esc(W.secondaryGame.desc)}</p>
-              </div>
-              <button class="btn btn-surface btn-sm" data-launch="${W.secondaryGame.url}" data-title="${GTGame.esc(W.secondaryGame.title)}">Theatre Mode ⛶</button>
-            </div>
-            <div class="studio-frame-wrap"><iframe class="studio-frame" src="${W.secondaryGame.url}" title="${GTGame.esc(W.secondaryGame.title)}"></iframe></div>
-          </div>` : ''}`;
-    }
-
-    if (activeStage === 'reflect') {
-      const jrec = W.journal ? (s.journals[W.journal.id] || { text: '' }) : null;
-      return `
-        <div class="glass-card">
-          <h2 style="margin-top:0;font-size:1.2rem;">🪞 Guided Reflection (Kolb Reflective Observation)</h2>
-          <p class="muted small">Pause after playing and connect your intuition before meeting formal definitions.</p>
-          <ul style="padding-left:1.25rem;line-height:1.7;">
-            ${W.reflectPrompts.map(p => `<li style="margin-bottom:0.45rem;">${GTGame.esc(p)}</li>`).join('')}
-          </ul>
-          ${W.journal ? `
-            <div style="padding:0.9rem 1rem;border-radius:12px;background:var(--brand-soft);border-left:4px solid var(--brand);margin:1rem 0;">
-              <strong>${GTGame.esc(W.journal.title)}</strong><br><span class="small">${GTGame.esc(W.journal.prompt)}</span>
-            </div>
-            <div class="field">
-              <label for="journalTxt">Private Reflective Journal (SOLO Rubric Graded)</label>
-              <textarea id="journalTxt" class="input" placeholder="Write 150–200 words connecting your gameplay to game theory...">${GTGame.esc(jrec.text)}</textarea>
-              <div class="flex justify-between small muted mt-1"><span id="jWords">0 words</span><span>Target: 150–200 words</span></div>
-            </div>
-            <button class="btn btn-brand" id="saveJournalBtn">Save &amp; Submit Journal (+150 XP)</button>
-          ` : `
-            <div class="field mt-2">
-              <label>Quick reflection scratchpad (private)</label>
-              <textarea class="input" placeholder="What surprised you most about the outcome?"></textarea>
-            </div>
-            <button class="btn btn-brand" id="markDoneBtn">Mark Reflect Done ✓</button>
-          `}
-        </div>`;
-    }
-
-    if (activeStage === 'learn') {
-      return `
-        <div class="grid g-2 mb-2">
-          <div class="glass-card">
-            <span class="tag teal">🎬 Story-First Video (${W.video.length})</span>
-            <h2 style="margin:0.55rem 0 0.45rem;font-size:1.18rem;">${GTGame.esc(W.video.title)}</h2>
-            <div style="padding:0.95rem;border-radius:12px;background:var(--bg-1);border:1px solid var(--border);margin:0.65rem 0;">
-              <div class="small" style="font-weight:700;color:var(--brand);margin-bottom:0.3rem;">Transcript Summary (Low-Bandwidth Mode)</div>
-              <p class="small" style="margin:0;color:var(--text-1);">${GTGame.esc(W.video.transcriptSummary)}</p>
-            </div>
-            <div class="flex flex-wrap gap-1 mt-1">
-              <a class="btn btn-gold btn-sm" href="${W.pdf}" target="_blank">📄 Download PDF Pack</a>
-              <button class="btn btn-brand btn-sm" id="markDoneBtn">Mark Learn Done ✓</button>
-            </div>
-          </div>
-          <div class="glass-card">
-            <h3 style="margin-top:0;">Core Concepts Cheat-Sheet</h3>
-            <ul style="padding-left:1.2rem;margin:0;">
-              ${W.notes.map(n => `<li style="margin-bottom:0.68rem;font-size:0.92rem;">${GTGame.esc(n)}</li>`).join('')}
-            </ul>
-            <div style="margin-top:0.85rem;padding:0.75rem 0.9rem;border-radius:10px;background:var(--gold-soft);color:var(--gold);font-size:0.84rem;font-weight:600;">
-              Live Drop-in: ${GTGame.esc(W.dropIn)}
-            </div>
-          </div>
-        </div>
-        <div class="glass-card">
-          <h3 style="margin-top:0;">Lesson Time Allocation (${W.totalMinutes} min Total)</h3>
-          <div class="table-wrap"><table class="data-table">
-            <thead><tr><th>Stage</th><th>Activity</th><th>Time</th></tr></thead>
-            <tbody>
-              ${W.timings.map(t => `<tr><td><strong>${t[0]}</strong></td><td>${GTGame.esc(t[1])}</td><td>${t[2]} min</td></tr>`).join('')}
-            </tbody>
-          </table></div>
-        </div>`;
-    }
-
-    if (activeStage === 'practice') {
-      return `
-        <div class="glass-card mb-2">
-          <div class="flex justify-between items-center flex-wrap gap-1 mb-1">
-            <div>
-              <h2 style="margin:0;font-size:1.15rem;">🧪 ${GTGame.esc(W.tool.title)}</h2>
-              <p class="small muted" style="margin:0;">${GTGame.esc(W.tool.desc)}</p>
-            </div>
-            <button class="btn btn-surface btn-sm" data-launch="${W.tool.url}" data-title="${GTGame.esc(W.tool.title)}">Theatre Mode ⛶</button>
-          </div>
-          <div class="studio-frame-wrap"><iframe class="studio-frame" style="height:520px;" src="${W.tool.url}" title="${GTGame.esc(W.tool.title)}"></iframe></div>
-        </div>
-        ${W.recapQuizId ? renderQuizWidget(W.recapQuizId) : ''}
-        ${W.diagnosticId ? renderQuizWidget(W.diagnosticId) : ''}
-        ${W.quizId ? renderQuizWidget(W.quizId) : ''}
-        ${W.midtestId ? renderQuizWidget(W.midtestId) : ''}
-        ${W.wikiTask ? `
-          <div class="glass-card mt-2">
-            <h3 style="margin-top:0;">👥 ${GTGame.esc(W.wikiTask.title)}</h3>
-            <p class="small muted">${GTGame.esc(W.wikiTask.prompt)}</p>
-            <div class="field"><label>Strategy Name</label><input id="wikiName" class="input" value="${GTGame.esc(s.wiki.strategyName||'')}" placeholder="e.g., Forgiving-TFT Shield"></div>
-            <div class="field"><label>One-Page Group Write-Up (Shared Wiki)</label><textarea id="wikiBody" class="input">${GTGame.esc(s.wiki.body||'')}</textarea></div>
-            <button class="btn btn-brand" id="saveWikiBtn">Save Group Wiki Page</button>
-          </div>` : ''}
-        ${W.capstone ? `
-          <div class="glass-card mt-2">
-            <h3 style="margin-top:0;">🎓 ${GTGame.esc(W.capstone.title)}</h3>
-            <div class="field"><label>Choose Scenario</label>
-              <select id="capScen" class="input">${W.capstone.scenarios.map(sc => `<option value="${sc[0]}" ${s.capstone.scenario===sc[0]?'selected':''}>${GTGame.esc(sc[1])}</option>`).join('')}</select>
-            </div>
-            <div class="field"><label>Recommendation (700–800 words, ≥3 concepts + limitations)</label>
-              <textarea id="capText" class="input" style="min-height:165px;">${GTGame.esc(s.capstone.text||'')}</textarea>
-              <div class="small muted mt-1" id="capWords">0 words</div>
-            </div>
-            <label class="flex items-center gap-1 small mb-1"><input type="checkbox" id="capPeer" ${s.capstone.peerChecked?'checked':''}> Completed peer review checklist on 1 classmate draft</label>
-            <button class="btn btn-gold" id="saveCapBtn">Submit Capstone (+300 XP)</button>
-          </div>` : ''}
-        ${W.surveyId ? `
-          <div class="glass-card mt-2">
-            <h3 style="margin-top:0;">📋 Post-Course Pilot Survey (Ungraded)</h3>
-            ${['Games helped intuition before formulas', 'Play-Reflect-Learn-Practice-Discuss felt engaging', 'Worked smoothly on phone/low data', 'Instant quiz feedback clarified concepts'].map((lbl, i) => `
-              <div class="field"><label>${lbl} (1–5)</label><select class="input" data-sv="${i}">${[5,4,3,2,1].map(v => `<option value="${v}" ${Number(s.survey.ratings[i]||5)===v?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')}
-            <div class="field"><label>What should we improve next?</label><textarea id="svComment" class="input">${GTGame.esc(s.survey.comment||'')}</textarea></div>
-            <button class="btn btn-brand" id="saveSvBtn">Submit Survey</button>
-          </div>` : ''}`;
-    }
-
-    const posts = s.forums[W.id] || [];
-    const e = W.enjoyment;
-    return `
-      <div class="grid g-2">
-        <div class="glass-card">
-          <h2 style="margin-top:0;font-size:1.18rem;">💬 Weekly Discussion Forum</h2>
-          <div style="padding:0.8rem 0.95rem;border-radius:12px;background:var(--brand-soft);border-left:4px solid var(--brand);font-size:0.88rem;margin-bottom:0.85rem;">
-            ${GTGame.esc(W.forumPrompt)}
-          </div>
-          <div class="field"><textarea id="forumMsg" class="input" placeholder="Share your idea or reply to a classmate..."></textarea></div>
-          <button class="btn btn-brand btn-sm" id="postForumBtn">Post to Forum</button>
-          <div class="mt-2">
-            ${posts.length ? posts.map(p => `<div style="padding:0.65rem 0;border-top:1px solid var(--border);"><strong>${GTGame.esc(p.author)}</strong> <span class="small muted">· ${p.ts}</span><p class="small" style="margin:0.2rem 0 0;">${GTGame.esc(p.text)}</p></div>`).join('') : '<p class="small muted">Be the first to post this week!</p>'}
-          </div>
-        </div>
-        <div class="glass-card">
-          <span class="tag gold">🎉 Enjoyment Activity</span>
-          <h3 style="margin:0.5rem 0 0.45rem;">${GTGame.esc(e.title)}</h3>
-          ${e.type === 'poll' ? `
-            ${e.options.map(o => `<label class="quiz-opt"><input type="radio" name="poll_${e.id}" value="${GTGame.esc(o)}" ${s.polls[e.id]===o?'checked':''}> <span>${GTGame.esc(o)}</span></label>`).join('')}
-            <button class="btn btn-gold btn-sm mt-1" id="votePollBtn">Cast Vote</button>
-            ${s.polls[e.id] ? `<p class="small mt-1" style="color:var(--emerald);font-weight:700;">✓ Voted: ${GTGame.esc(s.polls[e.id])}</p>` : ''}
-          ` : e.type === 'gallery' ? `
-            <p class="small muted">${GTGame.esc(e.desc)}</p>
-            ${s.gallery.map(g => `<div style="padding:0.65rem;border-radius:10px;background:var(--bg-1);border:1px solid var(--border);margin-bottom:0.5rem;"><strong>${GTGame.esc(g.title)}</strong> <span class="small muted">by ${GTGame.esc(g.author)}</span><div class="small">${GTGame.esc(g.text)}</div></div>`).join('')}
-          ` : `<p class="small muted">${GTGame.esc(e.desc)}</p>`}
-          <div style="margin-top:1.1rem;padding-top:0.85rem;border-top:1px solid var(--border);">
-            <button class="btn btn-brand btn-sm" id="markDoneBtn">Mark Discuss Done ✓</button>
-          </div>
-        </div>
-      </div>`;
-  }
-
-  function bindStageHandlers(root, W, Q) {
-    const md = root.querySelector('#markDoneBtn');
+    root.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => { activeStage = b.getAttribute('data-st'); render(root, W.num); }));
+    const md = root.querySelector('#markDone');
     if (md) md.addEventListener('click', () => {
       GTStore.markStageDone(W.id, activeStage);
-      GTStore.toast('Stage complete! +50 XP', false);
-      render(root, W.id);
-      if (global.GTApp) global.GTApp.refreshHUD();
+      if (GTAPI.isOnline()) GTAPI.completeStage(W.id, activeStage);
+      GTStore.toast('Step marked complete!');
+      render(root, W.num);
     });
-
-    const jt = root.querySelector('#journalTxt');
-    if (jt) {
-      const upd = () => { root.querySelector('#jWords').textContent = (jt.value.trim().match(/\S+/g) || []).length + ' words'; };
-      jt.addEventListener('input', upd); upd();
-      root.querySelector('#saveJournalBtn').addEventListener('click', () => {
-        const s = GTStore.load();
-        s.journals[W.journal.id] = { text: jt.value, submitted: true, score: 86 };
-        GTStore.save(s); GTStore.markStageDone(W.id, 'reflect');
-        GTStore.toast('Journal submitted! +150 XP', true);
-        if (global.GTSfx) global.GTSfx.win();
-        render(root, W.id);
-        if (global.GTApp) global.GTApp.refreshHUD();
-      });
-    }
-
-    root.querySelectorAll('[data-submit-quiz]').forEach(btn => btn.addEventListener('click', () => {
-      const key = btn.getAttribute('data-submit-quiz');
-      const qz = Q[key];
-      let score = 0;
-      qz.questions.forEach((it, i) => {
-        const sel = root.querySelector(`input[name="${key}_q${i}"]:checked`);
-        const ok = sel && Number(sel.value) === it.ans;
-        if (ok) score++;
-        const fb = root.querySelector(`#${key}_fb${i}`);
-        fb.className = 'quiz-fb ' + (ok ? 'ok' : 'no');
-        fb.textContent = (ok ? '✓ ' : '✗ ') + it.fb;
-      });
-      const s = GTStore.load();
-      const prev = s.quizScores[key] || { best: 0, total: qz.questions.length, attempts: 0, history: [] };
-      prev.attempts++; prev.history.push(score); prev.best = Math.max(prev.best, score); prev.total = qz.questions.length;
-      s.quizScores[key] = prev; GTStore.save(s); GTStore.markStageDone(W.id, 'practice');
-      root.querySelector(`#${key}_sum`).innerHTML = `<div class="quiz-fb ok">Score: ${score} / ${qz.questions.length} (Best saved: ${prev.best}/${prev.total})</div>`;
-      if (score / qz.questions.length >= 0.7) { if (global.GTSfx) global.GTSfx.win(); GTStore.toast(`Awesome! ${score}/${qz.questions.length}`, true); }
-      else { if (global.GTSfx) global.GTSfx.ok(); GTStore.toast(`Saved: ${score}/${qz.questions.length}`, false); }
-      if (global.GTApp) global.GTApp.refreshHUD();
-    }));
-
-    const wb = root.querySelector('#saveWikiBtn');
-    if (wb) wb.addEventListener('click', () => {
-      const s = GTStore.load();
-      s.wiki = { groupName: 'Group 01', strategyName: root.querySelector('#wikiName').value, body: root.querySelector('#wikiBody').value, updatedAt: new Date().toISOString().slice(0,10) };
-      GTStore.save(s); GTStore.markStageDone(W.id, 'practice');
-      GTStore.toast('Group Wiki saved!', true);
-      if (global.GTApp) global.GTApp.refreshHUD();
+    const sj = root.querySelector('#saveJournal');
+    if (sj) sj.addEventListener('click', () => {
+      const st = GTStore.load();
+      st.journals[W.journal.id] = { text: root.querySelector('#journalTxt').value, submitted: true, score: 86 };
+      GTStore.save(st); GTStore.markStageDone(W.id, 'reflect');
+      GTStore.toast('Journal saved!', true);
+      render(root, W.num);
     });
-
-    const ct = root.querySelector('#capText');
-    if (ct) {
-      const upd = () => { root.querySelector('#capWords').textContent = (ct.value.trim().match(/\S+/g) || []).length + ' words (target: 700–800)'; };
-      ct.addEventListener('input', upd); upd();
-      root.querySelector('#saveCapBtn').addEventListener('click', () => {
-        const s = GTStore.load();
-        s.capstone = { scenario: root.querySelector('#capScen').value, text: ct.value, submitted: true, peerChecked: root.querySelector('#capPeer').checked, score: 88 };
-        GTStore.save(s); GTStore.markStageDone(W.id, 'practice');
-        GTStore.toast('Capstone Submitted! +300 XP', true);
-        if (global.GTSfx) global.GTSfx.win();
-        if (global.GTApp) global.GTApp.refreshHUD();
-      });
-    }
-
-    const svb = root.querySelector('#saveSvBtn');
-    if (svb) svb.addEventListener('click', () => {
-      const s = GTStore.load();
-      const ratings = {};
-      root.querySelectorAll('[data-sv]').forEach(el => ratings[el.getAttribute('data-sv')] = Number(el.value));
-      s.survey = { submitted: true, ratings, comment: root.querySelector('#svComment').value };
-      GTStore.save(s); GTStore.toast('Survey submitted! Thank you.', true);
-    });
-
-    const fp = root.querySelector('#postForumBtn');
-    if (fp) fp.addEventListener('click', () => {
+    const pf = root.querySelector('#postForum');
+    if (pf) pf.addEventListener('click', async () => {
       const txt = root.querySelector('#forumMsg').value.trim();
       if (!txt) return;
-      const s = GTStore.load();
-      s.forums[W.id] = s.forums[W.id] || [];
-      s.forums[W.id].unshift({ author: s.studentName, text: txt, ts: new Date().toISOString().slice(0,10) });
-      GTStore.save(s); GTStore.markStageDone(W.id, 'discuss');
-      GTStore.toast('Posted to Week ' + W.num + ' forum! +50 XP');
-      render(root, W.id);
-      if (global.GTApp) global.GTApp.refreshHUD();
+      const st = GTStore.load();
+      st.forums[W.id] = st.forums[W.id] || [];
+      st.forums[W.id].unshift({ author: st.studentName, text: txt, ts: new Date().toISOString().slice(0,10) });
+      GTStore.save(st); GTStore.markStageDone(W.id, 'discuss');
+      if (GTAPI.isOnline()) await GTAPI.postForum(W.id, st.studentName, txt);
+      GTStore.toast('Posted to forum!');
+      render(root, W.num);
     });
-
-    const vp = root.querySelector('#votePollBtn');
-    if (vp) vp.addEventListener('click', () => {
-      const sel = root.querySelector(`input[name="poll_${W.enjoyment.id}"]:checked`);
-      if (!sel) return;
-      const s = GTStore.load(); s.polls[W.enjoyment.id] = sel.value; GTStore.save(s);
-      GTStore.toast('Vote saved!');
-      render(root, W.id);
-    });
+    root.querySelectorAll('[data-quiz]').forEach(btn => btn.addEventListener('click', async () => {
+      const key = btn.getAttribute('data-quiz');
+      const qz = global.GT_QUIZZES[key];
+      const answers = qz.questions.map((_, i) => {
+        const el = root.querySelector(`input[name="${key}_${i}"]:checked`);
+        return el ? Number(el.value) : -1;
+      });
+      let score = 0;
+      qz.questions.forEach((it, i) => {
+        const ok = answers[i] === it.ans;
+        if (ok) score++;
+        const fb = root.querySelector(`#${key}_fb_${i}`);
+        fb.className = 'fb ' + (ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ ' : '✗ ') + it.fb;
+      });
+      const st = GTStore.load();
+      const prevR = st.quizScores[key] || { best: 0, total: qz.questions.length, attempts: 0 };
+      prevR.attempts++; prevR.best = Math.max(prevR.best, score); prevR.total = qz.questions.length;
+      st.quizScores[key] = prevR; GTStore.save(st); GTStore.markStageDone(W.id, 'practice');
+      if (GTAPI.isOnline()) await GTAPI.submitQuiz(key, answers);
+      root.querySelector(`#${key}_sum`).innerHTML = `<div class="fb ok">Score: ${score}/${qz.questions.length} (Best: ${prevR.best}/${prevR.total})</div>`;
+      GTStore.toast('Quiz graded: ' + score + '/' + qz.questions.length, score / qz.questions.length >= 0.7);
+    }));
   }
 
   global.GTViews = global.GTViews || {};
-  global.GTViews.week = render;
+  global.GTViews.lesson = render;
 })(window);
