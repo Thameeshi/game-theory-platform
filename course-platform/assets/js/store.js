@@ -4,10 +4,21 @@
 
   const DEFAULT_STATE = {
     demoMode: false,
-    theme: 'dark',
+    role: 'student', // 'student' | 'instructor' | 'admin'
+    theme: 'light',
     sfxOn: true,
-    studentName: 'Strategic Learner',
+    studentName: 'Student',
     streak: 1,
+    publishedWeeks: { w1:true, w2:true, w3:true, w4:true, w5:true, w6:true, w7:true, w8:true },
+    announcements: [
+      { title: 'Welcome! Start with Week 1', body: 'Play Guess 2/3 of the Average first — it takes 5 minutes.', ts: '2026-12-20' }
+    ],
+    classRoster: [
+      { id: '225101X', name: 'Kavindi Perera', role: 'student', progress: 78, quizAvg: 88, status: 'Capstone Submitted' },
+      { id: '225119J', name: 'Tharindu Silva', role: 'student', progress: 65, quizAvg: 81, status: 'Journal 2 Pending' },
+      { id: '225118F', name: 'Nadeesha K.', role: 'student', progress: 92, quizAvg: 94, status: 'Completed' },
+      { id: '225071D', name: 'Rohan Fernando', role: 'student', progress: 50, quizAvg: 74, status: 'In Progress' }
+    ],
     completedStages: {},
     quizScores: {},
     journals: {},
@@ -206,8 +217,18 @@
     }
   });
 
+  function setRole(role) {
+    const s = load();
+    s.role = ['student', 'instructor', 'admin'].includes(role) ? role : 'student';
+    if (s.role === 'student') s.studentName = s.demoMode ? 'Kavindi Perera' : 'Student';
+    if (s.role === 'instructor') s.studentName = 'Instructor';
+    if (s.role === 'admin') s.studentName = 'Admin';
+    save(s);
+    return s;
+  }
+
   global.GTStore = {
     load, save, seedDemo, reset, toast, unlockBadge, markStageDone,
-    computeGrade, computeXP, topicArt, recordPlay
+    computeGrade, computeXP, topicArt, recordPlay, setRole
   };
 })(window);
