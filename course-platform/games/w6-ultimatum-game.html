@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W6: The Ultimatum Game</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 6 · Play (Fairness vs. Backward Induction)</span>
+      <h1>The Ultimatum Game (Split 10 Marks)</h1>
+      <p>One player proposes a split of 10 marks. The other accepts or rejects. If rejected, <strong>both get 0!</strong></p>
+    </div>
+    <span class="g-pill" id="rolePill">Role: Proposer</span>
+  </div>
+
+  <div class="g-panel">
+    <div class="g-row" style="margin-bottom:0.75rem;">
+      <button class="g-btn g-btn-sm g-btn-primary" id="asProp">Play as Proposer</button>
+      <button class="g-btn g-btn-sm" id="asResp">Play as Responder</button>
+    </div>
+
+    <div id="propView">
+      <label style="font-weight:600;">How many marks (out of 10) do you OFFER to your partner?</label>
+      <div class="g-row g-mt">
+        <input id="offerRange" type="range" min="0" max="10" value="4" style="flex:1;">
+        <span class="g-pill" id="offerLbl" style="font-size:0.92rem;">Offer: 4 · You keep: 6</span>
+        <button class="g-btn g-btn-accent" id="sendOfferBtn">Send Offer</button>
+      </div>
+      <p class="g-muted g-mt">Try offering 1 vs. 4 vs. 5 — watch how a human-like responder reacts compared to pure theory!</p>
+    </div>
+
+    <div id="respView" class="g-hidden">
+      <p id="incomingTxt" style="font-weight:600;margin:0 0 0.6rem;"></p>
+      <div class="g-row">
+        <button class="g-btn g-btn-accent" id="accBtn">Accept Split</button>
+        <button class="g-btn g-btn-danger" id="rejBtn">Reject (Both get 0)</button>
+        <button class="g-btn g-btn-sm" id="newOfferBtn">Next Partner Offer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="outBox" class="g-callout g-hidden"></div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  let offer = 4, incoming = 2;
+  const offerRange = document.getElementById('offerRange');
+  offerRange.addEventListener('input', function(){
+    offer = Number(offerRange.value);
+    document.getElementById('offerLbl').textContent = 'Offer: ' + offer + ' · You keep: ' + (10 - offer);
+  });
+  document.getElementById('sendOfferBtn').addEventListener('click', function(){
+    // Empirical human acceptance curve (very low offers frequently rejected!)
+    const acceptProb = offer >= 5 ? 0.99 : offer === 4 ? 0.9 : offer === 3 ? 0.72 : offer === 2 ? 0.42 : offer === 1 ? 0.2 : 0.02;
+    const accepted = Math.random() < acceptProb;
+    const out = document.getElementById('outBox');
+    out.className = 'g-callout ' + (accepted ? 'g-callout-good' : 'g-callout-bad');
+    out.innerHTML = '<strong>You kept ' + (10-offer) + ' and offered ' + offer + ' → Partner ' + (accepted ? 'ACCEPTED!' : 'REJECTED! (0, 0)') + '</strong><br>' +
+      'Pure money-maximising backward induction predicts offering <strong>1</strong> and keeping <strong>9</strong> (since 1 &gt; 0). Yet lab studies consistently show humans reject unfair splits around 0–2!';
+    GTGame.notifyParent({ weekId: 'w6', completeStage: 'play' });
+  });
+  function nextIncoming() {
+    incoming = [1,2,3,4,5][Math.floor(Math.random()*5)];
+    document.getElementById('incomingTxt').textContent = 'Partner proposes: Partner keeps ' + (10-incoming) + ' marks, YOU receive ' + incoming + ' marks.';
+  }
+  document.getElementById('asProp').addEventListener('click', ()=>{
+    document.getElementById('propView').classList.remove('g-hidden');
+    document.getElementById('respView').classList.add('g-hidden');
+    document.getElementById('rolePill').textContent = 'Role: Proposer';
+    document.getElementById('asProp').classList.add('g-btn-primary');
+    document.getElementById('asResp').classList.remove('g-btn-primary');
+  });
+  document.getElementById('asResp').addEventListener('click', ()=>{
+    document.getElementById('propView').classList.add('g-hidden');
+    document.getElementById('respView').classList.remove('g-hidden');
+    document.getElementById('rolePill').textContent = 'Role: Responder';
+    document.getElementById('asResp').classList.add('g-btn-primary');
+    document.getElementById('asProp').classList.remove('g-btn-primary');
+    nextIncoming();
+  });
+  document.getElementById('accBtn').addEventListener('click', ()=>{
+    const out = document.getElementById('outBox');
+    out.className = 'g-callout g-callout-good';
+    out.innerHTML = '<strong>ACCEPTED: You got ' + incoming + ', Partner got ' + (10-incoming) + '.</strong> That matches strict money-maximising backward induction whenever your offer &gt; 0.';
+  });
+  document.getElementById('rejBtn').addEventListener('click', ()=>{
+    const out = document.getElementById('outBox');
+    out.className = 'g-callout g-callout-warn';
+    out.innerHTML = '<strong>REJECTED: Both got 0.</strong> You sacrificed ' + incoming + ' marks to punish an unfair split — demonstrating why real human payoffs include fairness, not just money!';
+  });
+  document.getElementById('newOfferBtn').addEventListener('click', nextIncoming);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W3: Penalty Shootout</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 3 · Play (Mixed Strategies)</span>
+      <h1>Penalty Shootout (12 Rounds)</h1>
+      <p>Shoot Left or Right against an adaptive goalkeeper AI that studies your past patterns!</p>
+    </div>
+    <span class="g-pill" id="rndPill">Kick 0 / 12</span>
+  </div>
+
+  <div class="g-stats">
+    <div class="g-stat"><strong id="stGoals">0</strong><span>Goals Scored</span></div>
+    <div class="g-stat"><strong id="stSaves">0</strong><span>AI Saves</span></div>
+    <div class="g-stat"><strong id="stPred">50%</strong><span>Predictability</span></div>
+    <div class="g-stat"><strong id="stMix">0L / 0R</strong><span>Your Mix</span></div>
+  </div>
+
+  <div class="g-panel">
+    <div class="g-row" style="margin-bottom:0.65rem;">
+      <label class="g-muted" for="nickInput">Nickname (for leaderboard):</label>
+      <input id="nickInput" class="g-input" type="text" value="Striker01" maxlength="16" style="max-width:180px;min-height:36px;">
+    </div>
+    <div id="pitchBox" style="background:#0f766e;border-radius:10px;padding:1rem;color:#fff;text-align:center;margin-bottom:0.75rem;">
+      <div style="font-size:0.85rem;opacity:0.9;margin-bottom:0.4rem;">GOAL</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;max-width:360px;margin:0 auto;">
+        <button class="g-btn g-btn-gold" id="kickL" style="font-size:1.05rem;">← Shoot LEFT</button>
+        <button class="g-btn g-btn-gold" id="kickR" style="font-size:1.05rem;">Shoot RIGHT →</button>
+      </div>
+      <p id="lastKick" style="margin:0.65rem 0 0;font-weight:600;">Choose your first shot!</p>
+    </div>
+    <div>
+      <span class="g-muted">History:</span>
+      <span id="histBox" style="font-family:monospace;font-size:0.92rem;margin-left:0.35rem;">—</span>
+    </div>
+    <div class="g-row g-mt">
+      <button class="g-btn g-btn-sm" id="resetBtn">Restart 12-Round Match</button>
+    </div>
+  </div>
+
+  <div id="summaryBox" class="g-callout g-hidden"></div>
+
+  <div class="g-panel">
+    <h3 style="margin:0 0 0.45rem;font-size:0.98rem;color:#1e3a5f;">Friendly Nickname Leaderboard</h3>
+    <table class="g-table" id="lbTable">
+      <thead><tr><th>Nickname</th><th>Goals / 12</th><th>Predictability</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  const MAX = 12;
+  let hist = [], goals = 0, saves = 0;
+  const seedLB = [
+    { name: 'RandomFox', goals: 8, pred: '12%' },
+    { name: 'CoinFlipLK', goals: 7, pred: '18%' },
+    { name: 'LeftyBot', goals: 3, pred: '86%' }
+  ];
+  let lb = seedLB.slice();
+
+  function aiPredict() {
+    if (hist.length === 0) return Math.random() < 0.5 ? 'L' : 'R';
+    // Check strong alternation pattern
+    if (hist.length >= 3) {
+      let alt = 0;
+      for (let i = 1; i < hist.length; i++) if (hist[i] !== hist[i-1]) alt++;
+      if (alt / (hist.length - 1) >= 0.78) return hist[hist.length - 1] === 'L' ? 'R' : 'L';
+    }
+    // Check frequency bias
+    const lCount = hist.filter(x => x === 'L').length;
+    const ratio = lCount / hist.length;
+    if (ratio >= 0.62) return 'L';
+    if (ratio <= 0.38) return 'R';
+    // Check last-move repeat bias
+    if (hist.length >= 4) {
+      let rep = 0;
+      for (let i = 1; i < hist.length; i++) if (hist[i] === hist[i-1]) rep++;
+      if (rep / (hist.length - 1) >= 0.72) return hist[hist.length - 1];
+    }
+    return Math.random() < 0.5 ? 'L' : 'R';
+  }
+
+  function predictabilityScore() {
+    if (hist.length < 2) return 0;
+    const l = hist.filter(x=>x==='L').length;
+    const freqBias = Math.abs(l / hist.length - 0.5) * 2;
+    let rep = 0;
+    for (let i = 1; i < hist.length; i++) if (hist[i] === hist[i-1]) rep++;
+    const seqBias = Math.abs(rep / (hist.length - 1) - 0.5) * 2;
+    return Math.round(Math.min(1, Math.max(freqBias, seqBias)) * 100);
+  }
+
+  function renderLB() {
+    const sorted = lb.slice().sort((a,b) => b.goals - a.goals);
+    document.querySelector('#lbTable tbody').innerHTML = sorted.map(r =>
+      '<tr><td>' + GTGame.esc(r.name) + '</td><td><strong>' + r.goals + '</strong> / 12</td><td>' + GTGame.esc(r.pred) + '</td></tr>'
+    ).join('');
+  }
+
+  function shoot(side) {
+    if (hist.length >= MAX) return;
+    const dive = aiPredict();
+    hist.push(side);
+    const scored = side !== dive;
+    if (scored) goals++; else saves++;
+    document.getElementById('lastKick').textContent =
+      'You shot ' + (side==='L'?'LEFT':'RIGHT') + ' · Keeper dived ' + (dive==='L'?'LEFT':'RIGHT') + ' → ' + (scored ? 'GOAL! ⚽' : 'SAVED! 🧤');
+    const l = hist.filter(x=>x==='L').length;
+    const r = hist.length - l;
+    const pred = predictabilityScore();
+    document.getElementById('rndPill').textContent = 'Kick ' + hist.length + ' / ' + MAX;
+    document.getElementById('stGoals').textContent = goals;
+    document.getElementById('stSaves').textContent = saves;
+    document.getElementById('stPred').textContent = pred + '%';
+    document.getElementById('stMix').textContent = l + 'L / ' + r + 'R';
+    document.getElementById('histBox').textContent = hist.join(' ');
+
+    if (hist.length === MAX) {
+      document.getElementById('kickL').disabled = true;
+      document.getElementById('kickR').disabled = true;
+      const nick = (document.getElementById('nickInput').value || 'Anon').trim().slice(0,16);
+      lb.push({ name: nick, goals, pred: pred + '%' });
+      renderLB();
+      const s = document.getElementById('summaryBox');
+      s.className = 'g-callout ' + (pred <= 35 ? 'g-callout-good' : 'g-callout-warn');
+      s.innerHTML = '<strong>Match Complete! ' + goals + ' Goals, ' + saves + ' Saves (' + pred + '% predictable).</strong><br>' +
+        (pred <= 35
+          ? 'Great mixed strategy! Keeping close to 50/50 without streaks stopped the keeper from exploiting you.'
+          : 'The keeper spotted your pattern! Try randomising more closely to a 50/50 coin flip (no L-R-L-R loops).');
+      GTGame.notifyParent({ weekId: 'w3', completeStage: 'play', statKey: 'w3_goals', statVal: goals });
+    }
+  }
+
+  document.getElementById('kickL').addEventListener('click', () => shoot('L'));
+  document.getElementById('kickR').addEventListener('click', () => shoot('R'));
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    hist = []; goals = 0; saves = 0;
+    document.getElementById('kickL').disabled = false;
+    document.getElementById('kickR').disabled = false;
+    document.getElementById('rndPill').textContent = 'Kick 0 / 12';
+    document.getElementById('stGoals').textContent = '0';
+    document.getElementById('stSaves').textContent = '0';
+    document.getElementById('stPred').textContent = '50%';
+    document.getElementById('stMix').textContent = '0L / 0R';
+    document.getElementById('histBox').textContent = '—';
+    document.getElementById('lastKick').textContent = 'Choose your first shot!';
+    document.getElementById('summaryBox').classList.add('g-hidden');
+  });
+  renderLB();
+})();
+</script>
+</body>
+</html>

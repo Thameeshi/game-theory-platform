@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W6: The Coin Race</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 6 · Play (Backward Induction)</span>
+      <h1>The Coin Race (9 Coins)</h1>
+      <p>Take turns picking <strong>1 or 2 coins</strong> from the pile. Whoever takes the <strong>last coin wins!</strong></p>
+    </div>
+    <span class="g-pill" id="coinsPill">9 coins left</span>
+  </div>
+
+  <div class="g-panel">
+    <div class="g-row" style="margin-bottom:0.75rem;">
+      <label class="g-muted">Play order:</label>
+      <select id="orderSel" class="g-input" style="min-height:38px;">
+        <option value="first">I move FIRST</option>
+        <option value="second">I move SECOND (Watch what happens!)</option>
+      </select>
+      <label class="g-muted">Starting pile:</label>
+      <select id="pileSel" class="g-input" style="min-height:38px;">
+        <option value="9">9 coins (Classic)</option>
+        <option value="10">10 coins (Rule twist — try beating AI!)</option>
+      </select>
+      <button class="g-btn g-btn-sm" id="startBtn">New Game</button>
+    </div>
+
+    <div id="coinVisual" style="display:flex;flex-wrap:wrap;gap:0.45rem;min-height:48px;align-items:center;padding:0.75rem;background:#fff;border:1px solid #d5dfec;border-radius:8px;margin-bottom:0.75rem;"></div>
+
+    <div class="g-row">
+      <button class="g-btn g-btn-primary" id="take1">Take 1 Coin</button>
+      <button class="g-btn g-btn-primary" id="take2">Take 2 Coins</button>
+      <span class="g-muted" id="turnLbl">Your turn!</span>
+    </div>
+    <div id="logBox" class="g-muted g-mt" style="font-family:monospace;font-size:0.84rem;"></div>
+  </div>
+
+  <div id="resBox" class="g-callout g-hidden"></div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  let coins = 9, over = false, log = [];
+  function renderCoins() {
+    let h = '';
+    for (let i = 0; i < coins; i++) {
+      h += '<span style="display:inline-flex;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde68a,#d97706);border:2px solid #92400e;color:#451a03;font-weight:800;font-size:0.8rem;align-items:center;justify-content:center;">'+(i+1)+'</span>';
+    }
+    if (coins === 0) h = '<span class="g-muted">Pile is empty!</span>';
+    document.getElementById('coinVisual').innerHTML = h;
+    document.getElementById('coinsPill').textContent = coins + ' coin' + (coins===1?'':'s') + ' left';
+    document.getElementById('take1').disabled = over || coins < 1;
+    document.getElementById('take2').disabled = over || coins < 2;
+  }
+  function endGame(playerWon) {
+    over = true;
+    renderCoins();
+    const res = document.getElementById('resBox');
+    res.className = 'g-callout ' + (playerWon ? 'g-callout-good' : 'g-callout-warn');
+    if (playerWon) {
+      res.innerHTML = '<strong>🎉 YOU BEAT THE MACHINE!</strong> Secret badge <em>"Can You Beat the Machine?"</em> unlocked!<br>Backward-induction secret: always leave a multiple of 3 (6, 3, then 0) for your opponent.';
+      GTGame.notifyParent({ weekId: 'w6', completeStage: 'play', badgeId: 'b_beat_machine', badgeLabel: 'Can You Beat the Machine?' });
+    } else {
+      res.innerHTML = '<strong>The AI won using backward induction!</strong> Notice it always tries to leave you a multiple of 3 coins (6, 3, or 0). Try playing SECOND on 9 coins — or switch to 10 coins as FIRST mover!';
+      GTGame.notifyParent({ weekId: 'w6', completeStage: 'play' });
+    }
+  }
+  function aiMove() {
+    if (over || coins <= 0) return;
+    const rem = coins % 3;
+    const take = rem === 0 ? (Math.random() < 0.5 && coins >= 2 ? 2 : 1) : rem;
+    coins -= take;
+    log.push('AI took ' + take + ' → ' + coins + ' left');
+    document.getElementById('logBox').textContent = log.join(' | ');
+    if (coins <= 0) { endGame(false); return; }
+    document.getElementById('turnLbl').textContent = 'Your turn! (' + coins + ' left)';
+    renderCoins();
+  }
+  function playerMove(n) {
+    if (over || n > coins) return;
+    coins -= n;
+    log.push('You took ' + n + ' → ' + coins + ' left');
+    document.getElementById('logBox').textContent = log.join(' | ');
+    if (coins <= 0) { endGame(true); return; }
+    renderCoins();
+    document.getElementById('turnLbl').textContent = 'AI thinking...';
+    setTimeout(aiMove, 400);
+  }
+  function start() {
+    coins = Number(document.getElementById('pileSel').value);
+    over = false; log = [];
+    document.getElementById('logBox').textContent = '';
+    document.getElementById('resBox').classList.add('g-hidden');
+    renderCoins();
+    if (document.getElementById('orderSel').value === 'second') {
+      document.getElementById('turnLbl').textContent = 'AI moves first...';
+      setTimeout(aiMove, 400);
+    } else {
+      document.getElementById('turnLbl').textContent = 'Your turn!';
+    }
+  }
+  document.getElementById('take1').addEventListener('click', ()=>playerMove(1));
+  document.getElementById('take2').addEventListener('click', ()=>playerMove(2));
+  document.getElementById('startBtn').addEventListener('click', start);
+  start();
+})();
+</script>
+</body>
+</html>

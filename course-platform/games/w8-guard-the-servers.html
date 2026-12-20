@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W8: Guard the Servers</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 8 · Play (Cybersecurity Mixed Strategies)</span>
+      <h1>Guard the Servers</h1>
+      <p>You have <strong>1 security patrol</strong> and 3 servers of different values. Defend against an adaptive attacker, then <strong>swap roles!</strong></p>
+    </div>
+    <span class="g-pill" id="modePill">Role: Defender · Round 0/8</span>
+  </div>
+
+  <div class="g-row" style="margin-bottom:0.75rem;">
+    <button class="g-btn g-btn-sm g-btn-primary" id="roleDefBtn">Play as Defender</button>
+    <button class="g-btn g-btn-sm" id="roleAtkBtn">Swap → Play as Attacker</button>
+    <button class="g-btn g-btn-sm" id="resetBtn">Reset Match</button>
+  </div>
+
+  <div class="g-stats">
+    <div class="g-stat"><strong id="stScore">0</strong><span id="stScoreLbl">Damage Blocked / Taken</span></div>
+    <div class="g-stat"><strong id="stCaught">0</strong><span id="stCaughtLbl">Attacks Blocked</span></div>
+    <div class="g-stat"><strong id="stMiss">0</strong><span id="stMissLbl">Breaches</span></div>
+  </div>
+
+  <div class="g-panel">
+    <p id="promptTxt" style="margin:0 0 0.65rem;font-weight:600;">Choose which server to PATROL this round:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.65rem;" id="srvGrid">
+      <button class="g-btn g-btn-danger" data-s="0" style="flex-direction:column;padding:0.8rem;">
+        <span>🗄️ Payment DB</span><small>Value: 100 pts (Critical)</small>
+      </button>
+      <button class="g-btn g-btn-gold" data-s="1" style="flex-direction:column;padding:0.8rem;">
+        <span>🖥️ API Server</span><small>Value: 60 pts (High)</small>
+      </button>
+      <button class="g-btn g-btn-accent" data-s="2" style="flex-direction:column;padding:0.8rem;">
+        <span>📄 Static Docs</span><small>Value: 25 pts (Low)</small>
+      </button>
+    </div>
+    <div id="histBox" class="g-muted g-mt" style="font-size:0.84rem;"></div>
+  </div>
+
+  <div id="outBox" class="g-callout g-hidden"></div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  const vals = [100, 60, 25];
+  const names = ['Payment DB', 'API Server', 'Static Docs'];
+  let role = 'def', round = 0, blocked = 0, breaches = 0, damage = 0, playerHist = [], logs = [];
+  const MAX = 8;
+
+  function adaptiveAI(hist) {
+    // Targets the player's least-defended (or most-attacked) server with small exploration
+    if (hist.length < 2 || Math.random() < 0.25) {
+      // Weighted by server value
+      const r = Math.random();
+      return r < 0.55 ? 0 : r < 0.85 ? 1 : 2;
+    }
+    const cnt = [0,0,0];
+    hist.forEach(h => cnt[h]++);
+    if (role === 'def') {
+      // Attacker picks server you patrol LEAST (weighted by value)
+      let best = 0, bestScore = -1;
+      for (let i = 0; i < 3; i++) {
+        const vuln = 1 - cnt[i] / hist.length;
+        const sc = vals[i] * (vuln + 0.15);
+        if (sc > bestScore) { bestScore = sc; best = i; }
+      }
+      return best;
+    } else {
+      // Defender patrols server you attack MOST
+      return cnt.indexOf(Math.max(...cnt));
+    }
+  }
+
+  function updateUI() {
+    document.getElementById('modePill').textContent = 'Role: ' + (role==='def'?'Defender':'Attacker') + ' · Round ' + round + '/' + MAX;
+    document.getElementById('stScore').textContent = damage;
+    document.getElementById('stScoreLbl').textContent = role==='def' ? 'Total Loss (lower is better)' : 'Value Captured (higher is better)';
+    document.getElementById('stCaught').textContent = blocked;
+    document.getElementById('stMiss').textContent = breaches;
+    document.getElementById('promptTxt').textContent = role==='def' ? 'Choose which server to PATROL this round:' : 'Choose which server to ATTACK this round:';
+    document.getElementById('roleDefBtn').classList.toggle('g-btn-primary', role==='def');
+    document.getElementById('roleAtkBtn').classList.toggle('g-btn-primary', role==='atk');
+  }
+
+  function reset(newRole) {
+    if (newRole) role = newRole;
+    round = 0; blocked = 0; breaches = 0; damage = 0; playerHist = []; logs = [];
+    document.getElementById('histBox').textContent = '';
+    document.getElementById('outBox').classList.add('g-hidden');
+    document.querySelectorAll('[data-s]').forEach(b=>b.disabled=false);
+    updateUI();
+  }
+
+  document.querySelectorAll('[data-s]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if (round >= MAX) return;
+      const p = Number(btn.getAttribute('data-s'));
+      const ai = adaptiveAI(playerHist);
+      playerHist.push(p);
+      round++;
+      const matched = p === ai;
+      if (matched) blocked++;
+      else { breaches++; damage += vals[role==='def' ? ai : p]; }
+      logs.push('R'+round+': You→'+names[p]+' vs AI→'+names[ai]+' ('+(matched?'BLOCKED':'BREACH')+')');
+      document.getElementById('histBox').textContent = logs.slice(-4).join(' | ');
+      updateUI();
+      if (round === MAX) {
+        document.querySelectorAll('[data-s]').forEach(b=>b.disabled=true);
+        const out = document.getElementById('outBox');
+        out.className = 'g-callout';
+        out.innerHTML = '<strong>Round complete ('+MAX+' rounds)!</strong> ' +
+          (role==='def'
+            ? 'Total loss = <strong>'+damage+' pts</strong>. Just like Penalty Shootout (Week 3), guarding ONLY the Payment DB lets adaptive attackers hit API/Docs repeatedly. Weighted <em>mixed defence</em> lowers expected loss!'
+            : 'Value captured = <strong>'+damage+' pts</strong>. Notice how easy it is to exploit a defender who keeps patrolling the same box!');
+        GTGame.notifyParent({ weekId: 'w8', completeStage: 'play' });
+      }
+    });
+  });
+
+  document.getElementById('roleDefBtn').addEventListener('click', ()=>reset('def'));
+  document.getElementById('roleAtkBtn').addEventListener('click', ()=>reset('atk'));
+  document.getElementById('resetBtn').addEventListener('click', ()=>reset());
+  updateUI();
+})();
+</script>
+</body>
+</html>

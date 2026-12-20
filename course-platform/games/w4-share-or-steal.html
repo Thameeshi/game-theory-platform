@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W4: Share or Steal</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 4 · Play (Prisoner's Dilemma)</span>
+      <h1>Share or Steal</h1>
+      <p>Single-round anonymous game (inspired by Holt &amp; Capra, 2000). What will you choose?</p>
+    </div>
+    <span class="g-pill" id="statPill">Rounds: 0</span>
+  </div>
+
+  <table class="matrix">
+    <thead><tr><th>You \\ Partner</th><th>SHARE</th><th>STEAL</th></tr></thead>
+    <tbody>
+      <tr><th>SHARE</th><td id="cSS">(5, 5) — Both win</td><td id="cST">(0, 8) — Partner takes all</td></tr>
+      <tr><th>STEAL</th><td id="cTS">(8, 0) — You take all</td><td id="cTT" class="cell-eq">(1, 1) — Both lose</td></tr>
+    </tbody>
+  </table>
+
+  <div class="g-panel">
+    <p style="margin:0 0 0.6rem;font-weight:600;">Secretly lock in your choice for this single round:</p>
+    <div class="g-row">
+      <button class="g-btn g-btn-accent" id="btnShare" style="min-width:150px;">🤝 SHARE</button>
+      <button class="g-btn g-btn-danger" id="btnSteal" style="min-width:150px;">⚡ STEAL</button>
+      <select id="partnerMode" class="g-input" style="min-height:44px;">
+        <option value="realistic">Anonymous classmate (55% Steal / 45% Share)</option>
+        <option value="trusting">Trusting partner (80% Share)</option>
+        <option value="rational">Strictly rational stranger (Steal)</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="outBox" class="g-callout g-hidden"></div>
+  <div class="g-stats g-mt">
+    <div class="g-stat"><strong id="stYouTot">0</strong><span>Your Total Marks</span></div>
+    <div class="g-stat"><strong id="stOppTot">0</strong><span>Partner Total Marks</span></div>
+    <div class="g-stat"><strong id="stMutualC">0</strong><span>Mutual Share</span></div>
+    <div class="g-stat"><strong id="stMutualD">0</strong><span>Mutual Steal</span></div>
+  </div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  let rounds = 0, youTot = 0, oppTot = 0, mc = 0, md = 0;
+  function clearHL() { ['cSS','cST','cTS','cTT'].forEach(id => document.getElementById(id).classList.remove('cell-hi','cell-sel')); }
+  function play(you) {
+    const mode = document.getElementById('partnerMode').value;
+    let opp = 'STEAL';
+    if (mode === 'realistic') opp = Math.random() < 0.45 ? 'SHARE' : 'STEAL';
+    else if (mode === 'trusting') opp = Math.random() < 0.80 ? 'SHARE' : 'STEAL';
+    else opp = 'STEAL';
+
+    let y = 0, o = 0, cell = 'cTT';
+    if (you==='SHARE' && opp==='SHARE') { y=5; o=5; cell='cSS'; mc++; }
+    if (you==='SHARE' && opp==='STEAL') { y=0; o=8; cell='cST'; }
+    if (you==='STEAL' && opp==='SHARE') { y=8; o=0; cell='cTS'; }
+    if (you==='STEAL' && opp==='STEAL') { y=1; o=1; cell='cTT'; md++; }
+    rounds++; youTot += y; oppTot += o;
+    clearHL();
+    document.getElementById(cell).classList.add(y===5?'cell-hi':'cell-sel');
+    document.getElementById('statPill').textContent = 'Rounds: ' + rounds;
+    document.getElementById('stYouTot').textContent = youTot;
+    document.getElementById('stOppTot').textContent = oppTot;
+    document.getElementById('stMutualC').textContent = mc;
+    document.getElementById('stMutualD').textContent = md;
+    const out = document.getElementById('outBox');
+    out.className = 'g-callout ' + (y>=5 ? 'g-callout-good' : 'g-callout-warn');
+    out.innerHTML = '<strong>You chose ' + you + ' · Partner chose ' + opp + ' → You earned ' + y + ', Partner earned ' + o + '.</strong><br>' +
+      'Notice the dilemma: whether your partner shares (8 &gt; 5) or steals (1 &gt; 0), <strong>STEAL strictly dominates SHARE</strong> — yet mutual Steal (1,1) hurts both players compared to (5,5)!';
+    GTGame.notifyParent({ weekId: 'w4', completeStage: 'play' });
+  }
+  document.getElementById('btnShare').addEventListener('click', () => play('SHARE'));
+  document.getElementById('btnSteal').addEventListener('click', () => play('STEAL'));
+})();
+</script>
+</body>
+</html>

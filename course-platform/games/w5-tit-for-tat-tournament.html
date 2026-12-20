@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W5: Tit-for-Tat Tournament</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 5 · Play (Repeated Games · Lange &amp; Baylor, 2007)</span>
+      <h1>Tit-for-Tat Tournament &amp; Rule Builder</h1>
+      <p>Part 1: Guess the hidden strategy. Part 2: Build your own strategy and enter a round-robin tournament!</p>
+    </div>
+    <span class="g-pill">Payoffs: C/C=3, D/D=1, D/C=5/0</span>
+  </div>
+
+  <!-- Part 1 -->
+  <div class="g-panel">
+    <h3 style="margin:0 0 0.4rem;color:#1e3a5f;font-size:1rem;">Part 1: Play 10 Rounds Against a Hidden Partner</h3>
+    <div class="g-row">
+      <button class="g-btn g-btn-accent" id="pCoop">COOPERATE (C)</button>
+      <button class="g-btn g-btn-danger" id="pDef">DEFECT (D)</button>
+      <button class="g-btn g-btn-sm" id="pReset">New Hidden Partner</button>
+      <span class="g-pill" id="pRound">Round 0 / 10</span>
+    </div>
+    <p id="pScore" class="g-muted" style="margin:0.5rem 0 0.3rem;">You: 0 pts · Partner: 0 pts</p>
+    <div id="pHist" style="font-family:monospace;font-size:0.86rem;"></div>
+    <div id="pGuessRow" class="g-row g-mt g-hidden">
+      <select id="pGuessSel" class="g-input" style="min-height:38px;">
+        <option value="tft">Tit-for-Tat (copies my last move)</option>
+        <option value="grudger">Grudger (never forgives 1 defection)</option>
+        <option value="alld">Always Defect</option>
+        <option value="allc">Always Cooperate</option>
+      </select>
+      <button class="g-btn g-btn-primary g-btn-sm" id="pGuessBtn">Check Guess</button>
+    </div>
+    <div id="pGuessOut" class="g-callout g-hidden"></div>
+  </div>
+
+  <!-- Part 2 -->
+  <div class="g-panel">
+    <h3 style="margin:0 0 0.4rem;color:#1e3a5f;font-size:1rem;">Part 2: Build Your Strategy &amp; Run Round-Robin Tournament (20 rounds/match)</h3>
+    <div class="g-grid-2">
+      <div>
+        <label class="g-muted">Strategy Fun Name:</label>
+        <input id="stratName" class="g-input" type="text" value="My NiceBot" maxlength="22" style="width:100%;">
+      </div>
+      <div>
+        <label class="g-muted">Round 1 opening move:</label>
+        <select id="ruleOpen" class="g-input" style="width:100%;">
+          <option value="C">Cooperate (Nice start)</option>
+          <option value="D">Defect (Aggressive start)</option>
+        </select>
+      </div>
+      <div>
+        <label class="g-muted">If partner COOPERATED last round:</label>
+        <select id="ruleAfterC" class="g-input" style="width:100%;">
+          <option value="C">Cooperate</option>
+          <option value="D">Defect (Exploit)</option>
+        </select>
+      </div>
+      <div>
+        <label class="g-muted">If partner DEFECTED last round:</label>
+        <select id="ruleAfterD" class="g-input" style="width:100%;">
+          <option value="D">Defect (Retaliate)</option>
+          <option value="C">Cooperate (Always forgive)</option>
+          <option value="forgive50">Defect, but forgive 50% of time</option>
+        </select>
+      </div>
+    </div>
+    <div class="g-row g-mt">
+      <button class="g-btn g-btn-primary" id="runTournBtn">Run Class Tournament</button>
+    </div>
+    <div id="tournOut" class="g-mt g-hidden"></div>
+  </div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  function payoff(a, b) {
+    if (a==='C' && b==='C') return [3,3];
+    if (a==='D' && b==='D') return [1,1];
+    if (a==='D' && b==='C') return [5,0];
+    return [0,5];
+  }
+  const bots = [
+    { id:'tft', name:'Tit-for-Tat', fn:(my,opp)=>opp.length?opp[opp.length-1]:'C' },
+    { id:'ftft', name:'Forgiving TFT', fn:(my,opp)=>opp.length?(opp[opp.length-1]==='D'&&opp.length>=2&&opp[opp.length-2]==='C'?'C':opp[opp.length-1]):'C' },
+    { id:'grudger', name:'Grudger', fn:(my,opp)=>opp.includes('D')?'D':'C' },
+    { id:'allc', name:'Always Cooperate', fn:()=>'C' },
+    { id:'alld', name:'Always Defect', fn:()=>'D' },
+    { id:'rand', name:'Coin Flipper', fn:()=>Math.random()<0.5?'C':'D' }
+  ];
+
+  // Part 1
+  let secret = bots[0], r = 0, myH = [], opH = [], myS = 0, opS = 0;
+  function newSecret() {
+    const pool = [bots[0], bots[2], bots[3], bots[4]];
+    secret = pool[Math.floor(Math.random()*pool.length)];
+    r=0; myH=[]; opH=[]; myS=0; opS=0;
+    document.getElementById('pRound').textContent = 'Round 0 / 10';
+    document.getElementById('pScore').textContent = 'You: 0 pts · Partner: 0 pts';
+    document.getElementById('pHist').textContent = '';
+    document.getElementById('pGuessRow').classList.add('g-hidden');
+    document.getElementById('pGuessOut').classList.add('g-hidden');
+    document.getElementById('pCoop').disabled = false;
+    document.getElementById('pDef').disabled = false;
+  }
+  function step(m) {
+    if (r >= 10) return;
+    const o = secret.fn(opH, myH);
+    const [a,b] = payoff(m, o);
+    myH.push(m); opH.push(o); myS+=a; opS+=b; r++;
+    document.getElementById('pRound').textContent = 'Round ' + r + ' / 10';
+    document.getElementById('pScore').textContent = 'You: ' + myS + ' pts · Partner: ' + opS + ' pts';
+    document.getElementById('pHist').innerHTML = 'You: &nbsp;&nbsp;&nbsp;&nbsp;' + myH.join(' ') + '<br>Partner: ' + opH.join(' ');
+    if (r === 10) {
+      document.getElementById('pCoop').disabled = true;
+      document.getElementById('pDef').disabled = true;
+      document.getElementById('pGuessRow').classList.remove('g-hidden');
+    }
+  }
+  document.getElementById('pCoop').addEventListener('click', ()=>step('C'));
+  document.getElementById('pDef').addEventListener('click', ()=>step('D'));
+  document.getElementById('pReset').addEventListener('click', newSecret);
+  document.getElementById('pGuessBtn').addEventListener('click', ()=>{
+    const g = document.getElementById('pGuessSel').value;
+    const out = document.getElementById('pGuessOut');
+    const ok = g === secret.id;
+    out.className = 'g-callout ' + (ok?'g-callout-good':'g-callout-warn');
+    out.innerHTML = '<strong>' + (ok ? 'Spot on!' : 'Not quite!') + '</strong> The hidden partner was <strong>' + secret.name + '</strong>.';
+  });
+
+  // Part 2 Tournament
+  document.getElementById('runTournBtn').addEventListener('click', function(){
+    const name = (document.getElementById('stratName').value || 'My Bot').trim().slice(0,22);
+    const open = document.getElementById('ruleOpen').value;
+    const afterC = document.getElementById('ruleAfterC').value;
+    const afterD = document.getElementById('ruleAfterD').value;
+    const userBot = {
+      id: 'user', name: name + ' (You)',
+      fn: (my, opp) => {
+        if (!opp.length) return open;
+        if (opp[opp.length-1] === 'C') return afterC;
+        if (afterD === 'forgive50') return Math.random() < 0.5 ? 'C' : 'D';
+        return afterD;
+      }
+    };
+    const roster = bots.concat([userBot]);
+    const scores = {};
+    roster.forEach(b => scores[b.id] = 0);
+    for (let i = 0; i < roster.length; i++) {
+      for (let j = i; j < roster.length; j++) {
+        let hA = [], hB = [];
+        for (let k = 0; k < 20; k++) {
+          const mA = roster[i].fn(hA, hB);
+          const mB = roster[j].fn(hB, hA);
+          const [pA, pB] = payoff(mA, mB);
+          hA.push(mA); hB.push(mB);
+          scores[roster[i].id] += pA;
+          if (i !== j) scores[roster[j].id] += pB;
+        }
+      }
+    }
+    const ranked = roster.map(b => ({ name: b.name, score: scores[b.id], isYou: b.id==='user' })).sort((a,b)=>b.score-a.score);
+    const chartData = ranked.map(x => ({ label: x.name.slice(0,9), value: x.score, color: x.isYou ? '#d97706' : '#1e3a5f' }));
+    let h = '<table class="g-table"><thead><tr><th>Rank</th><th>Strategy Name</th><th>Total Score</th></tr></thead><tbody>';
+    ranked.forEach((x, idx) => {
+      h += '<tr style="' + (x.isYou?'background:#fef3c7;font-weight:700;':'') + '"><td>#'+(idx+1)+'</td><td>'+GTGame.esc(x.name)+'</td><td>'+x.score+'</td></tr>';
+    });
+    h += '</tbody></table><div class="g-mt">' + GTGame.svgBarChart(chartData, { width: 580, height: 170 }) + '</div>';
+    h += '<div class="g-callout"><strong>Axelrod Takeaway:</strong> Nice, retaliatory, forgiving, and clear strategies (like Tit-for-Tat and Forgiving TFT) thrive across repeated play because they earn steady (3,3) streams without getting farmed.</div>';
+    const box = document.getElementById('tournOut');
+    box.innerHTML = h;
+    box.classList.remove('g-hidden');
+    GTGame.notifyParent({ weekId: 'w5', completeStage: 'play', statKey: 'w5_strat', statVal: name });
+  });
+  newSecret();
+})();
+</script>
+</body>
+</html>

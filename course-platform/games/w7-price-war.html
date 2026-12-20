@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>W7: Mobile Data Price War</title>
+  <link rel="stylesheet" href="../assets/css/game-shared.css">
+</head>
+<body>
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <span class="game-tag">Week 7 · Play (Price Competition)</span>
+      <h1>Price War: Competing Data Providers</h1>
+      <p>Run one of two Sri Lankan mobile data providers over 6 rounds. Pick Low, Medium, or High price!</p>
+    </div>
+    <span class="g-pill" id="rndPill">Round 0 / 6</span>
+  </div>
+
+  <table class="matrix">
+    <thead><tr><th>You \\ Rival (LKR M profit)</th><th>LOW (Rs. 299)</th><th>MED (Rs. 499)</th><th>HIGH (Rs. 699)</th></tr></thead>
+    <tbody>
+      <tr><th>LOW (Rs. 299)</th><td id="p00" class="cell-eq">(20, 20)</td><td id="p01">(45, 10)</td><td id="p02">(55, 5)</td></tr>
+      <tr><th>MED (Rs. 499)</th><td id="p10">(10, 45)</td><td id="p11">(35, 35)</td><td id="p12">(50, 15)</td></tr>
+      <tr><th>HIGH (Rs. 699)</th><td id="p20">(5, 55)</td><td id="p21">(15, 50)</td><td id="p22">(42, 42)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="g-panel">
+    <div class="g-row" style="margin-bottom:0.6rem;">
+      <label class="g-muted">Rival personality:</label>
+      <select id="rivalSel" class="g-input" style="min-height:38px;">
+        <option value="match">Price-Matcher (Tit-for-Tat pricing)</option>
+        <option value="cut">Aggressive Discounter (Always Low)</option>
+      </select>
+      <button class="g-btn g-btn-sm" id="resetBtn">Reset</button>
+    </div>
+    <div class="g-row">
+      <button class="g-btn g-btn-danger" data-p="0">LOW (Rs. 299)</button>
+      <button class="g-btn g-btn-gold" data-p="1">MEDIUM (Rs. 499)</button>
+      <button class="g-btn g-btn-accent" data-p="2">HIGH (Rs. 699)</button>
+    </div>
+  </div>
+
+  <div class="g-stats">
+    <div class="g-stat"><strong id="stYou">0</strong><span>Your Total Profit</span></div>
+    <div class="g-stat"><strong id="stRiv">0</strong><span>Rival Total Profit</span></div>
+    <div class="g-stat"><strong id="stMax">252</strong><span>Max Mutual High (6×42)</span></div>
+  </div>
+  <div id="outBox" class="g-callout g-hidden"></div>
+</div>
+<script src="../assets/js/game-ui.js"></script>
+<script>
+(function(){
+  const pay = [
+    [[20,20],[45,10],[55,5]],
+    [[10,45],[35,35],[50,15]],
+    [[5,55],[15,50],[42,42]]
+  ];
+  const names = ['LOW','MEDIUM','HIGH'];
+  let r=0, youTot=0, rivTot=0, lastYou=2;
+  function clearHL(){ document.querySelectorAll('table.matrix td').forEach(td=>td.classList.remove('cell-hi','cell-sel')); }
+  document.querySelectorAll('[data-p]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if (r >= 6) return;
+      const y = Number(btn.getAttribute('data-p'));
+      const mode = document.getElementById('rivalSel').value;
+      const rv = mode === 'cut' ? 0 : (r === 0 ? 2 : lastYou);
+      const [py, pr] = pay[y][rv];
+      lastYou = y; r++; youTot += py; rivTot += pr;
+      clearHL();
+      document.getElementById('p'+y+rv).classList.add(y===2&&rv===2?'cell-hi':'cell-sel');
+      document.getElementById('rndPill').textContent = 'Round ' + r + ' / 6';
+      document.getElementById('stYou').textContent = youTot;
+      document.getElementById('stRiv').textContent = rivTot;
+      const out = document.getElementById('outBox');
+      out.className = 'g-callout ' + (py>=35?'g-callout-good':'g-callout-warn');
+      out.innerHTML = '<strong>Round ' + r + ': You chose ' + names[y] + ' · Rival chose ' + names[rv] + ' → Profits (' + py + ', ' + pr + ').</strong><br>' +
+        (r===6 ? 'Game over! Compare your profit ('+youTot+') against mutual High (252) and mutual Low price war (120).' : 'Notice how undercutting wins once, then triggers a costly race to LOW (20,20)!');
+      if (r===6) GTGame.notifyParent({ weekId: 'w7', completeStage: 'play' });
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    r=0; youTot=0; rivTot=0; lastYou=2; clearHL();
+    document.getElementById('rndPill').textContent = 'Round 0 / 6';
+    document.getElementById('stYou').textContent = '0';
+    document.getElementById('stRiv').textContent = '0';
+    document.getElementById('outBox').classList.add('g-hidden');
+  });
+})();
+</script>
+</body>
+</html>
