@@ -42,6 +42,7 @@ function AppRoutes() {
   if (!user) {
     return (
       <Routes>
+        <Route path="/embed/game/:slug" element={<StudentSimulationsPage embedMode />} />
         <Route path="*" element={<AuthPage />} />
       </Routes>
     );
@@ -55,44 +56,52 @@ function AppRoutes() {
       : '/admin/dashboard';
 
   return (
-    <AppShell>
-      {user.role === 'student' && (
-        <Routes>
-          <Route path="/student/dashboard" element={<StudentDashboardPage />} />
-          <Route path="/student/modules" element={<StudentModulesPage />} />
-          <Route path="/student/modules/:num" element={<LessonWorkspacePage />} />
-          <Route path="/student/simulations" element={<StudentSimulationsPage />} />
-          <Route path="/student/simulations/:slug" element={<StudentSimulationsPage />} />
-          <Route path="/student/assessments" element={<StudentAssessmentsPage />} />
-          <Route path="/student/discussions" element={<StudentDiscussionsPage />} />
-          <Route path="/student/grades" element={<StudentGradesPage />} />
-          <Route path="*" element={<Navigate to={defaultHome} replace />} />
-        </Routes>
-      )}
+    <Routes>
+      <Route path="/embed/game/:slug" element={<StudentSimulationsPage embedMode />} />
+      <Route
+        path="*"
+        element={
+          <AppShell>
+            {user.role === 'student' && (
+              <Routes>
+                <Route path="/student/dashboard" element={<StudentDashboardPage />} />
+                <Route path="/student/modules" element={<StudentModulesPage />} />
+                <Route path="/student/modules/:num" element={<LessonWorkspacePage />} />
+                <Route path="/student/simulations" element={<StudentSimulationsPage />} />
+                <Route path="/student/simulations/:slug" element={<StudentSimulationsPage />} />
+                <Route path="/student/assessments" element={<StudentAssessmentsPage />} />
+                <Route path="/student/discussions" element={<StudentDiscussionsPage />} />
+                <Route path="/student/grades" element={<StudentGradesPage />} />
+                <Route path="*" element={<Navigate to={defaultHome} replace />} />
+              </Routes>
+            )}
 
-      {user.role === 'instructor' && (
-        <Routes>
-          <Route path="/lecturer/dashboard" element={<LecturerDashboardPage />} />
-          <Route path="/lecturer/modules" element={<LecturerModulesPage />} />
-          <Route path="/lecturer/preview/:num" element={<LessonWorkspacePage previewMode />} />
-          <Route path="/lecturer/grading" element={<LecturerGradingPage />} />
-          <Route path="/lecturer/students" element={<LecturerStudentsPage />} />
-          <Route path="/lecturer/discussions" element={<LecturerDiscussionsPage />} />
-          <Route path="/lecturer/assessments" element={<LecturerAssessmentsPage />} />
-          <Route path="*" element={<Navigate to={defaultHome} replace />} />
-        </Routes>
-      )}
+            {user.role === 'instructor' && (
+              <Routes>
+                <Route path="/lecturer/dashboard" element={<LecturerDashboardPage />} />
+                <Route path="/lecturer/modules" element={<LecturerModulesPage />} />
+                <Route path="/lecturer/preview/:num" element={<LessonWorkspacePage previewMode />} />
+                <Route path="/lecturer/grading" element={<LecturerGradingPage />} />
+                <Route path="/lecturer/students" element={<LecturerStudentsPage />} />
+                <Route path="/lecturer/discussions" element={<LecturerDiscussionsPage />} />
+                <Route path="/lecturer/assessments" element={<LecturerAssessmentsPage />} />
+                <Route path="*" element={<Navigate to={defaultHome} replace />} />
+              </Routes>
+            )}
 
-      {user.role === 'admin' && (
-        <Routes>
-          <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
-          <Route path="/admin/users" element={<AdminUsersPage />} />
-          <Route path="/admin/course" element={<AdminCourseConfigPage />} />
-          <Route path="/admin/audit" element={<AdminAuditPage />} />
-          <Route path="*" element={<Navigate to={defaultHome} replace />} />
-        </Routes>
-      )}
-    </AppShell>
+            {user.role === 'admin' && (
+              <Routes>
+                <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+                <Route path="/admin/users" element={<AdminUsersPage />} />
+                <Route path="/admin/course" element={<AdminCourseConfigPage />} />
+                <Route path="/admin/audit" element={<AdminAuditPage />} />
+                <Route path="*" element={<Navigate to={defaultHome} replace />} />
+              </Routes>
+            )}
+          </AppShell>
+        }
+      />
+    </Routes>
   );
 }
 

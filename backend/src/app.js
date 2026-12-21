@@ -13,6 +13,7 @@ import gameRoutes from './routes/games.js';
 import communityRoutes from './routes/community.js';
 import instructorRoutes from './routes/instructor.js';
 import adminRoutes from './routes/admin.js';
+import moodleRoutes from './routes/moodle.js';
 
 export function createApp() {
   initSchema();
@@ -45,6 +46,7 @@ export function createApp() {
   app.use('/api/community', communityRoutes);
   app.use('/api/instructor', instructorRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/moodle', moodleRoutes);
 
   // Serve built React frontend in production / single-command mode
   if (fs.existsSync(FRONTEND_DIST)) {

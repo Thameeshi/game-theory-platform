@@ -5,20 +5,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Fraunces"', 'Georgia', 'serif'],
-        serif: ['"Fraunces"', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        display: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        paper: '#F6F3EC',
-        cream: '#EFECE3',
-        ink: '#161614',
-        muted: '#5D5A53',
+        paper: '#F8F6F1',
+        cream: '#F1EDE4',
+        ink: '#18181B',
+        muted: '#64625B',
         vermilion: '#D94826',
         pine: '#1D6B4F',
         cobalt: '#2447B3',
-        ochre: '#D18612',
+        ochre: '#C98212',
       },
     },
   },

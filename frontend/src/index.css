@@ -4,23 +4,23 @@
 
 @layer base {
   :root {
-    --bg: #f6f3ec;
+    --bg: #f8f6f1;
     --surface: #ffffff;
-    --surface-soft: #efeae0;
-    --ink: #161614;
-    --ink-soft: #5d5a53;
-    --line: #ded8cc;
-    --ink-line: #161614;
+    --surface-soft: #f2efe8;
+    --ink: #18181b;
+    --ink-soft: #64625b;
+    --line: #e6e2d8;
+    --line-strong: #d4cec0;
   }
 
   .dark {
-    --bg: #161513;
-    --surface: #201e1b;
-    --surface-soft: #2a2723;
-    --ink: #f4f1ea;
-    --ink-soft: #aba59a;
-    --line: #35312c;
-    --ink-line: #49443c;
+    --bg: #141413;
+    --surface: #1c1b19;
+    --surface-soft: #252320;
+    --ink: #f4f2ec;
+    --ink-soft: #a19d94;
+    --line: #2d2b27;
+    --line-strong: #3e3b36;
   }
 
   html {
@@ -31,57 +31,52 @@
   body {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
-/* Clean Academic LMS Surface Card */
+/* Clean, calm modern LMS card */
 .editorial-card {
   background-color: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(22, 22, 20, 0.04);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .editorial-card-interactive:hover {
-  transform: translateY(-1.5px);
-  border-color: var(--ink-line);
-  box-shadow: 0 4px 12px rgba(22, 22, 20, 0.08);
+  border-color: var(--line-strong);
+  box-shadow: 0 6px 20px rgba(24, 24, 27, 0.06);
+  transform: translateY(-1px);
 }
 
-.editorial-card-interactive:active {
-  transform: translateY(0);
-}
-
-/* Crisp Primary / Action Button */
+/* Crisp modern SaaS button (no heavy comic borders) */
 .btn-tactile {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  font-weight: 700;
-  border-radius: 12px;
-  border: 1.5px solid #161614;
-  box-shadow: 0 2px 0 #161614;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
-}
-
-.dark .btn-tactile {
-  border-color: #3f3a34;
-  box-shadow: 0 2px 0 #0b0a09;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.06);
+  transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease, transform 0.12s ease;
 }
 
 .btn-tactile:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 0 #161614;
+  filter: brightness(0.96);
 }
 
 .btn-tactile:active:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 #161614;
+  transform: scale(0.99);
 }
 
 .btn-tactile:disabled {
@@ -91,7 +86,7 @@
 
 .glass-surface {
   background-color: var(--surface);
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
 }
 
 .tabular-nums {

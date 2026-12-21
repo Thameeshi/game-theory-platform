@@ -8,7 +8,7 @@ import { api } from '../../lib/api';
 import { sfx } from '../../lib/sfx';
 import type { GameSpec } from '../../types';
 
-export function StudentSimulationsPage() {
+export function StudentSimulationsPage({ embedMode = false }: { embedMode?: boolean }) {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { course } = useAuth();
@@ -16,10 +16,21 @@ export function StudentSimulationsPage() {
   const [topicFilter, setTopicFilter] = useState<'all' | 'foundations' | 'dilemmas' | 'applications'>('all');
 
   useEffect(() => {
+    if (embedMode) return;
     api<{ games: GameSpec[] }>('/api/games')
       .then((d) => setGames(d.games || []))
       .catch(() => {});
-  }, [slug]);
+  }, [slug, embedMode]);
+
+  if (embedMode && slug) {
+    return (
+      <div className="min-h-screen bg-[#F8F6F1] dark:bg-[#141413] text-[#18181B] dark:text-[#F4F2EC] p-4 sm:p-6">
+        <div className="max-w-4xl mx-auto">
+          <GameRenderer slug={slug} />
+        </div>
+      </div>
+    );
+  }
 
   if (slug) {
     const current = games.find((g) => g.slug === slug);
@@ -28,16 +39,16 @@ export function StudentSimulationsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => navigate('/student/simulations')}
-            className="text-sm font-semibold text-[#5D5A53] hover:text-[#161614] dark:hover:text-white inline-flex items-center gap-1.5"
+            className="text-sm font-medium text-[#64625B] hover:text-[#18181B] dark:hover:text-white inline-flex items-center gap-1.5"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Simulation Lab
+            <ArrowLeft className="w-4 h-4" /> All Simulations
           </button>
           {current?.weekNum && (
             <button
               onClick={() => navigate(`/student/modules/${current.weekNum}`)}
-              className="text-xs font-bold text-[#2447B3] hover:underline"
+              className="text-xs font-semibold text-[#2447B3] hover:underline"
             >
-              Go to Week {current.weekNum} Lesson Workspace →
+              Open Week {current.weekNum} Lesson →
             </button>
           )}
         </div>
@@ -63,35 +74,29 @@ export function StudentSimulationsPage() {
   });
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-[#D94826] font-bold mb-1">
-            Experiential Game Theory Lab
-          </p>
-          <h1 className="font-display text-3xl font-bold">Interactive Simulations (10)</h1>
-          <p className="text-sm text-[#5D5A53] dark:text-[#ABA59A] mt-1 max-w-2xl">
-            Experiment with every strategic environment from Weeks 1 to 8. Scores automatically update your module
-            progress and anonymous nickname leaderboards.
+          <h1 className="font-display text-2xl sm:text-3xl font-bold">Simulations</h1>
+          <p className="text-sm text-[#64625B] dark:text-[#A19D94] mt-1">
+            Ten interactive strategic experiments across Weeks 1–8.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-[#EFEAE0] dark:bg-[#201E1B] border border-[#DED8CC] dark:border-[#35312C]">
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#F2EFE8] dark:bg-[#1C1B19] border border-[#E6E2D8] dark:border-[#2D2B27]">
           {(
             [
               ['all', 'All (10)'],
-              ['foundations', 'Weeks 1–3 · Equilibrium'],
-              ['dilemmas', 'Weeks 4–5 · Dilemmas'],
-              ['applications', 'Weeks 6–8 · Trees & Markets'],
+              ['foundations', 'Equilibrium'],
+              ['dilemmas', 'Dilemmas'],
+              ['applications', 'Markets & Security'],
             ] as const
           ).map(([id, label]) => (
             <button
               key={id}
               onClick={() => setTopicFilter(id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                topicFilter === id
-                  ? 'bg-[#161614] text-white dark:bg-[#F4F1EA] dark:text-[#161614]'
-                  : 'text-[#5D5A53] dark:text-[#ABA59A] hover:text-[#161614]'
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                topicFilter === id ? 'bg-white dark:bg-[#2A2825] shadow-xs' : 'text-[#64625B]'
               }`}
             >
               {label}
@@ -100,7 +105,7 @@ export function StudentSimulationsPage() {
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {filtered.map((g) => (
           <button
             key={g.slug}
@@ -112,32 +117,28 @@ export function StudentSimulationsPage() {
           >
             <div className="space-y-3">
               <div className="relative">
-                <GameArtwork slug={g.slug} className="w-full h-36 rounded-xl border border-[#DED8CC]" />
+                <GameArtwork slug={g.slug} className="w-full h-40 rounded-xl border border-[#E6E2D8]" />
                 {g.bestScore !== null && g.bestScore !== undefined && (
-                  <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#161614]/90 text-white font-mono text-[11px] font-bold">
+                  <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#18181B]/85 text-white text-xs font-semibold tabular-nums">
                     <Trophy className="w-3 h-3 text-[#FBBF24]" /> {g.bestScore}
                   </span>
                 )}
               </div>
               <div>
-                <div className="flex items-center justify-between text-xs font-mono text-[#5D5A53] dark:text-[#ABA59A]">
-                  <span className="font-bold text-[#1D6B4F]">WEEK {g.weekNum}</span>
+                <div className="flex items-center justify-between text-xs text-[#64625B]">
+                  <span className="font-semibold text-[#1D6B4F]">Week {g.weekNum}</span>
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" /> {g.duration}
                   </span>
                 </div>
-                <h2 className="font-display text-lg font-bold mt-1 leading-snug">{g.title}</h2>
-                <p className="text-xs text-[#5D5A53] dark:text-[#ABA59A] mt-1 line-clamp-3 leading-relaxed">
-                  {g.desc}
-                </p>
+                <h2 className="font-display text-lg font-bold mt-1">{g.title}</h2>
+                <p className="text-xs sm:text-sm text-[#64625B] dark:text-[#A19D94] mt-1 line-clamp-2">{g.desc}</p>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#DED8CC] dark:border-[#35312C] flex items-center justify-between text-xs font-bold">
-              <span className="text-[#D94826]">Launch simulation</span>
-              <span className="font-mono text-[#5D5A53]">
-                {g.plays ? `${g.plays} play${g.plays > 1 ? 's' : ''}` : 'Start'} <ArrowRight className="inline w-3.5 h-3.5" />
-              </span>
+            <div className="pt-3 border-t border-[#E6E2D8] dark:border-[#2D2B27] flex items-center justify-between text-xs font-semibold text-[#D94826]">
+              <span>Launch simulation</span>
+              <ArrowRight className="w-4 h-4" />
             </div>
           </button>
         ))}

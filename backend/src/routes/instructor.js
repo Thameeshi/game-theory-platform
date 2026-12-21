@@ -41,7 +41,7 @@ router.get('/analytics', (_req, res) => {
 
   const surveyComments = db
     .prepare(
-      'SELECT s.comment, s.engagement, s.usability, s.enjoyment, s.mobile_ease, s.submitted_at, u.nickname FROM surveys s JOIN users u ON u.id = s.user_id WHERE s.comment != "" ORDER BY s.submitted_at DESC LIMIT 10'
+      "SELECT s.comment, s.engagement, s.usability, s.enjoyment, s.mobile_ease, s.submitted_at, u.nickname FROM surveys s JOIN users u ON u.id = s.user_id WHERE s.comment != '' ORDER BY s.submitted_at DESC LIMIT 10"
     )
     .all();
 

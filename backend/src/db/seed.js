@@ -56,7 +56,37 @@ export function seedDatabase() {
   }
 
   const count = db.prepare('SELECT COUNT(*) AS c FROM users').get().c;
-  if (count > 0) return;
+  if (count > 0) {
+    // Idempotently upgrade any existing DB from earlier iterations
+    db.prepare(
+      "UPDATE announcements SET title = REPLACE(title, 'IS 4000', 'IM 2204'), body = REPLACE(body, ' or inside Moodle', '') WHERE title LIKE '%IS 4000%' OR body LIKE '%Moodle%'"
+    ).run();
+    const gCount = db.prepare('SELECT COUNT(*) AS c FROM equilibrium_gallery').get().c;
+    if (gCount === 0) {
+      const anyStudent = db.prepare("SELECT id FROM users WHERE role = 'student' ORDER BY id LIMIT 1").get();
+      if (anyStudent) {
+        db.prepare(
+          'INSERT INTO equilibrium_gallery (user_id, week_id, title, scenario, equilibrium_note) VALUES (?, ?, ?, ?, ?)'
+        ).run(
+          anyStudent.id,
+          'w2',
+          'The Corridor Side-Step Dance',
+          'Two students walk toward each other in the IT faculty corridor and both step left, then both step right, blocking each other twice before passing.',
+          'Two pure Nash equilibria (Both keep Left, Both keep Right) — failing to align on a focal convention puts players in an awkward loop!'
+        );
+        db.prepare(
+          'INSERT INTO equilibrium_gallery (user_id, week_id, title, scenario, equilibrium_note) VALUES (?, ?, ?, ?, ?)'
+        ).run(
+          anyStudent.id,
+          'w4',
+          'The Shared Kettle Refill Standoff',
+          'Everyone in the study room wants hot water for coffee, but nobody refills the empty kettle hoping the next person will boil it.',
+          'Classic public-goods Prisoner’s Dilemma: waiting dominates individually, leaving everyone with cold coffee.'
+        );
+      }
+    }
+    return;
+  }
 
   const insertUser = db.prepare(`
     INSERT INTO users (username, email, full_name, nickname, index_number, role, password_hash, password_salt)

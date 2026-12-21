@@ -13,11 +13,11 @@ export function buildSecurityMiddleware() {
         fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
         imgSrc: ["'self'", 'data:', 'blob:'],
         connectSrc: ["'self'", ...ENV.CORS_ORIGINS],
-        frameAncestors: ["'self'"],
+        frameAncestors: ["'self'", 'https://*.moodlecloud.com', 'https://*.moodle.org', 'http://localhost:8080'],
       },
     },
     crossOriginEmbedderPolicy: false,
-    crossOriginResourcePolicy: { policy: 'same-origin' },
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
   });
 
   const corsMiddleware = cors((req, cb) => {
