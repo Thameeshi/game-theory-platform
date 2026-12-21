@@ -1,43 +1,59 @@
-# Playing to Learn: Strategic Thinking & Game Theory (IS 4000 — Group 01)
+# Equilibrium LMS — IM 2204 Strategic Thinking & Game Theory
 
-Complete, offline-first, Moodle-ready online course implementation and Part 4 presentation package for **IS 4000 – Educational Technology** (B.Sc. (Hons) in Information Technology & Management).
+An experiential, role-based Learning Management System for **IM 2204: Strategic Thinking & Game Theory** (*B.Sc. (Hons) in Information Technology & Management, Level 2*).
 
-> **Module Code Note:** The assessment brief PDF filename reads `IS 4510`, while the PDF header and submitted reports (Parts 1–3) use `IS 4000`. All generated materials consistently use `IS 4000`; confirm with the module examiner if needed before presenting.
+Every weekly module implements a structured five-stage pedagogical loop (**Play → Reflect → Learn → Practice → Discuss**) anchored in **Social Constructivism**, **Kolb’s Experiential Learning Cycle**, the **Revised Bloom’s Taxonomy**, **SOLO Taxonomy** rubrics, and **ADDIE / ASSURE** instructional design.
 
-## Group 01 Members
-| Student Name | Index Number | Course Slice | Live Demo Segment |
-| --- | --- | --- | --- |
-| Senadheera S.T.S | `225101X` | Weeks 1–2 | Course Hub, Demo Mode, W2 Best-Response Matrix |
-| Perera K.H.M | `225119J` | Weeks 3–4 | Theories, Penalty Shootout, Share or Steal |
-| Demindi K A C | `225118F` | Weeks 5–6 | Tit-for-Tat Tournament, Coin Race, Tree Builder |
-| Mewanmith M.P.S | `225071D` | Weeks 7–8 | Guard the Servers, Capstone, Gradebook & Pilot Plan |
+---
 
-## Quick Start (Zero Installation Required)
-1. **Launch the interactive course immediately (works offline):**
-   - Double-click `course-platform/index.html` in Chrome, Safari, Edge, or Firefox.
-   - Click **Demo Mode: ON** in the top navigation bar to populate realistic sample progress, quiz scores, SOLO-graded journals, wiki content, forum posts, and badges.
-2. **Open the Part 4 PowerPoint presentation:**
-   - Open `presentation/Playing_to_Learn_Game_Theory_Part4.pptx` (24 widescreen 16:9 slides with speaker notes).
-3. **Import into Moodle LMS (MoodleCloud or Local Docker):**
-   - Follow [`docs/MOODLE_SETUP_GUIDE.md`](docs/MOODLE_SETUP_GUIDE.md).
-   - Ready-to-import files live in `moodle-import/` (`game-theory-all-questions.xml`, `.gift`, `badges-spec.json`, `solo-rubrics.json`, `docker-compose.moodle.yml`).
+## Role-Separated Portals
 
-## Repository Structure
-- `course-platform/` — Zero-dependency, mobile-first LMS companion platform
-  - `index.html` / `week.html` — Course Hub & dynamic 5-stage Lesson Viewer
-  - `games/` — All **10 standalone HTML5 games** (Moodle iframe-ready, <35 KB each)
-  - `tools/` — All **8 H5P-style interactive practice tools**
-  - `resources/` — **10 downloadable low-data PDFs** (syllabus, W1–W8 notes/briefs, SOLO rubrics & survey)
-  - `assets/` — Design tokens, responsive CSS, SVG course map, state store, curriculum & 74-MCQ bank
-- `moodle-import/` — Moodle XML & GIFT question banks, manifests, SOLO rubrics, survey & optional Docker Compose
-- `presentation/` — `Playing_to_Learn_Game_Theory_Part4.pptx` + `slide_content_summary.md`
-- `docs/` — Architecture, Moodle setup guide, Presenter scripts (4× 10 min + Q&A), and Video scripts
-- `scripts/` — Reproducible pure-Python builders (`build_pdfs.py`, `build_moodle_exports.py`, `build_pptx.py`, `verify_all.py`)
+Each user role authenticates into a dedicated full-width workspace with isolated navigation and permissions:
 
-## Regenerate & Verify Everything
+| Role | Default Portal | Demo Username / Email | Demo Password | Key Capabilities |
+| :--- | :--- | :--- | :--- | :--- |
+| **Student** | `/student/dashboard` | `student` (`senadheera.22@itm.ac.lk`) | `Student@2026` | 8 weekly modules, 10 live simulations, multimedia lectures (audio narration + transcripts + offline notes), labs, quizzes, SOLO journals, group wiki, peer capstone review, 100% gradebook & badges |
+| **Lecturer** | `/lecturer/dashboard` | `instructor` (`t.sandanayake@itm.ac.lk`) | `Teach@2026` | Cohort engagement & ADDIE Pre→Post learning gains, module visibility & 48h window controls, live drop-in scheduling, SOLO Taxonomy grading studio, student transcripts, CSV gradebook export, forum facilitation, 74-question item bank |
+| **Admin** | `/admin/dashboard` | `admin` (`lms.admin@itm.ac.lk`) | `Admin@2026` | Platform & SQLite WAL telemetry, user provisioning, role assignment, password resets, account suspension, module weighting verification, system JSON snapshot export, immutable security audit logs |
+
+---
+
+## Local Development & Single-Command Production Run
+
+**Prerequisite:** Node.js `>= 22.5.0` (uses Node’s native `node:sqlite` in WAL mode — zero external database server required).
+
 ```bash
-python3 scripts/build_pdfs.py
-python3 scripts/build_moodle_exports.py
-python3 scripts/build_pptx.py
-python3 scripts/verify_all.py
+# 1. Install dependencies
+npm run install:all
+
+# 2. Build the React frontend into frontend/dist
+npm run build
+
+# 3. Start the unified Express + SPA server (http://localhost:3001)
+npm start
 ```
+
+For hot-reloading development in two terminals:
+
+```bash
+npm run dev:backend   # API on http://localhost:3001
+npm run dev:frontend  # Vite dev server on http://localhost:5173
+```
+
+---
+
+## Hosting & Cloud Deployment (Free & Ready in 2 Minutes)
+
+Because the backend serves both the REST API (`/api/*`) and the compiled React SPA (`frontend/dist`) from a single Node 22 process, you can deploy the entire platform as **one service** with zero CORS hassle.
+
+### Option A: Deploy on Render (Free Web Service via GitHub)
+1. Push this repository to GitHub.
+2. Go to [Render Dashboard](https://dashboard.render.com/) → **New +** → **Blueprint** (or **Web Service**).
+3. Connect your GitHub repository — Render automatically detects `render.yaml` and `Dockerfile`.
+4. Click **Deploy**. Render builds the Docker image (`node:22-alpine`), verifies `/api/health`, and gives you a live `https://equilibrium-lms-xxxx.onrender.com` URL.
+
+### Option B: Deploy on Railway (Recommended for Persistent SQLite Volume)
+1. Push this repository to GitHub.
+2. Go to [Railway](https://railway.app/) → **New Project** → **Deploy from GitHub repo**.
+3. Railway automatically builds using the root `Dockerfile`.
+4. *(Optional)* Add a Railway **Volume** mounted at `/app/backend/data` so student submissions and grades persist across redeploys, then click **Generate Domain** under Networking.
