@@ -104,7 +104,7 @@ export function AuthPage() {
         </div>
 
         <div className="text-xs text-[#64625B]">
-          Faculty of Information Technology · Coordinator: Prof. Thanuja Sandanayake
+          Faculty of Information Technology · Coordinator: Dr. Aravinda Fernando
         </div>
       </div>
 
@@ -132,7 +132,7 @@ export function AuthPage() {
                 onChange={(e) => setIdentifier(e.target.value)}
                 required
                 autoComplete="username"
-                placeholder={mode === 'login' ? 'senadheera.22@itm.ac.lk' : 'kavindu22'}
+                placeholder={mode === 'login' ? 'alex.silva@itm.ac.lk' : 'alex22'}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F6F1] border border-[#E6E2D8] focus:border-[#18181B] focus:bg-white outline-none text-sm transition-colors"
               />
             </div>
@@ -146,7 +146,7 @@ export function AuthPage() {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       required
-                      placeholder="Perera K.A."
+                      placeholder="Alex Silva"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F6F1] border border-[#E6E2D8] focus:border-[#18181B] focus:bg-white outline-none text-sm"
                     />
                   </div>

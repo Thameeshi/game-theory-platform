@@ -12,8 +12,8 @@ Each user role authenticates into a dedicated full-width workspace with isolated
 
 | Role | Default Portal | Demo Username / Email | Demo Password | Key Capabilities |
 | :--- | :--- | :--- | :--- | :--- |
-| **Student** | `/student/dashboard` | `student` (`senadheera.22@itm.ac.lk`) | `Student@2026` | 8 weekly modules, 10 live simulations, multimedia lectures (audio narration + transcripts + offline notes), labs, quizzes, SOLO journals, group wiki, peer capstone review, 100% gradebook & badges |
-| **Lecturer** | `/lecturer/dashboard` | `instructor` (`t.sandanayake@itm.ac.lk`) | `Teach@2026` | Cohort engagement & ADDIE Pre→Post learning gains, module visibility & 48h window controls, live drop-in scheduling, SOLO Taxonomy grading studio, student transcripts, CSV gradebook export, forum facilitation, 74-question item bank |
+| **Student** | `/student/dashboard` | `student` (`alex.silva@itm.ac.lk`) | `Student@2026` | 8 weekly modules, 10 live simulations, multimedia lectures (audio narration + transcripts + offline notes), labs, quizzes, SOLO journals, group wiki, peer capstone review, 100% gradebook & badges |
+| **Lecturer** | `/lecturer/dashboard` | `instructor` (`a.fernando@itm.ac.lk`) | `Teach@2026` | Cohort engagement & ADDIE Pre→Post learning gains, module visibility & 48h window controls, live drop-in scheduling, SOLO Taxonomy grading studio, student transcripts, CSV gradebook export, forum facilitation, 74-question item bank & MoodleCloud XML/iframe export |
 | **Admin** | `/admin/dashboard` | `admin` (`lms.admin@itm.ac.lk`) | `Admin@2026` | Platform & SQLite WAL telemetry, user provisioning, role assignment, password resets, account suspension, module weighting verification, system JSON snapshot export, immutable security audit logs |
 
 ---

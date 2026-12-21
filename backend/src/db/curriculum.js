@@ -13,15 +13,15 @@ export const COURSE_META = {
   degree: 'B.Sc. (Hons) in Information Technology & Management',
   department: 'Department of Information Technology & Management',
   institution: 'Faculty of Information Technology',
-  examiner: 'Prof. Thanuja Sandanayake',
+  examiner: 'Dr. Aravinda Fernando',
   durationWeeks: 8,
   weeklyHours: '3 – 3.5 hrs / week (180–210 min)',
   deliveryMode: 'Asynchronous online (48-hour simulation windows) + optional weekly recorded live drop-in',
   members: [
-    { name: 'Senadheera S.T.S', index: '225101X', weeks: 'Weeks 1–2', focus: 'Foundations, Course Hub & Matrix Lab' },
-    { name: 'Perera K.H.M', index: '225119J', weeks: 'Weeks 3–4', focus: 'Learning Theories, Mixed Strategies & Dilemma' },
-    { name: 'Demindi K A C', index: '225118F', weeks: 'Weeks 5–6', focus: 'Repeated Games, Trees & Social Layer' },
-    { name: 'Mewanmith M.P.S', index: '225071D', weeks: 'Weeks 7–8', focus: 'Market Decisions, Security, Capstone & Pilot' },
+    { name: 'Alex Silva', index: '220104A', weeks: 'Weeks 1–2', focus: 'Foundations, Course Hub & Matrix Lab' },
+    { name: 'Maya Fernando', index: '220118C', weeks: 'Weeks 3–4', focus: 'Learning Theories, Mixed Strategies & Dilemma' },
+    { name: 'Nimal Jayasinghe', index: '220125K', weeks: 'Weeks 5–6', focus: 'Repeated Games, Trees & Social Layer' },
+    { name: 'Tara Mendis', index: '220132M', weeks: 'Weeks 7–8', focus: 'Market Decisions, Security, Capstone & Pilot' },
   ],
 };
 
