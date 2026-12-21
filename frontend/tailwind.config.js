@@ -6,8 +6,8 @@ export default {
     extend: {
       fontFamily: {
         display: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
-        sans: ['"Inter"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
         paper: '#F8F6F1',

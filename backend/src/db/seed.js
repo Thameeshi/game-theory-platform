@@ -55,6 +55,49 @@ export function seedDatabase() {
     insertWeek.run(w.id, d.schedule, d.url, d.note);
   }
 
+  // Ensure starter lecturer-shared materials exist (idempotent for existing DBs too)
+  const matCount = db.prepare('SELECT COUNT(*) AS c FROM week_materials').get().c;
+  if (matCount === 0) {
+    const staff = db.prepare("SELECT id FROM users WHERE role = 'instructor' ORDER BY id LIMIT 1").get();
+    if (staff) {
+      const addMat = db.prepare(
+        'INSERT INTO week_materials (week_id, author_id, title, kind, description, url) VALUES (?, ?, ?, ?, ?, ?)'
+      );
+      addMat.run(
+        'w1',
+        staff.id,
+        'Week 1 Quick Start Guide',
+        'note',
+        'Start by playing "Guess 2/3 of the Average" once before reading the slides. Think about what your classmates are likely to pick!',
+        ''
+      );
+      addMat.run(
+        'w2',
+        staff.id,
+        '2×2 Matrix Cheat Sheet',
+        'slides',
+        'A simple step-by-step guide to finding Best Responses and circling Nash Equilibria in any 2-player table.',
+        ''
+      );
+      addMat.run(
+        'w3',
+        staff.id,
+        'Penalty Kick Pattern Tip',
+        'note',
+        'After 10 kicks in Penalty Shootout, check your Shot Map: if you pick one corner more than half the time, the AI keeper catches you.',
+        ''
+      );
+      addMat.run(
+        'w4',
+        staff.id,
+        'Mid-Course Revision Checklist',
+        'pdf',
+        'Covers Weeks 1 to 4: players & payoffs, Nash equilibrium, mixed strategies, and spotting a Prisoner’s Dilemma.',
+        ''
+      );
+    }
+  }
+
   const count = db.prepare('SELECT COUNT(*) AS c FROM users').get().c;
   if (count > 0) {
     // Idempotently upgrade any existing DB to clean dummy names & IM 2204 branding
@@ -309,4 +352,13 @@ export function seedDatabase() {
   );
   insertSurvey.run(userIds.nimal, 5, 5, 5, 5, 'Playing the game before seeing the matrix made Nash equilibrium click immediately on my phone.');
   insertSurvey.run(userIds.maya, 5, 4, 5, 5, 'Penalty Shootout and Tit-for-Tat Tournament were super engaging and low-data.');
+
+  // Starter shared materials so Lecturer & Student courses visibly connect from day one
+  const addMat = db.prepare(
+    'INSERT INTO week_materials (week_id, author_id, title, kind, description, url) VALUES (?, ?, ?, ?, ?, ?)'
+  );
+  addMat.run('w1', userIds.instructor, 'Week 1 Quick Start Guide', 'note', 'Start by playing "Guess 2/3 of the Average" once before reading the slides. Think about what your classmates are likely to pick!', '');
+  addMat.run('w2', userIds.instructor, '2×2 Matrix Cheat Sheet', 'slides', 'A simple step-by-step guide to finding Best Responses and circling Nash Equilibria in any 2-player table.', '');
+  addMat.run('w3', userIds.instructor, 'Penalty Kick Pattern Tip', 'note', 'After 10 kicks in Penalty Shootout, check your Shot Map: if you pick one corner more than half the time, the AI keeper catches you.', '');
+  addMat.run('w4', userIds.instructor, 'Mid-Course Revision Checklist', 'pdf', 'Covers Weeks 1 to 4: players & payoffs, Nash equilibrium, mixed strategies, and spotting a Prisoner’s Dilemma.', '');
 }

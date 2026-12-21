@@ -9,6 +9,16 @@ import { getUserProgressSummary } from '../services/grading.js';
 const router = Router();
 router.use(requireAuth, requireRole('instructor', 'admin'));
 
+function friendlySubmissionTitle(row) {
+  if (row.kind === 'journal') {
+    if (row.ref_id === 'j1') return 'Reflective Journal 1';
+    if (row.ref_id === 'j2') return 'Reflective Journal 2';
+    return 'Reflective Journal';
+  }
+  if (row.kind === 'wiki') return row.ref_id || 'Group Strategy Report';
+  return row.ref_id || 'Final Capstone Case Study';
+}
+
 router.get('/analytics', (_req, res) => {
   const students = db
     .prepare(
@@ -45,6 +55,11 @@ router.get('/analytics', (_req, res) => {
     )
     .all();
 
+  const matRows = db.prepare('SELECT week_id, COUNT(*) AS c FROM week_materials GROUP BY week_id').all();
+  const matMap = Object.fromEntries(matRows.map((r) => [r.week_id, r.c]));
+  const pubRows = db.prepare('SELECT week_id, is_published FROM week_settings').all();
+  const pubMap = Object.fromEntries(pubRows.map((r) => [r.week_id, Boolean(r.is_published)]));
+
   // Weekly engagement breakdown across all 8 weeks
   const weeklyProgress = WEEKS.map((w) => {
     const completedStudents = cohort.filter((st) =>
@@ -60,17 +75,61 @@ router.get('/analytics', (_req, res) => {
       completedStudents,
       activeStudents,
       totalStudents: cohort.length,
+      materialCount: matMap[w.id] || 0,
+      isPublished: pubMap[w.id] !== false,
     };
   });
 
-  const pendingJournals = db.prepare('SELECT COUNT(*) AS c FROM journals WHERE score IS NULL').get().c;
-  const pendingWikis = db.prepare('SELECT COUNT(*) AS c FROM wiki_reports WHERE score IS NULL').get().c;
-  const pendingCapstones = db.prepare('SELECT COUNT(*) AS c FROM capstones WHERE score IS NULL').get().c;
+  // Pending submissions preview for the Lecturer To-Do list
+  const pJournals = db
+    .prepare(
+      "SELECT 'journal' AS kind, j.id, j.journal_id AS ref_id, j.week_id, u.full_name, j.updated_at FROM journals j JOIN users u ON u.id = j.user_id WHERE j.score IS NULL ORDER BY j.updated_at DESC"
+    )
+    .all();
+  const pWikis = db
+    .prepare(
+      "SELECT 'wiki' AS kind, w.id, w.strategy_name AS ref_id, 'w5' AS week_id, u.full_name, w.updated_at FROM wiki_reports w JOIN users u ON u.id = w.user_id WHERE w.score IS NULL ORDER BY w.updated_at DESC"
+    )
+    .all();
+  const pCaps = db
+    .prepare(
+      "SELECT 'capstone' AS kind, c.id, c.title AS ref_id, 'w8' AS week_id, u.full_name, c.updated_at FROM capstones c JOIN users u ON u.id = c.user_id WHERE c.score IS NULL ORDER BY c.updated_at DESC"
+    )
+    .all();
+  const pendingItems = [...pJournals, ...pWikis, ...pCaps].map((r) => ({
+    ...r,
+    displayTitle: friendlySubmissionTitle(r),
+  }));
+
+  // Discussion weeks where students posted but no lecturer has replied yet
+  const forumStats = db
+    .prepare(`
+      SELECT f.week_id,
+             SUM(CASE WHEN u.role = 'student' THEN 1 ELSE 0 END) AS student_posts,
+             SUM(CASE WHEN u.role IN ('instructor', 'admin') THEN 1 ELSE 0 END) AS staff_posts
+      FROM forum_posts f
+      JOIN users u ON u.id = f.user_id
+      GROUP BY f.week_id
+    `)
+    .all();
+  const unansweredWeeks = forumStats
+    .filter((f) => f.student_posts > 0 && f.staff_posts === 0)
+    .map((f) => {
+      const w = WEEKS.find((x) => x.id === f.week_id);
+      return { weekId: f.week_id, weekNum: w?.num || 1, title: w?.title || f.week_id, studentPosts: f.student_posts };
+    });
+
+  const materialsCount = db.prepare('SELECT COUNT(*) AS c FROM week_materials').get().c;
+  const publishedWeeksCount = WEEKS.filter((w) => pubMap[w.id] !== false).length;
 
   return res.json({
     cohort,
     weeklyProgress,
-    pendingGradingCount: pendingJournals + pendingWikis + pendingCapstones,
+    pendingGradingCount: pendingItems.length,
+    pendingItems: pendingItems.slice(0, 6),
+    unansweredWeeks,
+    materialsCount,
+    publishedWeeksCount,
     classAvgGrade: avg(grades) ?? 0,
     pilotEvaluation: {
       studentCount: cohort.length,
@@ -218,7 +277,48 @@ router.get('/submissions', (_req, res) => {
     `)
     .all();
 
-  return res.json({ submissions: [...journals, ...wikis, ...capstones] });
+  const all = [...journals, ...wikis, ...capstones].map((row) => ({
+    ...row,
+    display_title: friendlySubmissionTitle(row),
+  }));
+  return res.json({ submissions: all });
+});
+
+const materialSchema = z.object({
+  weekId: z.string().regex(/^w[1-8]$/),
+  title: z.string().trim().min(2).max(120),
+  kind: z.enum(['note', 'slides', 'pdf', 'video', 'link']).default('note'),
+  description: z.string().trim().max(1000).default(''),
+  url: z
+    .string()
+    .trim()
+    .max(500)
+    .default('')
+    .refine((v) => !v || /^https?:\/\//i.test(v), 'Link must start with http:// or https://'),
+});
+
+router.post('/materials', validateBody(materialSchema), (req, res) => {
+  const { weekId, title, kind, description, url } = req.validated;
+  const info = db
+    .prepare('INSERT INTO week_materials (week_id, author_id, title, kind, description, url) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(weekId, req.user.id, title, kind, description, url);
+  const created = db
+    .prepare(
+      `SELECT m.id, m.week_id, m.title, m.kind, m.description, m.url, m.created_at,
+              u.full_name AS author_name, u.role AS author_role
+       FROM week_materials m JOIN users u ON u.id = m.author_id
+       WHERE m.id = ?`
+    )
+    .get(Number(info.lastInsertRowid));
+  logAudit(req.user.id, 'lecturer.material_add', `${weekId}:${title}`, req.ip, { kind });
+  return res.status(201).json({ material: created });
+});
+
+router.delete('/materials/:id', (req, res) => {
+  const id = Number(req.params.id);
+  db.prepare('DELETE FROM week_materials WHERE id = ?').run(id);
+  logAudit(req.user.id, 'lecturer.material_delete', String(id), req.ip);
+  return res.json({ ok: true });
 });
 
 const gradeSchema = z.object({

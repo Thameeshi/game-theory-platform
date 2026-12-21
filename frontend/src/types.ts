@@ -45,6 +45,19 @@ export interface GameSpec {
   plays?: number;
 }
 
+export interface WeekMaterial {
+  id: number;
+  week_id: string;
+  author_id?: number;
+  title: string;
+  kind: 'note' | 'slides' | 'pdf' | 'video' | 'link';
+  description: string;
+  url: string;
+  author_name?: string;
+  author_role?: string;
+  created_at?: string;
+}
+
 export interface WeekSpec {
   id: string;
   num: number;
@@ -60,6 +73,8 @@ export interface WeekSpec {
   dropinSchedule?: string;
   dropinUrl?: string;
   recordingNote?: string;
+  materialCount?: number;
+  materials?: WeekMaterial[];
   game: GameSpec;
   secondaryGame?: GameSpec;
   lab: { slug: string; title: string; desc: string };

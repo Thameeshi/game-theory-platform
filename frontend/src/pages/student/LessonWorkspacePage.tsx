@@ -24,14 +24,16 @@ import { PracticeLabRenderer } from '../../labs/PracticeLabRenderer';
 import { PayoffMatrix } from '../../components/PayoffMatrix';
 import { QuizRunner } from '../../components/QuizRunner';
 
+import type { WeekMaterial } from '../../types';
+
 type StageKey = 'play' | 'reflect' | 'learn' | 'practice' | 'discuss';
 
 const STAGES: { key: StageKey; num: number; label: string; sub: string }[] = [
-  { key: 'play', num: 1, label: 'Play', sub: 'Experiential Simulation' },
-  { key: 'reflect', num: 2, label: 'Reflect', sub: 'Metacognition & Journal' },
-  { key: 'learn', num: 3, label: 'Learn', sub: 'Lecture, Notes & Matrices' },
-  { key: 'practice', num: 4, label: 'Practice', sub: 'Interactive Lab & Quiz' },
-  { key: 'discuss', num: 5, label: 'Discuss', sub: 'Forum, Wiki & Peer Review' },
+  { key: 'play', num: 1, label: 'Play', sub: 'Short game' },
+  { key: 'reflect', num: 2, label: 'Reflect', sub: 'Quick thoughts' },
+  { key: 'learn', num: 3, label: 'Learn', sub: 'Notes & slides' },
+  { key: 'practice', num: 4, label: 'Practice', sub: 'Lab & quiz' },
+  { key: 'discuss', num: 5, label: 'Discuss', sub: 'Class chat' },
 ];
 
 const ALL_CONCEPTS = [
@@ -76,6 +78,7 @@ export function LessonWorkspacePage({ previewMode = false }: { previewMode?: boo
   const [posts, setPosts] = useState<any[]>([]);
   const [postBody, setPostBody] = useState('');
   const [replyTo, setReplyTo] = useState<any>(null);
+  const [weekMaterials, setWeekMaterials] = useState<WeekMaterial[]>([]);
 
   const [wikiForm, setWikiForm] = useState({ groupName: 'Team 01', strategyName: '', body: '' });
   const [wikiSaved, setWikiSaved] = useState<any>(null);
@@ -109,6 +112,10 @@ export function LessonWorkspacePage({ previewMode = false }: { previewMode?: boo
 
     api<{ posts: any[] }>(`/api/community/forums/${week.id}`)
       .then((d) => setPosts(d.posts || []))
+      .catch(() => {});
+
+    api<{ materials: WeekMaterial[] }>(`/api/course/materials?weekId=${week.id}`)
+      .then((d) => setWeekMaterials(d.materials || []))
       .catch(() => {});
 
     if (week.poll) {
@@ -782,6 +789,49 @@ export function LessonWorkspacePage({ previewMode = false }: { previewMode?: boo
                       ))}
                     </div>
                   )}
+                </div>
+              )}
+
+              {/* Shared Notes & Links added by the Lecturer for this exact week */}
+              {weekMaterials.length > 0 && (
+                <div className="editorial-card p-5 space-y-3 border border-[#C6D8F4] bg-[#F4F8FE] dark:bg-[#1B2230]">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-sm font-bold text-[#2447B3]">
+                      <FileText className="w-4 h-4" />
+                      Shared by Your Lecturer (Week {week.num})
+                    </div>
+                    <span className="text-[11px] font-semibold text-[#1D6B4F] bg-[#E4F2EC] px-2.5 py-0.5 rounded-full">
+                      Live from Dr. Aravinda Fernando
+                    </span>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {weekMaterials.map((m) => (
+                      <div
+                        key={m.id}
+                        className="p-3.5 rounded-xl bg-white dark:bg-[#1C1B19] border border-[#E6E2D8] dark:border-[#2D2B27] space-y-1.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-sm">{m.title}</span>
+                          <span className="px-2 py-0.5 rounded-full bg-[#E6EEF9] text-[#2447B3] text-[10px] font-bold uppercase shrink-0">
+                            {m.kind}
+                          </span>
+                        </div>
+                        {m.description && (
+                          <p className="text-xs text-[#64625B] dark:text-[#A19D94] leading-relaxed">{m.description}</p>
+                        )}
+                        {m.url && (
+                          <a
+                            href={m.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#2447B3] hover:underline pt-0.5"
+                          >
+                            Open resource <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
 

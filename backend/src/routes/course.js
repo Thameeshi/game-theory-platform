@@ -35,8 +35,27 @@ function getWeekSettingsMap() {
   );
 }
 
+function getMaterialCountMap() {
+  const rows = db.prepare('SELECT week_id, COUNT(*) AS c FROM week_materials GROUP BY week_id').all();
+  return Object.fromEntries(rows.map((r) => [r.week_id, r.c]));
+}
+
+function getMaterialsForWeek(weekId) {
+  return db
+    .prepare(
+      `SELECT m.id, m.week_id, m.author_id, m.title, m.kind, m.description, m.url, m.created_at,
+              u.full_name AS author_name, u.role AS author_role
+       FROM week_materials m
+       JOIN users u ON u.id = m.author_id
+       WHERE m.week_id = ?
+       ORDER BY m.created_at DESC, m.id DESC`
+    )
+    .all(weekId);
+}
+
 router.get('/overview', optionalAuth, (req, res) => {
   const settingsMap = getWeekSettingsMap();
+  const matCountMap = getMaterialCountMap();
   const isStaff = req.user && ['instructor', 'admin'].includes(req.user.role);
   const weeks = WEEKS.map((w) => {
     const s = settingsMap[w.id] || {
@@ -46,7 +65,7 @@ router.get('/overview', optionalAuth, (req, res) => {
       dropinUrl: '',
       recordingNote: '',
     };
-    return { ...w, ...s };
+    return { ...w, ...s, materialCount: matCountMap[w.id] || 0 };
   }).filter((w) => isStaff || w.isPublished);
 
   return res.json({
@@ -58,6 +77,91 @@ router.get('/overview', optionalAuth, (req, res) => {
     badges: BADGES,
     weeks,
   });
+});
+
+router.get('/materials', requireAuth, (req, res) => {
+  const weekId = req.query.weekId;
+  if (weekId && /^w[1-8]$/.test(String(weekId))) {
+    return res.json({ materials: getMaterialsForWeek(String(weekId)) });
+  }
+  const rows = db
+    .prepare(
+      `SELECT m.id, m.week_id, m.author_id, m.title, m.kind, m.description, m.url, m.created_at,
+              u.full_name AS author_name, u.role AS author_role
+       FROM week_materials m
+       JOIN users u ON u.id = m.author_id
+       ORDER BY m.created_at DESC, m.id DESC
+       LIMIT 100`
+    )
+    .all();
+  return res.json({ materials: rows });
+});
+
+const sharedMaterialSchema = z.object({
+  weekId: z.string().regex(/^w[1-8]$/),
+  title: z.string().trim().min(2, 'Title is required').max(120),
+  kind: z.enum(['note', 'slides', 'pdf', 'video', 'link']).default('note'),
+  description: z.string().trim().max(1000).default(''),
+  url: z
+    .string()
+    .trim()
+    .max(500)
+    .default('')
+    .refine((v) => !v || /^https?:\/\//i.test(v), 'Link must start with http:// or https://'),
+});
+
+function fetchMaterialById(id) {
+  return db
+    .prepare(
+      `SELECT m.id, m.week_id, m.author_id, m.title, m.kind, m.description, m.url, m.created_at,
+              u.full_name AS author_name, u.role AS author_role
+       FROM week_materials m
+       JOIN users u ON u.id = m.author_id
+       WHERE m.id = ?`
+    )
+    .get(id);
+}
+
+// CREATE (Student or Lecturer)
+router.post('/materials', requireAuth, validateBody(sharedMaterialSchema), (req, res) => {
+  const { weekId, title, kind, description, url } = req.validated;
+  const info = db
+    .prepare('INSERT INTO week_materials (week_id, author_id, title, kind, description, url) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(weekId, req.user.id, title, kind, description, url);
+  return res.status(201).json({ material: fetchMaterialById(Number(info.lastInsertRowid)) });
+});
+
+// UPDATE (Owner or Lecturer/Admin)
+router.put('/materials/:id', requireAuth, validateBody(sharedMaterialSchema), (req, res) => {
+  const id = Number(req.params.id);
+  const existing = db.prepare('SELECT id, author_id FROM week_materials WHERE id = ?').get(id);
+  if (!existing) return res.status(404).json({ error: 'Note not found' });
+
+  const isStaff = ['instructor', 'admin'].includes(req.user.role);
+  if (!isStaff && existing.author_id !== req.user.id) {
+    return res.status(403).json({ error: 'You can only edit your own notes.' });
+  }
+
+  const { weekId, title, kind, description, url } = req.validated;
+  db.prepare(
+    'UPDATE week_materials SET week_id = ?, title = ?, kind = ?, description = ?, url = ? WHERE id = ?'
+  ).run(weekId, title, kind, description, url, id);
+  return res.json({ material: fetchMaterialById(id) });
+});
+
+// DELETE (Owner or Lecturer/Admin)
+router.delete('/materials/:id', requireAuth, (req, res) => {
+  const id = Number(req.params.id);
+  const existing = db.prepare('SELECT id, author_id FROM week_materials WHERE id = ?').get(id);
+  if (!existing) return res.status(404).json({ error: 'Note not found' });
+
+  const isStaff = ['instructor', 'admin'].includes(req.user.role);
+  if (!isStaff && existing.author_id !== req.user.id) {
+    return res.status(403).json({ error: 'You can only delete your own notes.' });
+  }
+
+  db.prepare('DELETE FROM week_materials WHERE id = ?').run(id);
+  return res.json({ ok: true });
 });
 
 router.get('/weeks/:num', requireAuth, (req, res) => {
@@ -77,7 +181,7 @@ router.get('/weeks/:num', requireAuth, (req, res) => {
     return res.status(403).json({ error: 'This module has not been published yet.' });
   }
 
-  return res.json({ week: { ...week, ...s } });
+  return res.json({ week: { ...week, ...s, materials: getMaterialsForWeek(week.id) } });
 });
 
 router.get('/progress', requireAuth, (req, res) => {

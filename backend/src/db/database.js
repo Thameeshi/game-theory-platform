@@ -204,6 +204,18 @@ export function initSchema() {
       FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS week_materials (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      week_id TEXT NOT NULL,
+      author_id INTEGER NOT NULL,
+      title TEXT NOT NULL,
+      kind TEXT NOT NULL DEFAULT 'note',
+      description TEXT DEFAULT '',
+      url TEXT DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+
     CREATE TABLE IF NOT EXISTS audit_logs (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       user_id INTEGER,
@@ -217,6 +229,7 @@ export function initSchema() {
     CREATE INDEX IF NOT EXISTS idx_quiz_user ON quiz_attempts(user_id, quiz_id);
     CREATE INDEX IF NOT EXISTS idx_game_slug ON game_scores(game_slug, score DESC);
     CREATE INDEX IF NOT EXISTS idx_forum_week ON forum_posts(week_id, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_materials_week ON week_materials(week_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS idx_audit_time ON audit_logs(created_at DESC);
   `);
 

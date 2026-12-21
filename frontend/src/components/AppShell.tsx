@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -11,6 +11,7 @@ import {
   Users,
   CheckSquare,
   FileSpreadsheet,
+  FileText,
   ShieldCheck,
   Settings,
   Activity,
@@ -28,12 +29,14 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { api } from '../lib/api';
 import { sfx } from '../lib/sfx';
 
 interface NavItem {
   to: string;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
+  badge?: number;
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -41,8 +44,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { theme, toggleTheme, soundOn, toggleSound } = useTheme();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [pendingGradeCount, setPendingGradeCount] = useState(0);
+  const [pendingChatCount, setPendingChatCount] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!user) return;
+    if (user.role === 'instructor' || user.role === 'admin') {
+      api<{ pendingGradingCount?: number; unansweredWeeks?: any[] }>('/api/instructor/analytics')
+        .then((d) => {
+          setPendingGradeCount(d.pendingGradingCount || 0);
+          setPendingChatCount(d.unansweredWeeks?.length || 0);
+        })
+        .catch(() => {});
+    }
+  }, [user, location.pathname]);
 
   if (!user) return null;
 
@@ -51,32 +68,34 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       ? { label: 'Student', dotCls: 'bg-[#1D6B4F]', home: '/student/dashboard' }
       : user.role === 'instructor'
       ? { label: 'Lecturer', dotCls: 'bg-[#2447B3]', home: '/lecturer/dashboard' }
-      : { label: 'Administrator', dotCls: 'bg-[#D94826]', home: '/admin/dashboard' };
+      : { label: 'Admin', dotCls: 'bg-[#D94826]', home: '/admin/dashboard' };
 
   const navItems: NavItem[] =
     user.role === 'student'
       ? [
-          { to: '/student/dashboard', label: 'Overview', icon: LayoutDashboard },
-          { to: '/student/modules', label: 'Course Modules', icon: BookOpen },
-          { to: '/student/simulations', label: 'Simulations', icon: Gamepad2 },
-          { to: '/student/assessments', label: 'Assessments', icon: ClipboardCheck },
-          { to: '/student/discussions', label: 'Discussions', icon: MessageSquare },
-          { to: '/student/grades', label: 'Grades', icon: Award },
+          { to: '/student/dashboard', label: 'Home', icon: LayoutDashboard },
+          { to: '/student/modules', label: 'My Course', icon: BookOpen },
+          { to: '/student/simulations', label: 'Games', icon: Gamepad2 },
+          { to: '/student/assessments', label: 'Tasks & Quizzes', icon: ClipboardCheck },
+          { to: '/student/discussions', label: 'Class Chat', icon: MessageSquare },
+          { to: '/student/notes', label: 'Shared Notes', icon: FileText },
+          { to: '/student/grades', label: 'My Grades', icon: Award },
         ]
       : user.role === 'instructor'
       ? [
-          { to: '/lecturer/dashboard', label: 'Overview', icon: LayoutDashboard },
-          { to: '/lecturer/modules', label: 'Course Modules', icon: BookOpen },
-          { to: '/lecturer/grading', label: 'Grading Queue', icon: CheckSquare },
+          { to: '/lecturer/dashboard', label: 'Home', icon: LayoutDashboard },
+          { to: '/lecturer/modules', label: 'Course Weeks', icon: BookOpen },
+          { to: '/lecturer/grading', label: 'Grade Work', icon: CheckSquare, badge: pendingGradeCount },
           { to: '/lecturer/students', label: 'Students', icon: Users },
-          { to: '/lecturer/discussions', label: 'Discussions', icon: MessageSquare },
-          { to: '/lecturer/assessments', label: 'Question Bank', icon: FileSpreadsheet },
+          { to: '/lecturer/discussions', label: 'Class Chat', icon: MessageSquare, badge: pendingChatCount },
+          { to: '/lecturer/notes', label: 'Shared Notes', icon: FileText },
+          { to: '/lecturer/assessments', label: 'Quizzes', icon: FileSpreadsheet },
         ]
       : [
-          { to: '/admin/dashboard', label: 'Overview', icon: Activity },
-          { to: '/admin/users', label: 'Users & Roles', icon: Users },
-          { to: '/admin/course', label: 'Module Policy', icon: Settings },
-          { to: '/admin/audit', label: 'Audit Logs', icon: ShieldCheck },
+          { to: '/admin/dashboard', label: 'Home', icon: Activity },
+          { to: '/admin/users', label: 'Users', icon: Users },
+          { to: '/admin/course', label: 'Course Settings', icon: Settings },
+          { to: '/admin/audit', label: 'Activity Log', icon: ShieldCheck },
         ];
 
   const activeNavLabel =
@@ -162,7 +181,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
-                {!isCompact && <span className="truncate">{item.label}</span>}
+                {!isCompact && (
+                  <span className="flex-1 flex items-center justify-between gap-2 min-w-0">
+                    <span className="truncate">{item.label}</span>
+                    {Boolean(item.badge && item.badge > 0) && (
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                          active
+                            ? 'bg-[#D94826] text-white'
+                            : 'bg-[#D94826]/12 text-[#D94826]'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </span>
+                )}
               </NavLink>
             );
           })}

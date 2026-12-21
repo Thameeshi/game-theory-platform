@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AppShell } from './components/AppShell';
 import { AuthPage } from './pages/AuthPage';
+import { SharedNotesPage } from './pages/SharedNotesPage';
 
 // Student Portal Pages
 import { StudentDashboardPage } from './pages/student/StudentDashboardPage';
@@ -71,6 +72,7 @@ function AppRoutes() {
                 <Route path="/student/simulations/:slug" element={<StudentSimulationsPage />} />
                 <Route path="/student/assessments" element={<StudentAssessmentsPage />} />
                 <Route path="/student/discussions" element={<StudentDiscussionsPage />} />
+                <Route path="/student/notes" element={<SharedNotesPage />} />
                 <Route path="/student/grades" element={<StudentGradesPage />} />
                 <Route path="*" element={<Navigate to={defaultHome} replace />} />
               </Routes>
@@ -84,6 +86,7 @@ function AppRoutes() {
                 <Route path="/lecturer/grading" element={<LecturerGradingPage />} />
                 <Route path="/lecturer/students" element={<LecturerStudentsPage />} />
                 <Route path="/lecturer/discussions" element={<LecturerDiscussionsPage />} />
+                <Route path="/lecturer/notes" element={<SharedNotesPage />} />
                 <Route path="/lecturer/assessments" element={<LecturerAssessmentsPage />} />
                 <Route path="*" element={<Navigate to={defaultHome} replace />} />
               </Routes>
